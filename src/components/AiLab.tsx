@@ -31,7 +31,7 @@ export function AiLab() {
             AI Lab
           </h2>
         </div>
-        <div className="tiles">
+        <div className="tiles" tabIndex={0} role="group" aria-label="AI Lab experiments">
           {tiles.map((art, i) => (
             <article key={i} className="tile" data-rv="" style={{ '--rd': `${i * 0.1}s` } as CSSProperties}>
               <div className="tile-pv" aria-hidden="true">

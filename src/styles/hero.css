@@ -24,7 +24,8 @@
 
 @media (max-width:767px){
   .v6 .hero{height:clamp(620px,100vh,760px);height:clamp(620px,100svh,760px)}
-  .v6 .hero-bg{inset:auto -3% 0 -3%;height:96vw;background-size:158% auto;background-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#16130F 30%);mask-image:linear-gradient(180deg,transparent 0,#16130F 30%)}
+  /* Photo fills from just under the CTAs to the bottom, so no empty band and the arc stays centred. */
+  .v6 .hero-bg{inset:300px 0 0 0;background-size:auto 100%;background-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#16130F 30%);mask-image:linear-gradient(180deg,transparent 0,#16130F 30%)}
   .v6 .hero-clouds{height:30%}
   .v6 .hero-txt{top:96px}
   .v6 .hero-foot{bottom:20px}

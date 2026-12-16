@@ -24,7 +24,7 @@ cd Refrence && python3 -m http.server 8000   # open http://localhost:8000/#v6
 
 | Environment | URL | How |
 |---|---|---|
-| Staging | https://staging.rainbowmediahouse.com | Automatic on every push to `main` |
+| Staging | https://staging.rainbowmediahouse.com (alias: https://preview.rainbowmediahouse.com) | Automatic on every push to `main` |
 | Production | https://rainbowmediahouse.com | **Not automated.** Still the WordPress site; untouched by CI. |
 
 Pipeline: `.github/workflows/ci-cd.yml`
