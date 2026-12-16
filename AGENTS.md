@@ -26,6 +26,12 @@ Node lives at `~/.local/node/bin` if `node` is not on `PATH`.
 7. **Small, surgical changes.** No new dependencies without a decision entry. No router until Work/Project pages exist.
 8. **Mouse-move effects stay imperative** (`usePointerFx`) — never put pointer coordinates in React state.
 
+## Deploy
+
+- Push to `main` deploys to **staging** (https://staging.rainbowmediahouse.com). See `README.md` → Deploy.
+- Production `rainbowmediahouse.com` is a live WordPress site on the same cPanel account. Never deploy to it, write to `public_html`, or add a production job without the owner's explicit go-ahead.
+- Never commit credentials. FTP credentials live only in GitHub environment secrets.
+
 ## Workflow
 
 1. State the plan and acceptance check.

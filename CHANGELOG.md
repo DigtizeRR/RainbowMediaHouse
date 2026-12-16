@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 
+### Added
+- Staging at https://staging.rainbowmediahouse.com, deployed automatically on every push to `main`.
+- GitHub Actions CI: lint and build on every push and pull request.
+
 ### Changed
 - Studio section: top rule with label and `04` index, disciplines underlined in rainbow colours, five-band arc drawn on scroll (desktop), ink pill CTA. Label no longer floats mid-height.
 

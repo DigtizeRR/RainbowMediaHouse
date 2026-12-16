@@ -1,0 +1,69 @@
+name: CI/CD
+
+# Every push and PR: lint + build.
+# Push to main (or manual run on main): deploy to https://staging.rainbowmediahouse.com over FTPS.
+# Production (rainbowmediahouse.com, WordPress) is NOT deployed from here.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+      - name: Add staging server config
+        run: |
+          cp deploy/staging/.htaccess dist/.htaccess
+          cp deploy/staging/assets.htaccess dist/assets/.htaccess
+          cp deploy/staging/robots.txt dist/robots.txt
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist/
+          include-hidden-files: true
+          retention-days: 7
+
+  deploy-staging:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: https://staging.rainbowmediahouse.com
+    # One deploy at a time; a newer push waits instead of racing the upload.
+    concurrency:
+      group: deploy-staging
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist/
+
+      # Pinned to a commit: this step receives the FTP password.
+      - name: Upload to staging (FTPS)
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: s11776.bom1.stableserver.net
+          username: ${{ secrets.STAGING_FTP_USERNAME }}
+          password: ${{ secrets.STAGING_FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ./
