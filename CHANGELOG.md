@@ -1,0 +1,24 @@
+# Changelog
+
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
+
+## [Unreleased]
+
+### Changed
+- Studio section: top rule with label and `04` index, disciplines underlined in rainbow colours, five-band arc drawn on scroll (desktop), ink pill CTA. Label no longer floats mid-height.
+
+### Fixed
+- Footer: removed ~110px of empty space under the base row.
+
+## [0.1.0] — 2026-12-16
+
+### Added
+- Project docs: `PRD.md`, `AGENTS.md`, `docs/` (audit, design system, content register, decisions, roadmap, QA checklist).
+- Vite + React + TypeScript app.
+- V6 Home: nav, slide-out menu, cursor follower, hero with drifting clouds and parallax, services rail, studio statement, featured work, clients marquee, AI Lab, FAQ, contact footer.
+- Self-hosted Latin fonts (Inter, Bricolage Grotesque, Anton) from the V6 reference.
+
+### Fixed (relative to the V6 reference)
+- Links to pages missing from the export now point to real targets.
+- Menu dialog: focus trap, `Escape` to close, scroll lock, focus return, `aria-expanded` kept in sync.
+- Hero height uses `svh` so mobile browser toolbars do not crop it.
