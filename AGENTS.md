@@ -5,7 +5,7 @@ Read this first, every session. Then `PRD.md` and the doc that matches your task
 ## Project
 
 Marketing site for Rainbow Media House. Vite + React 19 + TypeScript. Plain CSS. No backend.
-Design source of truth: `Refrence/` (V6 = current). Never edit files in `Refrence/`.
+Design source of truth: `Refrence/` (`Rainbow Media House — Version 7/` = current). Never edit files in `Refrence/`.
 
 ## Commands
 
@@ -17,14 +17,14 @@ Node lives at `~/.local/node/bin` if `node` is not on `PATH`.
 
 ## Rules
 
-1. **Match the reference.** Class names and CSS values come from the V6 file. Change visuals only with a note in `docs/DECISIONS.md`.
+1. **Match the reference.** Class names and CSS values come from the V7 `site.css`. Change visuals only with a note in `docs/DECISIONS.md`.
 2. **Tokens only.** Colours, fonts, shadows, easing from `src/styles/tokens.css`. No new hex values in components.
 3. **Copy lives in `src/content/site.ts`.** Never hardcode new copy in components. Never invent project names, clients, services, metrics, testimonials or dates. Missing copy → visible placeholder (`.ph`) + row in `docs/CONTENT.md`.
 4. **No dead links.** Every `href` resolves. External links: `target="_blank" rel="noopener"`.
 5. **Accessibility is not optional.** Landmarks, `aria-labelledby` on sections, 44px targets, visible focus, keyboard reachable, reduced-motion path for every animation.
 6. **Motion:** animate `transform` / `opacity`; respect `prefers-reduced-motion`; pause loops when the tab is hidden.
-7. **Small, surgical changes.** No new dependencies without a decision entry. No router until Work/Project pages exist.
-8. **Mouse-move effects stay imperative** (`usePointerFx`) — never put pointer coordinates in React state.
+7. **Small, surgical changes.** No new dependencies without a decision entry. No router: project pages use the address hash (`useProjectRoute`, D-009).
+8. **Mouse-move and scroll effects stay imperative** (`usePointerFx`, `useHeroCamera`) — never put pointer or scroll positions in React state.
 
 ## Deploy
 

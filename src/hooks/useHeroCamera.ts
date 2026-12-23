@@ -1,0 +1,136 @@
+import { useLayoutEffect, type RefObject } from 'react'
+
+type Point = [x: number, y: number]
+type Quad = [topLeft: Point, topRight: Point, bottomRight: Point, bottomLeft: Point]
+
+/** For each picture: its shape, and where the four corners of the picture tube fall in it (0..1). */
+const ART: Record<'wide' | 'tall', { ratio: number; quad: Quad }> = {
+  wide: { ratio: 2, quad: [[0.41016, 0.52979], [0.52142, 0.52723], [0.52142, 0.70892], [0.41016, 0.70343]] },
+  tall: { ratio: 0.5, quad: [[0.25886, 0.61796], [0.55797, 0.61593], [0.55797, 0.73882], [0.25886, 0.73446]] },
+}
+const FILM_RATIO = 16 / 9
+/** The film sits just behind the set, a little larger than the tube. */
+const FILM_GROW = 1.05
+
+/** Smoothstep of `t` between `a` and `b`. */
+const ramp = (t: number, a: number, b: number) => {
+  const k = Math.min(1, Math.max(0, (t - a) / (b - a)))
+  return k * k * (3 - 2 * k)
+}
+
+/** The matrix that lays a w × h box onto any four corners. */
+function lay(w: number, h: number, [a, b, c, d]: Quad) {
+  const dx1 = b[0] - c[0], dx2 = d[0] - c[0], dx3 = a[0] - b[0] + c[0] - d[0]
+  const dy1 = b[1] - c[1], dy2 = d[1] - c[1], dy3 = a[1] - b[1] + c[1] - d[1]
+  const m = dx1 * dy2 - dx2 * dy1
+  const u = (dx3 * dy2 - dx2 * dy3) / m
+  const v = (dx1 * dy3 - dx3 * dy1) / m
+  const cells = [
+    (b[0] - a[0] + u * b[0]) / w, (b[1] - a[1] + u * b[1]) / w, 0, u / w,
+    (d[0] - a[0] + v * d[0]) / h, (d[1] - a[1] + v * d[1]) / h, 0, v / h,
+    0, 0, 1, 0,
+    a[0], a[1], 0, 1,
+  ]
+  return `matrix3d(${cells.map((n) => +n.toFixed(9)).join(',')})`
+}
+
+/**
+ * Scrolling through the hero moves the camera into the television until the film fills the screen.
+ * Writes styles directly so scrolling never re-renders React. `still` (reduced motion) is a one-screen hero.
+ */
+export function useHeroCamera(ref: RefObject<HTMLElement | null>, still: boolean) {
+  useLayoutEffect(() => {
+    const hero = ref.current!
+    const find = (selector: string) => hero.querySelector<HTMLElement>(selector)!
+    const stage = find('.stage'), back = find('.back'), front = find('.front')
+    const film = find('.film'), inner = find('.film-in'), bar = find('.filmbar')
+    const copy = find('.copy'), hint = find('.hint'), shade = find('.shade')
+    // Same query as the <source> and CSS switch, so geometry and picture always agree.
+    const tall = window.matchMedia('(max-aspect-ratio: 9/10)')
+
+    let vw = 0, vh = 0, run = 0
+    let quad: Quad, cx = 0, cy = 0, end = 1
+    let last = -1
+
+    const measure = () => {
+      vw = stage.clientWidth
+      vh = stage.clientHeight
+      if (!vw || !vh) return
+      run = hero.offsetHeight - vh
+      const art = tall.matches ? ART.tall : ART.wide
+      const w = Math.max(vw, vh * art.ratio)
+      const h = w / art.ratio
+      const left = (vw - w) / 2
+      const top = vh - h
+      quad = art.quad.map(([x, y]) => [left + x * w, top + y * h]) as Quad
+      const [a, b, c, d] = quad
+      cx = (a[0] + b[0] + c[0] + d[0]) / 4
+      cy = (a[1] + b[1] + c[1] + d[1]) / 4
+      end = Math.max(vw / Math.min(b[0] - a[0], c[0] - d[0]), vh / Math.min(d[1] - a[1], c[1] - b[1])) * 1.16
+      const vars = { '--cw': w, '--ch': h, '--cl': left, '--ox': cx - left, '--oy': cy - top }
+      for (const [name, value] of Object.entries(vars)) stage.style.setProperty(name, `${value}px`)
+      last = -1
+    }
+
+    const draw = () => {
+      if (!vw || !vh) return // Home is hidden behind a project page
+      const t = run > 4 ? Math.min(1, Math.max(0, window.scrollY / run)) : 0
+      if (t === last) return
+      last = t
+
+      const z = ramp(t, 0.06, 0.74)
+      const s = end ** z
+      const px = (vw / 2 - cx) * z
+      const py = (vh / 2 - cy) * z
+      back.style.transform = front.style.transform = `translate3d(${px}px,${py}px,0) scale(${s})`
+      const set = 1 - ramp(z, 0.88, 0.985)
+      front.style.opacity = `${set}`
+      front.style.visibility = set ? 'visible' : 'hidden'
+
+      // From the tube's corners to the corners of the screen.
+      const e = ramp(z, 0.72, 1)
+      const port: Quad = [[0, 0], [vw, 0], [vw, vh], [0, vh]]
+      const q = quad.map(([x, y], i) => [
+        (cx + px + (x - cx) * s * FILM_GROW) * (1 - e) + port[i][0] * e,
+        (cy + py + (y - cy) * s * FILM_GROW) * (1 - e) + port[i][1] * e,
+      ]) as Quad
+      film.style.transform = lay(vw, vh, q)
+      // Cover-fit the 16:9 film in the current shape.
+      const qw = Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1])
+      const qh = Math.hypot(q[3][0] - q[0][0], q[3][1] - q[0][1])
+      const fit = Math.max(qw, qh * FILM_RATIO)
+      inner.style.transform = `scale(${fit / qw},${fit / FILM_RATIO / qh})`
+      film.style.setProperty('--glass', (1 - ramp(z, 0.35, 0.85)).toFixed(3))
+
+      const text = 1 - ramp(t, 0.03, 0.2)
+      copy.style.opacity = hint.style.opacity = shade.style.opacity = `${text}`
+      copy.style.transform = `translate3d(0,${(1 - text) * -40}px,0)`
+      hero.classList.toggle('full', text === 0)
+      const controls = run > 4 ? ramp(t, 0.74, 0.84) : 1
+      bar.style.opacity = `${controls}`
+      bar.style.visibility = controls > 0.02 ? 'visible' : 'hidden'
+    }
+
+    const refresh = () => {
+      measure()
+      draw()
+    }
+    let frame = 0
+    const onScroll = () => {
+      frame ||= requestAnimationFrame(() => {
+        frame = 0
+        draw()
+      })
+    }
+
+    refresh()
+    const resize = new ResizeObserver(refresh)
+    resize.observe(stage)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      resize.disconnect()
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(frame)
+    }
+  }, [ref, still])
+}

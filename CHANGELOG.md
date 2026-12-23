@@ -5,11 +5,20 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 ## [Unreleased]
 
 ### Added
+- Version 7 design. Hero: scroll into a vintage television until the showreel fills the screen, with Pause and Sound controls.
+- Services: 15 services with pictures, filter by discipline, "Show all".
+- Work: 8 projects with filters. Project pages for Hartvan Clothing (`#hartvan`) and ELL Diamonds (`#ell`).
+- Process and Journal sections.
 - Staging at https://staging.rainbowmediahouse.com, deployed automatically on every push to `main`.
 - GitHub Actions CI: lint and build on every push and pull request.
 - `preview.rainbowmediahouse.com`: same staging folder, second name.
 
+### Removed
+- Version 6 design: cloud hero, slide-out menu, services rail, AI Lab, scroll reveals.
+
 ### Fixed
+- Links straight to a section (`/#work`) land on that section.
+- Back from a project returns to the same place on the page.
 - Mobile hero: photo now fills from under the buttons to the bottom; no empty band, rainbow centred.
 - Mobile AI Lab: tiles are a swipe rail instead of three stacked cards.
 

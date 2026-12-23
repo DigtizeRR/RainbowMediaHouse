@@ -1,51 +1,67 @@
-import type { Ref } from 'react'
-import { primaryNav } from '../content/site'
-import { useActiveSections } from '../hooks/useActiveSections'
-import { useScrolledPast } from '../hooks/useScrolledPast'
-import { ArrowUpRight, RainbowMark } from './icons'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { navLinks, SITE_NAME, type CaseProject } from '../content/site'
+import { useNavMode } from '../hooks/useNavMode'
+import { useReducedMotion } from '../hooks/useReducedMotion'
+import { RainbowMark } from './icons'
 
-type Props = {
-  menuOpen: boolean
-  onToggleMenu: () => void
-  menuButtonRef: Ref<HTMLButtonElement>
-}
+/** `project`: the project page on screen, if any. Its text colour is used while the nav sits on its cover. */
+export function Nav({ project }: { project: CaseProject | undefined }) {
+  const [open, setOpen] = useState(false)
+  const menuRef = useRef<HTMLButtonElement>(null)
+  const mode = useNavMode(!!project)
+  const still = useReducedMotion()
 
-export function Nav({ menuOpen, onToggleMenu, menuButtonRef }: Props) {
-  const compact = useScrolledPast(80)
-  const active = useActiveSections()
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      menuRef.current?.focus()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  const toTop = (e: MouseEvent) => {
+    e.preventDefault()
+    if (project) window.location.hash = 'home'
+    else window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' })
+  }
+
+  const className = ['nav', !(open && mode === 'away') && mode, open && 'open'].filter(Boolean).join(' ')
+  const close = () => setOpen(false)
 
   return (
-    <header className={compact ? 'nav is-compact' : 'nav'}>
-      <div className="nav-in">
-        <a className="logo" href="#top" aria-label="Rainbow Media House, home">
-          <RainbowMark />
-          <span>
-            rainbow<span>media house</span>
-          </span>
-        </a>
-        <nav className="pill" aria-label="Primary">
-          {primaryNav.map((l) => (
-            <a key={l.section} href={l.href} className={active[l.section] ? 'is-active' : undefined}>
-              {l.label}
-            </a>
-          ))}
-        </nav>
-        <div className="nav-r">
-          <a className="btn btn-ink" href="#contact">
-            Start a project <ArrowUpRight />
+    <header className={className} style={project && !mode && !open ? { color: project.fg } : undefined}>
+      <a className="logo" href="#home" aria-label={`${SITE_NAME}, home`} onClick={toTop}>
+        <RainbowMark />
+        <span>
+          rainbow
+          <br />
+          media house
+        </span>
+      </a>
+      <nav id="links" className={open ? 'open' : undefined} aria-label="Main">
+        {navLinks.map((l) => (
+          <a key={l.href} href={l.href} onClick={close}>
+            {l.label}
           </a>
-          <button
-            ref={menuButtonRef}
-            className="menu-btn"
-            type="button"
-            aria-expanded={menuOpen}
-            aria-controls="v6-menu"
-            onClick={onToggleMenu}
-          >
-            Menu
-          </button>
-        </div>
-      </div>
+        ))}
+        <a className="btn" href="#contact" onClick={close}>
+          Start a project
+        </a>
+      </nav>
+      <button
+        ref={menuRef}
+        id="menu"
+        className="btn"
+        type="button"
+        aria-expanded={open}
+        aria-controls="links"
+        onClick={() => setOpen(!open)}
+      >
+        {open ? 'Close' : 'Menu'}
+      </button>
     </header>
   )
 }

@@ -1,53 +1,69 @@
-import { useRef, type CSSProperties } from 'react'
-import { services } from '../content/site'
-import { useDragScroll } from '../hooks/useDragScroll'
+import { useRef, useState, type CSSProperties } from 'react'
+import { askCard, disciplines, headings, services, type Discipline, type Service } from '../content/site'
+import { Filters } from './Filters'
+
+const names = disciplines.map((d) => d.name)
+const dots = Object.fromEntries(disciplines.map((d) => [d.name, d.dot]))
+
+function ServiceCard({ service: { name, discipline, text, panel } }: { service: Service }) {
+  return (
+    <article className="s">
+      {'src' in panel ? (
+        <div className="pan">
+          <img src={panel.src} alt={panel.alt} width="1280" height="880" loading="lazy" />
+        </div>
+      ) : (
+        <div className="pan" style={{ '--c': panel.bg, '--t': panel.fg } as CSSProperties}>
+          <b aria-hidden="true">{name}</b>
+        </div>
+      )}
+      <div className="cap">
+        <h3>{name}</h3>
+        <span style={{ '--dot': dots[discipline] } as CSSProperties}>{discipline}</span>
+        <p>{text}</p>
+      </div>
+    </article>
+  )
+}
 
 export function Services() {
-  const railRef = useRef<HTMLDivElement>(null)
-  useDragScroll(railRef)
+  const sectionRef = useRef<HTMLElement>(null)
+  const [discipline, setDiscipline] = useState<Discipline | 'All'>('All')
+  const [every, setEvery] = useState(false)
+  const shown = services.filter((s) => (discipline === 'All' ? every || s.first : s.discipline === discipline))
+
+  const toggleEvery = () => {
+    setEvery(!every)
+    if (every) sectionRef.current?.scrollIntoView()
+  }
 
   return (
-    <section className="sec" id="services" aria-labelledby="v6-svc" style={{ paddingBottom: 72 }}>
-      <div className="wrap svc-head" data-rv="">
-        <h2 className="h2" id="v6-svc" style={{ maxWidth: '20ch' }}>
-          Our services are like a rainbow — colourful, vibrant and full of possibilities.
-        </h2>
-        <a className="ulink" href="#contact">
-          <span>Start a project</span>
-        </a>
+    <section ref={sectionRef} id="services" aria-labelledby="hs">
+      <div className="row">
+        <h2 id="hs">{headings.services}</h2>
+        <Filters label="Filter services" options={names} value={discipline} onChange={setDiscipline} />
       </div>
-      <div
-        ref={railRef}
-        className="rail"
-        data-cursor="Drag"
-        data-rv=""
-        tabIndex={0}
-        role="group"
-        aria-label="Services, scroll sideways"
-      >
-        {services.map((s) => (
-          <article
-            key={s.title}
-            className="scard"
-            style={{ '--tint': s.tint, '--bp': s.bgPos, '--bs': s.bgSize } as CSSProperties}
-          >
-            <div className="scard-pic" />
-            <div className="scard-tint" aria-hidden="true" />
-            <div className="scard-shade" aria-hidden="true" />
-            <div className="scard-in">
-              <div>
-                <h3>{s.title}</h3>
-                <p>{s.line}</p>
-              </div>
-              <ul className="chips">
-                {s.items.map((it) => (
-                  <li key={it}>{it}</li>
-                ))}
-              </ul>
-            </div>
-          </article>
+      <div className="sgrid" aria-live="polite">
+        {shown.map((s) => (
+          <ServiceCard key={s.name} service={s} />
         ))}
+        {shown.length % 2 === 1 && (
+          <a className="s ask" href="#contact">
+            <div className="pan">
+              <b>{askCard.panel}</b>
+            </div>
+            <div className="cap">
+              <h3>{askCard.title}</h3>
+              <p>{askCard.text}</p>
+            </div>
+          </a>
+        )}
       </div>
+      <p className="more" hidden={discipline !== 'All'}>
+        <button className="btn" type="button" onClick={toggleEvery}>
+          {every ? 'Show fewer' : `Show all ${services.length} services`}
+        </button>
+      </p>
     </section>
   )
 }

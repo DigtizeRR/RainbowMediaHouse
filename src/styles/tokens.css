@@ -1,29 +1,28 @@
-/* V6 design tokens. Single source of truth — see docs/DESIGN_SYSTEM.md. */
-.v6 {
-  --ivory: #F5F0E6;
-  --paper: #FBF8F2;
-  --sand: #EAE1D1;
-  --ink2: #4E473E;
-  --ink: #16130F;
-  --red: #C93C1E;
-  --sun: #F2B11F;
-  --green: #1C7A52;
-  --blue: #2B47D0;
-  --violet: #5E40C4;
-  --pink: #C8336A;
+/* V7 design tokens. Single source of truth — see docs/DESIGN_SYSTEM.md. */
+:root{
+  color-scheme:light;
 
-  --e1: 0 1px 2px rgba(22,19,15,.08);
-  --e2: 0 12px 28px -12px rgba(22,19,15,.22);
-  --e3: 0 28px 56px -24px rgba(22,19,15,.30);
+  --ink:#16130F;
+  --ink2:#5A5347;
+  --paper:#FBF8F2;
+  --sand:#EFE7D8;
+  --red:#C93C1E;
+  --sun:#F2B11F;
+  --blue:#2B47D0;
+  --green:#1C7A52;
+  --sky:#6C93C0;
 
-  --ease: cubic-bezier(.2,.8,.2,1);
-  --gut: 40px;
-  --pad: clamp(80px,9vw,136px);
+  /* hairlines on paper */
+  --line:#D9CFBD;
+  --line2:#CBBFA8;
+  /* on ink (footer) */
+  --night-text:#CFC6B4;
+  --night-field:#8D8676;
+  --night-line:#4A4438;
 
-  --disp: 'Bricolage Grotesque','Inter',system-ui,sans-serif;
-  --body: 'Inter',system-ui,sans-serif;
-  --poster: 'Anton','Bricolage Grotesque',Impact,sans-serif;
-}
-@media (max-width:767px) {
-  .v6 { --gut: 20px; }
+  --gut:clamp(16px,4.4vw,64px);
+  --poster:Anton,Impact,"Arial Narrow",sans-serif;
+  --disp:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:Inter,system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
 }

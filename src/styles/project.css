@@ -1,0 +1,9 @@
+/* focused by script when the page opens; a ring around the whole page would be noise */
+#case:focus{outline:0}
+#case .top{background:var(--c);color:var(--t);padding:150px var(--gut) 56px;min-height:82vh;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+#case .top a{align-self:flex-start;position:relative;z-index:1;font-weight:600;padding:14px 0;margin-bottom:-20px}#case h1{font-size:clamp(56px,14vw,240px);line-height:.96;text-shadow:none}#case .lead{font:500 clamp(24px,3vw,44px)/1.15 var(--disp);max-width:24ch}
+#case dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}#case dt{color:var(--ink2);font-size:14px}#case dd{margin:4px 0 0;font-weight:600}
+#case .two{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}#case .two h2{font-size:clamp(30px,4vw,58px)}#case .two p,#case .two li{font-size:19px}#case .two li{padding:12px 0;border-top:1px solid var(--line2)}
+#case .next{display:block;background:var(--c2);color:var(--t2);text-decoration:none;padding:72px var(--gut)}#case .next b{display:block;font:400 clamp(56px,11vw,190px)/.9 var(--poster);text-transform:uppercase}
+
+@media (max-width:860px){#case .two{grid-template-columns:1fr}#case dl{grid-template-columns:1fr 1fr}}

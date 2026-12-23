@@ -1,6 +1,6 @@
 # Rainbow Media House — website
 
-React port of the approved **V6 Home** design. Reference exports live in `Refrence/` (read-only).
+React port of the approved **Version 7** design. Reference exports live in `Refrence/` (read-only).
 
 ## Run
 
@@ -14,10 +14,10 @@ npm run build     # type-check + production build → dist/
 npm run preview   # serve dist/
 ```
 
-View the original designs side by side:
+View the original design side by side (static server; stop it before `npm run preview`, Vite allows one preview per project):
 
 ```sh
-cd Refrence && python3 -m http.server 8000   # open http://localhost:8000/#v6
+npx vite preview --outDir "Refrence/Rainbow Media House — Version 7" --port 8000   # http://localhost:8000
 ```
 
 ## Deploy
@@ -45,12 +45,12 @@ Rotate the FTP password: cPanel → FTP Accounts → `deploy-staging` → Change
 
 ```
 src/
-  App.tsx              root: .v6 wrapper, menu state, global effects
-  content/site.ts      ALL copy, links, projects, clients, FAQ
-  components/          one file per section (hero/ holds cloud art data)
-  hooks/               reveal, nav compact, active section, drag rail, pointer fx, tab hidden
-  styles/              tokens.css → base.css → nav/hero/sections.css
-  assets/              hero photo, fonts (from the V6 bundle)
+  App.tsx              page order; Home or project page
+  content/site.ts      ALL copy, links, services, projects, project pages, posts, FAQ
+  components/          one file per section (hero/ holds the film controls)
+  hooks/               hero camera, nav mode, project route, pointer label, reduced motion, tab hidden
+  styles/              tokens.css → base.css → nav/hero/sections/project.css
+  assets/              hero, services, film, fonts (from V7)
 deploy/staging/        server config copied into dist/ on deploy
 .github/workflows/     CI/CD
 docs/                  audit, design system, content register, decisions, roadmap, QA
@@ -63,7 +63,8 @@ docs/                  audit, design system, content register, decisions, roadma
 | `PRD.md` | Scope, requirements, acceptance |
 | `AGENTS.md` | Rules for AI coding assistants on this repo |
 | `CHANGELOG.md` | Release notes |
-| `docs/AUDIT_V6.md` | V6 reference audit: findings, fixed vs flagged |
+| `docs/AUDIT_V7.md` | V7 reference audit and plan: findings, fixed vs flagged |
+| `docs/AUDIT_V6.md` | Previous design, history only |
 | `docs/DESIGN_SYSTEM.md` | Tokens, type, motion, breakpoints |
 | `docs/CONTENT.md` | Placeholders and missing assets |
 | `docs/DECISIONS.md` | Why things are the way they are |

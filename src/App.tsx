@@ -1,52 +1,51 @@
-import { useCallback, useRef, useState } from 'react'
-import { AiLab } from './components/AiLab'
+import { useRef, type MouseEvent } from 'react'
 import { Clients } from './components/Clients'
-import { ContactFooter } from './components/ContactFooter'
+import { Contact } from './components/Contact'
 import { Faq } from './components/Faq'
-import { FeaturedWork } from './components/FeaturedWork'
 import { Hero } from './components/hero/Hero'
-import { Menu } from './components/Menu'
+import { Journal } from './components/Journal'
 import { Nav } from './components/Nav'
+import { Process } from './components/Process'
+import { ProjectPage } from './components/ProjectPage'
 import { Services } from './components/Services'
 import { Studio } from './components/Studio'
+import { Work } from './components/Work'
 import { usePageHidden } from './hooks/usePageHidden'
 import { usePointerFx } from './hooks/usePointerFx'
-import { useReveal } from './hooks/useReveal'
+import { useProjectRoute } from './hooks/useProjectRoute'
 
 export default function App() {
-  const rootRef = useRef<HTMLDivElement>(null)
-  const menuButtonRef = useRef<HTMLButtonElement>(null)
-  const [menuOpen, setMenuOpen] = useState(false)
+  const cursorRef = useRef<HTMLDivElement>(null)
   const paused = usePageHidden()
-  useReveal(rootRef)
-  usePointerFx(rootRef)
+  const project = useProjectRoute()
+  usePointerFx(cursorRef)
 
-  const closeMenu = useCallback((returnFocus: boolean) => {
-    setMenuOpen(false)
-    if (returnFocus) menuButtonRef.current?.focus()
-  }, [])
-
-  const className = ['v6', 'js', menuOpen && 'menu-open', paused && 'is-paused'].filter(Boolean).join(' ')
+  // `#services` would leave the project page, so go to its content instead.
+  const skipToProject = (e: MouseEvent) => {
+    e.preventDefault()
+    document.getElementById('case')?.focus()
+  }
 
   return (
-    <div ref={rootRef} id="top" className={className}>
-      <div className="cur" aria-hidden="true">
-        <div className="cur-d">
-          <span className="cur-l">View</span>
-        </div>
-      </div>
-      <Nav menuOpen={menuOpen} onToggleMenu={() => setMenuOpen((o) => !o)} menuButtonRef={menuButtonRef} />
-      <Menu open={menuOpen} onClose={closeMenu} />
-      <main>
+    <div className={paused ? 'is-paused' : undefined}>
+      <a className="skip" href="#services" onClick={project && skipToProject}>
+        Skip to content
+      </a>
+      <Nav project={project} />
+      {/* Stays mounted behind a project page, so filters and scroll position survive the visit. */}
+      <main id="home" hidden={!!project}>
         <Hero />
-        <Services />
         <Studio />
-        <FeaturedWork />
+        <Services />
+        <Work />
+        <Process />
         <Clients />
-        <AiLab />
+        <Journal />
         <Faq />
       </main>
-      <ContactFooter />
+      {project && <ProjectPage project={project} />}
+      <Contact />
+      <div ref={cursorRef} className="cur" aria-hidden="true" />
     </div>
   )
 }
