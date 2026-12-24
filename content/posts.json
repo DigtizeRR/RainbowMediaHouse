@@ -2,6 +2,8 @@
   {
     "published": true,
     "title": "Human-Centric Marketing in a Digital Age: Putting People First",
+    "short": "People first",
+    "tag": "Insights",
     "slug": "human-centric-marketing-in-a-digital-age-putting-people-first",
     "date": "2024-02-02",
     "excerpt": "Customers want genuine connections, not more noise. Why human-centric marketing matters now, and how to put it into practice.",
@@ -14,6 +16,8 @@
   {
     "published": true,
     "title": "The Role of AI in Marketing: When Algorithms Make the Decisions",
+    "short": "When algorithms decide",
+    "tag": "Insights",
     "slug": "the-role-of-ai-in-marketing-when-algorithms-make-the-decisions",
     "date": "2024-01-02",
     "excerpt": "AI makes marketing faster and more personal. It also raises questions about bias, privacy and trust.",
@@ -26,6 +30,8 @@
   {
     "published": true,
     "title": "The Power of Social Media Advertising for Brand Awareness",
+    "short": "Ads that build awareness",
+    "tag": "Insights",
     "slug": "the-power-of-social-media-advertising-for-brand-awareness",
     "date": "2023-12-01",
     "excerpt": "How to choose platforms, build a community and track progress when brand awareness is the goal.",
@@ -38,6 +44,8 @@
   {
     "published": true,
     "title": "Digital Marketing vs. Traditional Marketing: Which Is Right for Your Business?",
+    "short": "Digital or traditional?",
+    "tag": "Insights",
     "slug": "digital-marketing-vs-traditional-marketing-which-is-right-for-your-business",
     "date": "2023-11-01",
     "excerpt": "Both have pros and cons. A plain comparison to help you choose the right mix for your business.",

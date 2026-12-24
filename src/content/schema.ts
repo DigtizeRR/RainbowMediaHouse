@@ -6,6 +6,7 @@ import {
 
 export const DISCIPLINES = ['Branding', 'Designing', 'Marketing'] as const
 export const CATEGORIES = [...DISCIPLINES, 'Website'] as const
+export const POST_TAGS = ['Insights', 'News'] as const
 export const FAQ_TOPICS = ['Getting started', 'Working together', 'AI and production'] as const
 export type Discipline = (typeof DISCIPLINES)[number]
 export type Category = (typeof CATEGORIES)[number]
@@ -184,6 +185,8 @@ export const schema = {
     group('Post', {
       published,
       title: title('Title'),
+      short: text('Short title on the card', { hint: 'Two to five words. Without it, the full title is used.' }),
+      tag: choice('Label on the card', POST_TAGS),
       slug: slug({ hint: 'The page is /blog/address/. Changing it breaks old links.' }),
       date: date('Date'),
       excerpt: para('Summary', { hint: 'Shown in lists and in Google.' }),

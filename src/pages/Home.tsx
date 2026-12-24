@@ -1,6 +1,6 @@
 import { Clients } from '../components/Clients'
 import { Hero } from '../components/hero/Hero'
-import { PostList } from '../components/PostList'
+import { PostCards } from '../components/PostCards'
 import { Say } from '../components/Say'
 import { ServiceRail } from '../components/ServiceRail'
 import { Testimonials } from '../components/Testimonials'
@@ -51,7 +51,7 @@ export function Home({ home, services, work, posts, read, clients, testimonials 
             {home.journal.button}
           </a>
         </div>
-        <PostList posts={posts} read={read} />
+        <PostCards posts={posts} read={read} />
       </section>
     </>
   )

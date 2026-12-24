@@ -13,12 +13,14 @@ export function isDark(color: string) {
 }
 
 export type ServiceCard = Pick<Service, 'name' | 'slug' | 'discipline' | 'includes' | 'picture' | 'tall' | 'bg'>
-export type WorkCard = Pick<Project, 'name' | 'slug' | 'categories' | 'year' | 'cover' | 'bg' | 'fg'>
-export type PostCard = Pick<Post, 'title' | 'slug' | 'date' | 'excerpt' | 'cover'>
+export type WorkCard = Pick<Project, 'name' | 'slug' | 'categories' | 'year' | 'cover' | 'bg' | 'fg'> & { shots: string[] }
+export type PostCard = Pick<Post, 'title' | 'short' | 'tag' | 'slug' | 'date' | 'cover'>
 
 const serviceCard = ({ name, slug, discipline, includes, picture, tall, bg }: Service): ServiceCard => ({ name, slug, discipline, includes, picture, tall, bg })
-const workCard = ({ name, slug, categories, year, cover, bg, fg }: Project): WorkCard => ({ name, slug, categories, year, cover, bg, fg })
-const postCard = ({ title, slug, date, excerpt, cover }: Post): PostCard => ({ title, slug, date, excerpt, cover })
+const workCard = ({ name, slug, categories, year, cover, bg, fg, gallery }: Project): WorkCard => ({
+  name, slug, categories, year, cover, bg, fg, shots: gallery.slice(0, 3).map((g) => g.src),
+})
+const postCard = ({ title, short, tag, slug, date, cover }: Post): PostCard => ({ title, short, tag, slug, date, cover })
 
 function pick<T extends { slug: string }>(from: T[], slugs: string[]) {
   return slugs.flatMap((s) => from.find((x) => x.slug === s) ?? [])
@@ -91,7 +93,7 @@ export function resolve(content: Content, path: string, drafts = false): View | 
       return view(servicesPage.seo, CLOUDS, { kind: 'services', servicesPage, process, services: services.map(serviceCard) })
     }
     case '/work/':
-      return view(content.workPage.seo, CLOUDS, { kind: 'work', workPage: content.workPage, work: projects.map(workCard) })
+      return view(content.workPage.seo, on('var(--ink)'), { kind: 'work', workPage: content.workPage, work: projects.map(workCard) })
     case '/clients/': {
       const { clientsPage, clients, testimonials } = content
       return view(clientsPage.seo, CLOUDS, { kind: 'clients', clientsPage, clients, testimonials })

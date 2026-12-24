@@ -1,6 +1,6 @@
 import { Markdown } from '../components/Markdown'
 import { Mast } from '../components/Mast'
-import { PostList } from '../components/PostList'
+import { PostCards } from '../components/PostCards'
 import { formatDate } from '../content/format'
 import type { PropsOf } from '../site/view'
 
@@ -22,7 +22,7 @@ export function PostPage({ post, blogPage, more }: PropsOf<'post'>) {
       {more.length > 0 && (
         <section id="journal" aria-labelledby="hj">
           <h2 id="hj">{blogPage.more}</h2>
-          <PostList posts={more} read={blogPage.read} />
+          <PostCards posts={more} read={blogPage.read} />
         </section>
       )}
     </>

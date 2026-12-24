@@ -15,6 +15,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - The CMS runs on staging: https://staging.rainbowmediahouse.com/admin/. Edits show on the site at once and are backed up daily.
 
 ### Changed
+- Work opens with project photos on a turning 3D ring that can be dragged.
+- Projects are large covers in two columns; under the pointer the pictures take turns, the name rolls and an arrow appears.
+- Blog posts are tall glass covers with a short title and a label, both editable in the CMS.
+- Questions are glass cards.
 - Home opens in the clouds. Scrolling parts them, shows the rainbow, then raises the hill with the television.
 - Header: logo in the middle, links on both sides, current page in red, frosted glass while scrolling.
 - Services are tall photo cards with frosted labels; on Home they drift in an endless row right after the film.
