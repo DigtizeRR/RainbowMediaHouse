@@ -14,8 +14,6 @@
       "src": "/uploads/work/hartvan-clothing-3.webp",
       "alt": "Person carrying a white canvas tote bag with the Hartvan logo"
     },
-    "bg": "var(--ink)",
-    "fg": "var(--sun)",
     "facts": [
       {
         "term": "Client",
@@ -99,8 +97,6 @@
       "src": "/uploads/work/ell-diamonds-1.webp",
       "alt": "White ELL Diamonds gift box with a red ribbon"
     },
-    "bg": "#BFD8EC",
-    "fg": "#1B2C73",
     "facts": [
       {
         "term": "Client",
@@ -176,8 +172,6 @@
       "src": "/uploads/work/panash-wellness-3.webp",
       "alt": "Panash bottle with roses and a brass vase"
     },
-    "bg": "var(--green)",
-    "fg": "var(--paper)",
     "facts": [
       {
         "term": "Client",
@@ -240,8 +234,6 @@
       "src": "/uploads/work/krishna-dairy-1.webp",
       "alt": "Blue Krishna Full Cream Milk pouch"
     },
-    "bg": "var(--blue)",
-    "fg": "var(--paper)",
     "facts": [
       {
         "term": "Client",
@@ -321,8 +313,6 @@
       "src": "/uploads/work/just-beanify-10.webp",
       "alt": "Woman in a teal headscarf holding a Just Beanify cup"
     },
-    "bg": "var(--sun)",
-    "fg": "var(--ink)",
     "facts": [
       {
         "term": "Client",
@@ -407,8 +397,6 @@
       "src": "/uploads/work/muwin-3.webp",
       "alt": "Yellow and white dip-dyed Muwin T-shirt, worn with a straw hat"
     },
-    "bg": "var(--red)",
-    "fg": "var(--paper)",
     "facts": [
       {
         "term": "Client",
@@ -484,8 +472,6 @@
       "src": "/uploads/work/bare-minimum-8.webp",
       "alt": "Bare Minimum shampoo, conditioner and hair oil"
     },
-    "bg": "#E9DDC8",
-    "fg": "#9E2B12",
     "facts": [
       {
         "term": "Client",
@@ -567,8 +553,6 @@
       "src": "/uploads/work/madhusudan-group-9.webp",
       "alt": "Purple Madhusudan Group presentation folders"
     },
-    "bg": "#4B2E83",
-    "fg": "var(--paper)",
     "facts": [
       {
         "term": "Client",
@@ -648,8 +632,6 @@
       "src": "/uploads/work/onlyplant-nutrition-5.webp",
       "alt": "Hand holding up a blue Onlyplant box"
     },
-    "bg": "#F2C4D0",
-    "fg": "#5A1230",
     "facts": [
       {
         "term": "Client",
@@ -725,8 +707,6 @@
       "src": "/uploads/work/social-media-2.webp",
       "alt": "Cafe Culture post: Delicious burger, order now"
     },
-    "bg": "#17325C",
-    "fg": "var(--sun)",
     "facts": [
       {
         "term": "Clients",
@@ -800,8 +780,6 @@
       "src": "/uploads/work/logo-design-4.webp",
       "alt": "Hartvan Clothing logo"
     },
-    "bg": "var(--paper)",
-    "fg": "var(--ink)",
     "facts": [
       {
         "term": "Clients",
@@ -864,8 +842,6 @@
       "src": "/uploads/work/website-design-development-6.webp",
       "alt": "ELL Diamonds home page on a desktop screen"
     },
-    "bg": "#5B3FC4",
-    "fg": "var(--paper)",
     "facts": [
       {
         "term": "Clients",

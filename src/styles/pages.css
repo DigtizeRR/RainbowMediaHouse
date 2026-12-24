@@ -5,7 +5,7 @@ main[style*="--c:var(--sand)"] .arch{--a3:var(--blue);--a4:var(--blue)}
 
 /* top of an inner page */
 .mast{position:relative;isolation:isolate;overflow:clip;min-height:min(86svh,820px);padding:150px var(--gut) clamp(36px,4.4vw,64px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;background:var(--c);color:var(--t)}
-main[style*="--c:var(--sand)"] .mast{background:linear-gradient(color-mix(in srgb,var(--paper) 52%,transparent) 55%,var(--paper)),url(../assets/hero/desk-sky.webp) 50% 0/cover}
+main[style*="--c:var(--sand)"] .mast,#case .top{background:linear-gradient(color-mix(in srgb,var(--paper) 52%,transparent) 55%,var(--paper)),url(../assets/hero/desk-sky.webp) 50% 0/cover}
 .mast>div{margin-top:auto}
 .mast h1{font-size:clamp(56px,11.4vw,200px);line-height:.96;max-width:9.5ch;text-shadow:none}
 .mast .lead,#case .lead{font:500 clamp(22px,2.5vw,38px)/1.18 var(--disp);max-width:26ch;margin-top:clamp(18px,2vw,30px);text-wrap:balance}
@@ -52,14 +52,19 @@ main[style*="--c:var(--sand)"] .mast{background:linear-gradient(color-mix(in srg
 .index a:hover b{color:var(--red);transform:translateX(24px)}
 
 /* one project */
-#case .top{position:relative;background:var(--c);color:var(--t);padding:130px var(--gut) 0;display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,40vw,640px);gap:28px clamp(24px,4vw,64px);margin-bottom:clamp(60px,9vw,140px)}
+#case .top{padding:130px var(--gut) clamp(40px,5vw,76px);display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,42vw,640px);grid-template-rows:auto auto auto 1fr;gap:28px clamp(24px,4vw,64px)}
 #case .back,#case h1{grid-column:1/-1}#case .back{justify-self:start}
 #case h1{font-size:clamp(52px,12vw,210px);line-height:.96;text-shadow:none}
-#case .shot{aspect-ratio:1;overflow:hidden;border-radius:clamp(14px,1.5vw,22px);margin-bottom:calc(clamp(60px,9vw,140px)*-1)}#case .shot img{width:100%;height:100%;object-fit:cover}
-#case dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}#case dt{color:var(--ink2);font-size:14px}#case dd{margin:4px 0 0;font-weight:600}
+/* the picture sits in a glass frame, the facts beside it */
+#case .shot{grid-area:3/2/5;align-self:start;aspect-ratio:1;padding:clamp(8px,.9vw,14px);border-radius:clamp(18px,2vw,30px)}#case .shot img{width:100%;height:100%;object-fit:cover;border-radius:clamp(12px,1.3vw,20px)}
+#case dl{align-self:end;display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:clamp(20px,2.2vw,32px);border-radius:clamp(14px,1.5vw,22px)}#case dt{color:var(--ink2);font-size:14px}#case dd{margin:4px 0 0;font-weight:600}
 #case section{padding-block:clamp(40px,5vw,76px)}
-#case .two{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}#case .two h2{font-size:clamp(30px,4vw,58px)}#case .two>p{font-size:19px}
-#case .next{display:flex;align-items:center;justify-content:space-between;gap:32px;background:var(--c2);color:var(--t2);text-decoration:none;padding:64px var(--gut);margin-top:clamp(40px,5vw,76px)}#case .next b{display:block;font:400 clamp(48px,9vw,160px)/.92 var(--poster);text-transform:uppercase}
+#case .story{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(14px,1.5vw,22px);padding-block:clamp(64px,8vw,120px)}
+.story>div{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(32px,5vw,72px);padding:clamp(24px,3vw,44px);border-radius:clamp(14px,1.5vw,22px)}.story h2{font-size:clamp(28px,3.3vw,50px)}.story p{font-size:19px;max-width:52ch}
+#case .two{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}#case .two h2{font-size:clamp(30px,4vw,58px)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;align-content:start}.chips li{padding:12px 20px;border-radius:99px;font-weight:500;font-size:17px}
+#case .onward{padding-block:clamp(64px,8vw,120px)}
+.next{display:flex;align-items:center;justify-content:space-between;gap:32px;text-decoration:none;padding:clamp(20px,2.6vw,40px);border-radius:clamp(18px,2vw,30px)}.next b{display:block;font:400 clamp(44px,8vw,140px)/.95 var(--poster);text-transform:uppercase}
 .thumb{flex:none;width:clamp(110px,22vw,340px);aspect-ratio:1;overflow:hidden;border-radius:clamp(14px,1.5vw,22px)}.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}.next:hover .thumb img{transform:scale(1.06)}
 /* pictures in a row; motion.css pins the row and moves it with the scroll */
 #case .reel{--h:min(62svh,84vw);--gap:20px;padding-inline:0}
@@ -89,7 +94,7 @@ main[style*="--c:var(--sand)"] .mast{background:linear-gradient(color-mix(in srg
   .mast{min-height:84svh}.mast .arch{height:46%;right:-34px;bottom:auto;top:96px}.mast h1{font-size:clamp(56px,17vw,120px)}.mast .lead{max-width:22ch}
   .ringed{--w:min(58vw,36svh);min-height:92svh}.ringed h1{font-size:clamp(54px,19vw,120px)}
   .mast.long{padding-top:140px}.mast.long .arch{display:none}.mast.long h1{font-size:clamp(36px,10vw,72px)}
-  .intro,#founder,#case .two,#case .top{grid-template-columns:minmax(0,1fr)}#case dl{grid-template-columns:1fr 1fr}
+  .intro,#founder,#case .two,#case .top{grid-template-columns:minmax(0,1fr)}#case .shot{grid-area:auto}
   .stack li{min-height:52svh}
   #case h1{font-size:clamp(52px,16vw,120px)}
   .index span{display:none}

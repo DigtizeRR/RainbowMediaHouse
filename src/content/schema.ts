@@ -169,8 +169,6 @@ export const schema = {
       year: number('Year'),
       lead: para('Introduction'),
       cover: picture('Cover', { required: true }),
-      bg: color('Colour'),
-      fg: color('Text colour', { hint: 'Must be easy to read on the colour.' }),
       facts: list('Facts', 'fact', group('Fact', { term: title('Label'), detail: title('Text') }), { title: 'term' }),
       parts: list('Story', 'part', group('Part', { heading: title('Heading'), text: para('Text') }), { title: 'heading' }),
       delivered: list('What we delivered', 'item', title('Item')),

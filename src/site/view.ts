@@ -13,12 +13,12 @@ export function isDark(color: string) {
 }
 
 export type ServiceCard = Pick<Service, 'name' | 'slug' | 'discipline' | 'includes' | 'picture' | 'tall' | 'bg'>
-export type WorkCard = Pick<Project, 'name' | 'slug' | 'categories' | 'year' | 'cover' | 'bg' | 'fg'> & { shots: string[] }
+export type WorkCard = Pick<Project, 'name' | 'slug' | 'categories' | 'year' | 'cover'> & { shots: string[] }
 export type PostCard = Pick<Post, 'title' | 'short' | 'tag' | 'slug' | 'date' | 'cover'>
 
 const serviceCard = ({ name, slug, discipline, includes, picture, tall, bg }: Service): ServiceCard => ({ name, slug, discipline, includes, picture, tall, bg })
-const workCard = ({ name, slug, categories, year, cover, bg, fg, gallery }: Project): WorkCard => ({
-  name, slug, categories, year, cover, bg, fg, shots: gallery.slice(0, 3).map((g) => g.src),
+const workCard = ({ name, slug, categories, year, cover, gallery }: Project): WorkCard => ({
+  name, slug, categories, year, cover, shots: gallery.slice(0, 3).map((g) => g.src),
 })
 const postCard = ({ title, short, tag, slug, date, cover }: Post): PostCard => ({ title, short, tag, slug, date, cover })
 
@@ -55,7 +55,7 @@ export type View = {
 }
 
 const on = (bg: string, fg = 'var(--paper)'): Ground => ({ bg, fg })
-/** Inner pages open on the pale cloud picture (`.mast`). */
+/** Inner pages open on the pale cloud picture (`.mast`, `#case .top`). */
 const CLOUDS = on('var(--sand)', 'var(--ink)')
 const SUFFIX = ' — '
 
@@ -130,7 +130,7 @@ export function resolve(content: Content, path: string, drafts = false): View | 
     const i = projects.findIndex((p) => p.slug === slug)
     if (i < 0) return
     const project = projects[i]
-    return view(titled(project.name, project.lead), on(project.bg, project.fg), {
+    return view(titled(project.name, project.lead), CLOUDS, {
       kind: 'project',
       project,
       detail: content.workPage.detail,

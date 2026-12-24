@@ -16,8 +16,6 @@ export function ProjectPage({ project, detail, next }: PropsOf<'project'>) {
         <div className="shot" style={{ viewTransitionName: `cover-${slug}` }}>
           <img src={cover.src} alt={cover.alt} width="1080" height="1080" fetchPriority="high" />
         </div>
-      </div>
-      <section>
         <dl>
           {facts.map((f) => (
             <div key={f.term}>
@@ -26,13 +24,17 @@ export function ProjectPage({ project, detail, next }: PropsOf<'project'>) {
             </div>
           ))}
         </dl>
-      </section>
-      {parts.map((p) => (
-        <section key={p.heading} className="two">
-          <h2>{p.heading}</h2>
-          <p>{p.text}</p>
+      </div>
+      {parts.length > 0 && (
+        <section className="story">
+          {parts.map((p) => (
+            <div key={p.heading} className="rise">
+              <h2>{p.heading}</h2>
+              <p>{p.text}</p>
+            </div>
+          ))}
         </section>
-      ))}
+      )}
       {gallery.length > 0 && (
         <section className="reel" style={{ '--n': gallery.length }} aria-label="Pictures">
           <div className="window" tabIndex={0} role="group" aria-label="Project pictures">
@@ -49,7 +51,7 @@ export function ProjectPage({ project, detail, next }: PropsOf<'project'>) {
       {delivered.length > 0 && (
         <section className="two">
           <h2>{detail.delivered}</h2>
-          <ul className="lines">
+          <ul className="chips">
             {delivered.map((d) => (
               <li key={d}>{d}</li>
             ))}
@@ -57,15 +59,17 @@ export function ProjectPage({ project, detail, next }: PropsOf<'project'>) {
         </section>
       )}
       {next.slug !== slug && (
-        <a className="next" style={{ '--c2': next.bg, '--t2': next.fg }} href={`/work/${next.slug}/`} data-cur="Next">
-          <span>
-            {detail.next}
-            <b>{next.name}</b>
-          </span>
-          <span className="thumb" style={{ viewTransitionName: `cover-${next.slug}` }}>
-            <img src={next.cover.src} alt="" width="1080" height="1080" loading="lazy" />
-          </span>
-        </a>
+        <section className="onward">
+          <a className="next" href={`/work/${next.slug}/`} data-cur="Next">
+            <span>
+              {detail.next}
+              <b>{next.name}</b>
+            </span>
+            <span className="thumb" style={{ viewTransitionName: `cover-${next.slug}` }}>
+              <img src={next.cover.src} alt="" width="1080" height="1080" loading="lazy" />
+            </span>
+          </a>
+        </section>
       )}
     </article>
   )
