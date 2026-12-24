@@ -73,6 +73,6 @@ jobs:
           FTP_PASS: ${{ secrets.STAGING_FTP_PASSWORD }}
         run: |
           echo "$GITHUB_SHA" > restart.txt
-          curl -sS --fail --ssl-reqd --retry 3 --user "$FTP_USER:$FTP_PASS" -T restart.txt ftp://s11776.bom1.stableserver.net/app/tmp/restart.txt
+          curl -sS --fail --ssl-reqd --retry 5 --retry-all-errors --retry-delay 5 --user "$FTP_USER:$FTP_PASS" -T restart.txt ftp://s11776.bom1.stableserver.net/app/tmp/restart.txt
           sleep 5
           curl -sS --fail --retry 5 --retry-all-errors -o /dev/null https://staging.rainbowmediahouse.com/api/session
