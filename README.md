@@ -60,6 +60,7 @@ CMS on staging: https://staging.rainbowmediahouse.com/admin/
 - The app is defined in cPanel → **Setup Node.js App**: Node 22, root `staging.rainbowmediahouse.com/app`, startup file `build/server/main.js`, variables `DATA_DIR=/home/rainbowm/rainbow-cms-data` and `NOINDEX=1`.
 - Content, uploads, editors and old versions live in `DATA_DIR`, outside the folder that deploys can reach. `content/` in this repo only filled it on the first start: **changing `content/` here does not change staging.** Edit in the CMS.
 - Backup: a daily cron job keeps 14 days of `DATA_DIR` in `/home/rainbowm/rainbow-cms-backups`. To restore, stop the app, unpack the archive in `/home/rainbowm`, start the app.
+- The contact form mails the address in the CMS (**Site settings → Email**) through the server's `/usr/sbin/sendmail`. At most 30 messages an hour, against spam. `npm run dev` prints messages instead of sending them.
 - Locked out: delete `private/users.json` in `DATA_DIR`, open `/admin/`, and use the code from `private/setup-code.txt`.
 
 Details:

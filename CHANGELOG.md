@@ -15,6 +15,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - The CMS runs on staging: https://staging.rainbowmediahouse.com/admin/. Edits show on the site at once and are backed up daily.
 
 ### Changed
+- The contact form sends its message directly instead of opening the visitor's mail app.
 - The real Rainbow Media House logo replaces the drawn mark, also as the browser icon.
 - Home shows a selection and links to the full pages. The contact form moved to its own page.
 

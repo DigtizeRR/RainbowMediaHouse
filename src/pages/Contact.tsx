@@ -4,29 +4,24 @@ import { external } from '../content/link'
 import type { Content } from '../content/schema'
 import type { PropsOf } from '../site/view'
 
-/** Opens the visitor's mail app with the form fields filled in. No backend. */
-function sendByMail(form: HTMLFormElement, to: string) {
-  const data = new FormData(form)
-  const v = (name: string) => String(data.get(name))
-  const body = [
-    `Name: ${v('name')}`,
-    `Company: ${v('company')}`,
-    `Email: ${v('email')}`,
-    `Phone: ${v('phone') || '-'}`,
-    '',
-    v('msg'),
-  ].join('\n')
-  const subject = `Project enquiry from ${v('company')}`
-  window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-}
-
 export function Contact({ contactPage, site }: PropsOf<'contact'> & { site: Content['site'] }) {
   const { top, formHeading, form, careers } = contactPage
-  const [sent, setSent] = useState(false)
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    sendByMail(e.currentTarget, site.email)
-    setSent(true)
+    if (state === 'sending') return
+    const el = e.currentTarget
+    setState('sending')
+    try {
+      const body = JSON.stringify(Object.fromEntries(new FormData(el)))
+      const res = await fetch('/api/contact', { method: 'POST', body })
+      if (!res.ok) throw new Error(res.statusText)
+      el.reset()
+      setState('sent')
+    } catch {
+      // The answers stay in the form.
+      setState('failed')
+    }
   }
 
   return (
@@ -42,29 +37,34 @@ export function Contact({ contactPage, site }: PropsOf<'contact'> & { site: Cont
         <form onSubmit={submit}>
           <label>
             {form.name}
-            <input name="name" autoComplete="name" required />
+            <input name="name" maxLength={100} autoComplete="name" required />
           </label>
           <label>
             {form.company}
-            <input name="company" autoComplete="organization" required />
+            <input name="company" maxLength={100} autoComplete="organization" required />
           </label>
           <label>
             {form.email}
-            <input name="email" type="email" autoComplete="email" required />
+            <input name="email" maxLength={200} type="email" autoComplete="email" required />
           </label>
           <label>
             {form.phone}
-            <input name="phone" type="tel" autoComplete="tel" />
+            <input name="phone" maxLength={50} type="tel" autoComplete="tel" />
           </label>
           <label className="wide">
             {form.message}
-            <textarea name="msg" rows={3} />
+            <textarea name="msg" maxLength={5000} rows={3} />
           </label>
-          <button className="btn solid" type="submit">
+          {/* Trap for robots; people never see it. */}
+          <label hidden>
+            Homepage
+            <input name="homepage" tabIndex={-1} autoComplete="off" />
+          </label>
+          <button className="btn solid" type="submit" aria-disabled={state === 'sending'}>
             {form.button}
           </button>
           <p id="sent" role="status">
-            {sent ? `${form.sent} ${site.email}.` : form.note}
+            {state === 'sent' ? form.sent : state === 'failed' ? `${form.failed} ${site.email}.` : form.note}
           </p>
         </form>
         <div className="careers">

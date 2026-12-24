@@ -15,7 +15,7 @@ The approved **Version 7** design from `Refrence/`, extended to separate pages a
 
 ## 3. Non-goals (this phase)
 
-- Analytics, form backend. The contact form opens the visitor's mail app.
+- Analytics.
 - WebGL / canvas. V7 is CSS transforms, pictures and one video.
 
 ## 4. Users
@@ -37,7 +37,7 @@ The approved **Version 7** design from `Refrence/`, extended to separate pages a
 | `/clients/` | 46 logos, testimonials |
 | `/blog/`, `/blog/…/` | Posts |
 | `/faqs/` | 16 questions in 3 topics |
-| `/contact/` | Form → prefilled `mailto:`; careers |
+| `/contact/` | Form → email to the site address; careers |
 | 404 | Off air |
 | `/admin/` | CMS |
 
@@ -47,7 +47,7 @@ Every page: menu, footer with links, socials and the "Designed by Digtize" credi
 
 ### Functional
 - F1 Every page opens directly at its address; no link points to a missing page; old WordPress addresses redirect.
-- F2 Form validates required fields natively, then opens `mailto:hello@rainbowmediahouse.com` with subject and body filled.
+- F2 Form validates required fields natively, then emails the site address (CMS → Site settings) with the visitor as reply address. If that fails, it keeps the answers and shows the address.
 - F3 Back returns to the same place on the previous page.
 - F4 CMS: sign-in, edit, preview before saving, drafts, history, media, editors. A save is on the site at once when the CMS is hosted.
 

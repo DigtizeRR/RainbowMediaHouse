@@ -5,12 +5,13 @@ import { resolve } from 'node:path'
 import * as renderer from '../src/site/render.tsx'
 import { createApp } from './app.ts'
 import { sendFile } from './files.ts'
+import { sendmail } from './mail.ts'
 import { openData } from './paths.ts'
 
 const root = resolve(import.meta.dirname, '../..')
 const client = resolve(root, 'build/client')
 const template = readFileSync(resolve(client, 'index.html'), 'utf8')
-const app = createApp({ ...openData(root), load: async () => ({ template, renderer }), cache: true })
+const app = createApp({ ...openData(root), load: async () => ({ template, renderer }), cache: true, mail: sendmail })
 const ADMIN_POLICY =
   "default-src 'self'; script-src 'self' 'inline-speculation-rules'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'"
 

@@ -5,6 +5,7 @@ import { isDocId, schema, type Content } from '../src/content/schema.ts'
 import type * as Renderer from '../src/site/render.tsx'
 import { Auth, MIN_PASSWORD } from './auth.ts'
 import { listUploads, receiveUpload, removeUpload, sendFile, UploadError } from './files.ts'
+import type { Mail } from './mail.ts'
 import { Store } from './store.ts'
 
 type Options = {
@@ -15,6 +16,8 @@ type Options = {
   load: (path: string) => Promise<{ template: string; renderer: typeof Renderer }>
   /** Keep rendered pages until the content changes. */
   cache: boolean
+  /** Delivers a message from the contact form. */
+  mail: (mail: Mail) => Promise<void>
 }
 
 class Reply extends Error {
@@ -31,6 +34,9 @@ const refuse = (status: number, message: string) => new Reply(status, { message 
 const COOKIE = 'rmh_session'
 const MAX_JSON = 4 * 1024 * 1024
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+/** Stricter, because it goes into a mail header. */
+const REPLY_TO = /^[\w.!#$%&'*+/=?^`{|}~-]+@[\w-]+(\.[\w-]+)+$/
+const MESSAGES_PER_HOUR = 30
 
 async function readJson(req: IncomingMessage) {
   const chunks: Buffer[] = []
@@ -62,6 +68,14 @@ function emailOf(body: Record<string, unknown>) {
   return email
 }
 
+/** A field of the contact form. */
+function answerOf(body: Record<string, unknown>, key: string, max: number, required = true) {
+  const value = textOf(body, key).trim()
+  if (required && !value) throw refuse(422, `Missing ${key}`)
+  if (value.length > max) throw refuse(422, `The ${key} is too long`)
+  return value
+}
+
 function newPasswordOf(body: Record<string, unknown>) {
   const password = textOf(body, 'password')
   if (password.length < MIN_PASSWORD) throw refuse(422, `Use at least ${MIN_PASSWORD} characters for the password`)
@@ -69,12 +83,13 @@ function newPasswordOf(body: Record<string, unknown>) {
 }
 
 /** Answers the CMS API (`/api/`), uploads and pages. Built assets are served by the caller. */
-export function createApp({ content: contentDir, uploads, secret, load, cache }: Options) {
+export function createApp({ content: contentDir, uploads, secret, load, cache, mail }: Options) {
   const store = new Store(contentDir, join(secret, 'history'))
   const auth = new Auth(secret)
   auth.setupCode()
   const pages = new Map<string, string>()
   let pagesRev = ''
+  let messages: number[] = []
 
   function setSession(req: IncomingMessage, res: ServerResponse, token: string) {
     const secure = req.headers['x-forwarded-proto'] === 'https' || 'encrypted' in req.socket
@@ -110,6 +125,27 @@ export function createApp({ content: contentDir, uploads, secret, load, cache }:
         if (!verdict) throw refuse(401, 'Wrong email or password')
         setSession(req, res, auth.issue(email))
         return { user: email }
+      }
+      case 'POST /contact': {
+        const body = await readJson(req)
+        const name = answerOf(body, 'name', 100)
+        const company = answerOf(body, 'company', 100)
+        const email = answerOf(body, 'email', 200)
+        const phone = answerOf(body, 'phone', 50, false)
+        const msg = answerOf(body, 'msg', 5000, false)
+        if (!REPLY_TO.test(email)) throw refuse(422, 'Enter a valid email address')
+        // Visitors never see this field, so only a robot fills it in. It is told that all went well.
+        if (body.homepage) return {}
+        messages = messages.filter((at) => at > Date.now() - 3600_000)
+        if (messages.length >= MESSAGES_PER_HOUR) throw refuse(429, 'Too many messages')
+        messages.push(Date.now())
+        await mail({
+          to: store.all().content.site.email,
+          replyTo: email,
+          subject: `Project enquiry from ${company}`,
+          text: `Name: ${name}\nCompany: ${company}\nEmail: ${email}\nPhone: ${phone || '-'}\n\n${msg}\n`,
+        })
+        return {}
       }
     }
 

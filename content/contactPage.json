@@ -15,8 +15,9 @@
     "phone": "Phone (optional)",
     "message": "What are you working on? (optional)",
     "button": "Get in touch",
-    "note": "This opens your mail app with the details filled in.",
-    "sent": "If your mail app did not open, write to"
+    "note": "Your message goes straight to our team.",
+    "sent": "Thank you. Your message is on its way to us.",
+    "failed": "Your message could not be sent. Please write to"
   },
   "careers": {
     "heading": "Join our colorful team to create some magic!",

@@ -8,6 +8,7 @@ import { after, before, test } from 'node:test'
 import type * as Renderer from '../src/site/render.tsx'
 import { notFoundView, resolve } from '../src/site/view.ts'
 import { createApp } from './app.ts'
+import { compose, type Mail } from './mail.ts'
 
 const EMAIL = 'editor@example.com'
 const PASSWORD = 'correct horse battery'
@@ -15,6 +16,8 @@ let dir = ''
 let base = ''
 let cookie = ''
 let server: Server
+const sent: Mail[] = []
+let mailWorks = true
 
 // The page text does not matter here, only which page is chosen; the view is returned as JSON.
 const renderer = {
@@ -34,6 +37,10 @@ before(async () => {
     secret: join(dir, 'private'),
     load: async () => ({ template: '', renderer }),
     cache: true,
+    mail: async (m) => {
+      if (!mailWorks) throw new Error('Expected by the test: mail is down')
+      sent.push(m)
+    },
   })
   server = createServer((req, res) => void app(req, res))
   await new Promise<void>((done) => server.listen(0, '127.0.0.1', done))
@@ -155,4 +162,37 @@ test('a new password ends old sessions; five wrong passwords lock the account', 
   assert.equal((await call('GET', '/api/users')).status, 200)
   for (let i = 0; i < 5; i++) assert.equal((await call('POST', '/api/login', { email: EMAIL, password: 'wrong' })).status, 401)
   assert.equal((await call('POST', '/api/login', { email: EMAIL, password: `${PASSWORD}!` })).status, 429)
+})
+
+test('contact form: delivers with the visitor as reply address, refuses bad input, reports failure, limits floods', async () => {
+  const good = { name: 'Zoë', company: 'कल & Co', email: 'zoe@example.com', phone: '', msg: 'Hello\nthere', homepage: '' }
+  const post = (body: unknown, headers = {}) => call('POST', '/api/contact', body, { cookie: '', ...headers })
+  assert.equal((await post(good)).status, 200)
+  assert.equal(sent[0].to, (await call('GET', '/api/content/site')).json().value.email)
+  assert.equal(sent[0].replyTo, 'zoe@example.com')
+  assert.match(sent[0].text, /Zoë[^]*Hello\nthere/)
+
+  const injected = 'a@example.com\nBcc: victim@example.com'
+  for (const bad of [{ name: ' ' }, { email: injected }, { email: 'a@b.co>,<c@d.co' }, { email: 'nope' }, { msg: 'x'.repeat(5001) }, { phone: 5 }]) {
+    assert.ok([400, 422].includes((await post({ ...good, ...bad })).status), JSON.stringify(bad).slice(0, 60))
+  }
+  assert.equal((await post(good, { origin: 'https://evil.example' })).status, 403)
+  assert.equal((await post({ ...good, homepage: 'http://spam.example' })).status, 200)
+  assert.equal(sent.length, 1)
+
+  mailWorks = false
+  assert.equal((await post(good)).status, 500)
+  mailWorks = true
+  for (let i = 0; i < 28; i++) assert.equal((await post(good)).status, 200)
+  assert.equal((await post(good)).status, 429)
+})
+
+test('a company name cannot add mail headers', () => {
+  const subject = 'Project enquiry from X\nBcc: victim@example.com कल'
+  const raw = compose({ to: 'us@example.com', replyTo: 'a@example.com', subject, text: 'Hi' })
+  const head = raw.slice(0, raw.indexOf('\n\n'))
+  assert.doesNotMatch(head, /Bcc/)
+  const words = [.../^Subject: ([^]*?)\n(?! )/m.exec(head)![1].matchAll(/=\?UTF-8\?B\?(.*?)\?=/g)]
+  assert.equal(words.map((w) => Buffer.from(w[1], 'base64').toString()).join(''), subject)
+  assert.ok(words.every((w) => w[0].length <= 75))
 })

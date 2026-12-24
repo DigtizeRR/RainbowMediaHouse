@@ -4,6 +4,7 @@ import { createServer } from 'node:http'
 import { createServer as createVite } from 'vite'
 import type * as Renderer from '../src/site/render.tsx'
 import { createApp } from './app.ts'
+import type { Mail } from './mail.ts'
 import { openData } from './paths.ts'
 
 const root = process.cwd()
@@ -17,7 +18,9 @@ const load = async (url: string) => ({
   template: await vite.transformIndexHtml(url, readFileSync('index.html', 'utf8')),
   renderer: (await vite.ssrLoadModule('/src/site/render.tsx')) as typeof Renderer,
 })
-const app = createApp({ ...openData(root), load, cache: false })
+// Nothing is sent from a developer's computer.
+const mail = async (m: Mail) => console.log('Contact form:', m)
+const app = createApp({ ...openData(root), load, cache: false, mail })
 
 server.on('request', (req, res) => {
   const fail = (e: unknown) => {
