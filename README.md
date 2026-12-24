@@ -53,13 +53,20 @@ Once the CMS is hosted, the server renders the pages from `DATA_DIR`. Stop the s
 Pipeline: `.github/workflows/ci-cd.yml`
 
 1. Every push and pull request: `npm ci` → `npm run lint` → `npm test` → `npm run build`.
-2. Push to `main` (or **Actions → CI/CD → Run workflow** on `main`): uploads `dist/` (the static site, without the CMS) to staging over FTPS.
+2. Push to `main` (or **Actions → CI/CD → Run workflow** on `main`): uploads the Node app (site and CMS) to staging over FTPS, restarts it and checks that it answers.
+
+CMS on staging: https://staging.rainbowmediahouse.com/admin/
+
+- The app is defined in cPanel → **Setup Node.js App**: Node 22, root `staging.rainbowmediahouse.com/app`, startup file `build/server/main.js`, variables `DATA_DIR=/home/rainbowm/rainbow-cms-data` and `NOINDEX=1`.
+- Content, uploads, editors and old versions live in `DATA_DIR`, outside the folder that deploys can reach. `content/` in this repo only filled it on the first start: **changing `content/` here does not change staging.** Edit in the CMS.
+- Backup: a daily cron job keeps 14 days of `DATA_DIR` in `/home/rainbowm/rainbow-cms-backups`. To restore, stop the app, unpack the archive in `/home/rainbowm`, start the app.
+- Locked out: delete `private/users.json` in `DATA_DIR`, open `/admin/`, and use the code from `private/setup-code.txt`.
 
 Details:
 - Host: cPanel account `rainbowm` on `s11776.bom1.stableserver.net`. Staging docroot `/home/rainbowm/staging.rainbowmediahouse.com`.
 - FTP account `deploy-staging@rainbowmediahouse.com` is jailed to the staging folder; it cannot reach the WordPress site or the other domains on the account.
 - Credentials live in the GitHub **staging** environment secrets (`STAGING_FTP_USERNAME`, `STAGING_FTP_PASSWORD`). Only `main` may deploy to that environment.
-- `deploy/staging/` holds server files added at deploy time: `.htaccess` (HTTPS redirect, `noindex`, no-cache HTML, 404 page, redirects from the WordPress addresses), `assets.htaccess` (1-year immutable cache for hashed files), `robots.txt` (disallow all).
+- `deploy/staging/` holds `.htaccess` (Node app settings from cPanel, HTTPS redirect, `noindex`, redirects from the WordPress addresses), `robots.txt` (disallow all) and `assemble.sh`, which collects the upload.
 - Uploads are incremental: the action keeps `.ftp-deploy-sync-state.json` on the server and only sends changed files. Files it did not upload (cPanel's `.user.ini`, `php.ini`, `cgi-bin/`) are left alone.
 
 Rotate the FTP password: cPanel → FTP Accounts → `deploy-staging` → Change Password, then update `STAGING_FTP_PASSWORD` in GitHub → Settings → Environments → staging.
@@ -77,7 +84,7 @@ src/
   styles/              tokens.css → base.css → nav/hero/sections/pages.css → motion.css
 admin/                 the CMS screens
 server/                CMS API, sign-in, content files, uploads; export.ts writes dist/
-deploy/staging/        server config copied into dist/ on deploy
+deploy/staging/        server config and the script that collects the upload
 .github/workflows/     CI/CD
 docs/                  audit, design system, content register, decisions, roadmap, QA
 ```

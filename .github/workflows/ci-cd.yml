@@ -1,7 +1,7 @@
 name: CI/CD
 
 # Every push and PR: lint + test + build.
-# Push to main (or manual run on main): deploy to https://staging.rainbowmediahouse.com over FTPS.
+# Push to main (or manual run on main): deploy to https://staging.rainbowmediahouse.com over FTPS (site and CMS).
 # Production (rainbowmediahouse.com, WordPress) is NOT deployed from here.
 on:
   push:
@@ -28,13 +28,8 @@ jobs:
       - run: npm test
       - run: npm run build
 
-      # Transition: the static pages stay in place until the Node app has been tested.
       - name: Collect the staging upload
-        run: |
-          deploy/staging/assemble.sh
-          cp -R dist/. upload/
-          cp deploy/staging/robots.txt upload/robots.txt
-          cp deploy/staging/assets.htaccess upload/assets/.htaccess
+        run: deploy/staging/assemble.sh
 
       - uses: actions/upload-artifact@v7
         with:
@@ -70,3 +65,14 @@ jobs:
           protocol: ftps
           local-dir: ./upload/
           server-dir: ./
+
+      # Last, so the app never restarts into half an upload.
+      - name: Restart the app
+        env:
+          FTP_USER: ${{ secrets.STAGING_FTP_USERNAME }}
+          FTP_PASS: ${{ secrets.STAGING_FTP_PASSWORD }}
+        run: |
+          echo "$GITHUB_SHA" > restart.txt
+          curl -sS --fail --ssl-reqd --retry 3 --user "$FTP_USER:$FTP_PASS" -T restart.txt ftp://s11776.bom1.stableserver.net/app/tmp/restart.txt
+          sleep 5
+          curl -sS --fail --retry 5 --retry-all-errors -o /dev/null https://staging.rainbowmediahouse.com/api/session

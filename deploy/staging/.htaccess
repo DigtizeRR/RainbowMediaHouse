@@ -1,4 +1,34 @@
-# Staging server config. Copied to dist/.htaccess by .github/workflows/ci-cd.yml.
+# Staging server config, uploaded by .github/workflows/ci-cd.yml.
+# The next block is what cPanel → Setup Node.js App wrote. If the app is changed there, copy the new block here,
+# or the next deploy puts the old one back.
+# DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION BEGIN
+PassengerAppRoot "/home/rainbowm/staging.rainbowmediahouse.com/app"
+PassengerBaseURI "/"
+PassengerNodejs "/home/rainbowm/nodevenv/staging.rainbowmediahouse.com/app/22/bin/node"
+PassengerAppType node
+PassengerStartupFile build/server/main.js
+<IfModule mod_rewrite.c>
+Options +SymLinksIfOwnerMatch
+RewriteEngine On
+RewriteOptions AllowNoSlash
+RewriteCond %{DOCUMENT_ROOT} "^(?:/home(?:/rainbowm)?)?/?$"
+RewriteRule ^ - [F]
+</IfModule>
+<IfModule LiteSpeed>
+SetEnvIf Request_URI ^ CL_SELECTOR_DIR_RULES
+Deny from env=!CL_SELECTOR_DIR_RULES
+</IfModule>
+ErrorDocument 400 "Bad Request"
+ErrorDocument 401 "Authorization required"
+ErrorDocument 403 "Forbidden"
+ErrorDocument 405 "Method Not Allowed"
+ErrorDocument 406 "Not Acceptable"
+ErrorDocument 410 "Gone"
+ErrorDocument 413 "Request Entity Too Large"
+ErrorDocument 416 "Requested Range Not Satisfiable"
+ErrorDocument 500 "Internal Server Error"
+ErrorDocument 503 "Service Unavailable"
+# DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION END
 
 # BEGIN cPanel-generated php ini directives, do not edit
 # Manual editing of this file may result in unexpected behavior.
@@ -15,7 +45,6 @@
 # END cPanel-generated php ini directives, do not edit
 
 Options -Indexes
-ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -46,8 +75,4 @@ ErrorDocument 404 /404.html
   Header set X-Robots-Tag "noindex, nofollow"
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
-  # index.html must revalidate so a deploy shows up at once; hashed assets are cached in assets/.htaccess.
-  <FilesMatch "\.html$">
-    Header set Cache-Control "no-cache"
-  </FilesMatch>
 </IfModule>

@@ -12,6 +12,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Titles, descriptions, sharing pictures, structured data and a sitemap for every page.
 - "Designed by Digtize" in the footer.
 - Redirects from the WordPress addresses.
+- The CMS runs on staging: https://staging.rainbowmediahouse.com/admin/. Edits show on the site at once and are backed up daily.
 
 ### Changed
 - The real Rainbow Media House logo replaces the drawn mark, also as the browser icon.
