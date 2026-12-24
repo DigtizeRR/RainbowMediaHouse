@@ -28,16 +28,18 @@ jobs:
       - run: npm test
       - run: npm run build
 
-      - name: Add staging server config
+      # Transition: the static pages stay in place until the Node app has been tested.
+      - name: Collect the staging upload
         run: |
-          cp deploy/staging/.htaccess dist/.htaccess
-          cp deploy/staging/assets.htaccess dist/assets/.htaccess
-          cp deploy/staging/robots.txt dist/robots.txt
+          deploy/staging/assemble.sh
+          cp -R dist/. upload/
+          cp deploy/staging/robots.txt upload/robots.txt
+          cp deploy/staging/assets.htaccess upload/assets/.htaccess
 
       - uses: actions/upload-artifact@v7
         with:
           name: site
-          path: dist/
+          path: upload/
           include-hidden-files: true
           retention-days: 7
 
@@ -56,7 +58,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: site
-          path: dist/
+          path: upload/
 
       # Pinned to a commit: this step receives the FTP password.
       - name: Upload to staging (FTPS)
@@ -66,5 +68,5 @@ jobs:
           username: ${{ secrets.STAGING_FTP_USERNAME }}
           password: ${{ secrets.STAGING_FTP_PASSWORD }}
           protocol: ftps
-          local-dir: ./dist/
+          local-dir: ./upload/
           server-dir: ./

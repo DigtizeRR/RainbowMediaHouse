@@ -21,6 +21,8 @@ ErrorDocument 404 /404.html
   RewriteEngine On
   # Deploy bookkeeping written by FTP-Deploy-Action; not for visitors.
   RewriteRule ^\.ftp-deploy-sync-state\.json$ - [F,L]
+  # The Node app's files.
+  RewriteRule ^app(/|$) - [F,L]
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 

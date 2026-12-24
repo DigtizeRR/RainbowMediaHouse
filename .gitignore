@@ -9,6 +9,7 @@ lerna-debug.log*
 
 node_modules
 dist
+upload
 build
 # CMS editors, session key, old versions (never commit)
 /data
