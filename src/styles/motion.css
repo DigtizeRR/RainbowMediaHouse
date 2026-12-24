@@ -55,7 +55,7 @@
     .lit .w{animation:light linear both;animation-timeline:--lit;animation-range:cover calc(16% + var(--i)/var(--n)*30%) cover calc(24% + var(--i)/var(--n)*30%)}
 
     /* pictures move slower than their frame */
-    .wide-pic img,#founder .photo img{height:110%;margin-top:-5%;animation:drift-y linear both;animation-timeline:view()}
+    .photos img,#founder .photo img{height:110%;margin-top:-5%;animation:drift-y linear both;animation-timeline:view()}
 
     /* cards pile up */
     .stack li{animation:sink linear both;animation-timeline:view();animation-range:exit-crossing 0% exit-crossing 60%}

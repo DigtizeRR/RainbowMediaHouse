@@ -15,6 +15,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - The CMS runs on staging: https://staging.rainbowmediahouse.com/admin/. Edits show on the site at once and are backed up daily.
 
 ### Changed
+- Service pages show two project photos side by side instead of artwork on a solid colour. All 15 services now have photos.
 - Project pages open on pale clouds with glass panels for the picture, facts, story and next project. The two colour fields of a project are gone from the CMS.
 - Work opens with project photos on a turning 3D ring that can be dragged.
 - Projects are large covers in two columns; under the pointer the pictures take turns, the name rolls and an arrow appears.

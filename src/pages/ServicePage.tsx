@@ -4,6 +4,7 @@ import { WorkCard } from '../components/WorkCard'
 import type { PropsOf } from '../site/view'
 
 export function ServicePage({ service, detail, work, more, process }: PropsOf<'service'>) {
+  const photos = [service.picture, service.tall].filter((p) => p.src)
   return (
     <>
       <Mast title={service.name} lead={service.text} back={{ href: '/services/', label: detail.back }} />
@@ -20,9 +21,13 @@ export function ServicePage({ service, detail, work, more, process }: PropsOf<'s
           </div>
         )}
       </section>
-      {service.picture.src && (
-        <div className="wide-pic">
-          <img src={service.picture.src} alt={service.picture.alt} width="1280" height="880" loading="lazy" />
+      {photos.length > 0 && (
+        <div className="photos">
+          {photos.map((p) => (
+            <div key={p.src}>
+              <img src={p.src} alt={p.alt} width="1080" height="1080" loading="lazy" />
+            </div>
+          ))}
         </div>
       )}
       {work.length > 0 && (
