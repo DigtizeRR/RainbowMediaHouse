@@ -7,7 +7,7 @@ export function Blog({ blogPage, posts }: PropsOf<'blog'>) {
     <>
       <Mast {...blogPage.top} long />
       <section id="journal" aria-label="Posts">
-        <PostCards posts={posts} read={blogPage.read} />
+        <PostCards posts={posts} read={blogPage.read} level="h2" />
       </section>
     </>
   )

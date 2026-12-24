@@ -46,7 +46,7 @@ export function Hero({ hero }: { hero: Content['home']['hero'] }) {
               muted
               loop
               playsInline
-              preload="auto"
+              preload="none"
               aria-label={hero.filmLabel}
               {...film.events}
             />

@@ -28,13 +28,17 @@ export function useShowreel(
       if (!visible) reel.pause()
       else if (!held.current) play()
     })
-    io.observe(heroRef.current!)
+    // The film is by far the largest file: it waits until the page itself has loaded.
+    const begin = () => io.observe(heroRef.current!)
+    if (document.readyState === 'complete') begin()
+    else window.addEventListener('load', begin, { once: true })
     // Second chance after a refused autoplay: the first touch counts as permission.
     const unlock = () => {
       if (visible && !held.current && reel.paused) play()
     }
     window.addEventListener('pointerdown', unlock, { once: true })
     return () => {
+      window.removeEventListener('load', begin)
       io.disconnect()
       window.removeEventListener('pointerdown', unlock)
     }

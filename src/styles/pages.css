@@ -64,8 +64,8 @@ main[style*="--c:var(--sand)"] .mast,#case .top{background:linear-gradient(color
 #case .two{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}#case .two h2{font-size:clamp(30px,4vw,58px)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;align-content:start}.chips li{padding:12px 20px;border-radius:99px;font-weight:500;font-size:17px}
 #case .onward{padding-block:clamp(64px,8vw,120px)}
-.next{display:flex;align-items:center;justify-content:space-between;gap:32px;text-decoration:none;padding:clamp(20px,2.6vw,40px);border-radius:clamp(18px,2vw,30px)}.next b{display:block;font:400 clamp(44px,8vw,140px)/.95 var(--poster);text-transform:uppercase}
-.thumb{flex:none;width:clamp(110px,22vw,340px);aspect-ratio:1;overflow:hidden;border-radius:clamp(14px,1.5vw,22px)}.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}.next:hover .thumb img{transform:scale(1.06)}
+.next{display:flex;align-items:center;justify-content:space-between;gap:32px;text-decoration:none;padding:clamp(20px,2.6vw,40px);border-radius:clamp(18px,2vw,30px)}.next b{display:block;font:400 clamp(28px,8vw,140px)/.95 var(--poster);text-transform:uppercase}
+.thumb{flex:none;width:clamp(88px,22vw,340px);aspect-ratio:1;overflow:hidden;border-radius:clamp(14px,1.5vw,22px)}.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}.next:hover .thumb img{transform:scale(1.06)}
 /* pictures in a row; motion.css pins the row and moves it with the scroll */
 #case .reel{--h:min(62svh,84vw);--gap:20px;padding-inline:0}
 .reel .window{overflow-x:auto;scrollbar-width:none}.reel .window::-webkit-scrollbar{display:none}

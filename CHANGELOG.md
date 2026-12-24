@@ -15,6 +15,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - The CMS runs on staging: https://staging.rainbowmediahouse.com/admin/. Edits show on the site at once and are backed up daily.
 
 ### Changed
+- Faster, steadier loading: fonts load first, so titles no longer jump, and the film waits until the page is ready.
+- Current page is easier to read in the header over clouds, and a project or service page marks its section.
+- Service pages have their own search titles and shorter descriptions; post titles are no longer cut short by the site name.
+- Long project names no longer run over the picture in "Next project" on phones; a single related project is not stretched.
 - Service pages show two project photos side by side instead of artwork on a solid colour. All 15 services now have photos.
 - Project pages open on pale clouds with glass panels for the picture, facts, story and next project. The two colour fields of a project are gone from the CMS.
 - Work opens with project photos on a turning 3D ring that can be dragged.

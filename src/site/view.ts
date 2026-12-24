@@ -114,7 +114,7 @@ export function resolve(content: Content, path: string, drafts = false): View | 
     const service = services.find((s) => s.slug === slug)
     if (!service) return
     const others = services.filter((s) => s !== service)
-    return view(titled(service.name, `${service.text} ${service.intro}`), CLOUDS, {
+    return view(titled(`${service.name} services`, service.intro), CLOUDS, {
       kind: 'service',
       service,
       detail: content.servicesPage.detail,
@@ -140,7 +140,7 @@ export function resolve(content: Content, path: string, drafts = false): View | 
   if (section === 'blog') {
     const post = posts.find((p) => p.slug === slug)
     if (!post) return
-    return view(titled(post.title, post.excerpt), CLOUDS, {
+    return view({ title: post.title, description: post.excerpt }, CLOUDS, {
       kind: 'post',
       post,
       blogPage: content.blogPage,
