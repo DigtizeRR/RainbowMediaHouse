@@ -1,14 +1,11 @@
 /* The logo mark as a drawing. Each ground picks stripes that stand out on it. */
 .arch{--a1:var(--red);--a2:var(--sun);--a3:var(--sky);--a4:var(--sky);display:block;overflow:visible}
 .arch path:nth-of-type(1){stroke:var(--a1)}.arch path:nth-of-type(2){stroke:var(--a2)}.arch path:nth-of-type(3){stroke:var(--a3)}.arch circle{fill:var(--a4)}
-main[style*="--c:var(--sun)"] .arch{--a2:var(--paper);--a3:var(--blue);--a4:var(--blue)}
-main[style*="--c:var(--red)"] .arch{--a1:var(--paper)}
-main[style*="--c:var(--blue)"] .arch,main[style*="--c:var(--green)"] .arch{--a3:var(--paper);--a4:var(--paper)}
-main[style*="--c:var(--sky)"] .arch{--a3:var(--blue);--a4:var(--blue)}
 main[style*="--c:var(--sand)"] .arch{--a3:var(--blue);--a4:var(--blue)}
 
 /* top of an inner page */
 .mast{position:relative;isolation:isolate;overflow:clip;min-height:min(86svh,820px);padding:150px var(--gut) clamp(36px,4.4vw,64px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;background:var(--c);color:var(--t)}
+main[style*="--c:var(--sand)"] .mast{background:linear-gradient(color-mix(in srgb,var(--paper) 52%,transparent) 55%,var(--paper)),url(../assets/hero/desk-sky.webp) 50% 0/cover}
 .mast>div{margin-top:auto}
 .mast h1{font-size:clamp(56px,11.4vw,200px);line-height:.96;max-width:9.5ch;text-shadow:none}
 .mast .lead,#case .lead{font:500 clamp(22px,2.5vw,38px)/1.18 var(--disp);max-width:26ch;margin-top:clamp(18px,2vw,30px);text-wrap:balance}
@@ -19,10 +16,11 @@ main[style*="--c:var(--sand)"] .arch{--a3:var(--blue);--a4:var(--blue)}
 .back{align-self:flex-start;font-weight:600;padding:12px 0}
 
 /* about */
-#why{background:var(--sand)}
+#why{background:linear-gradient(color-mix(in srgb,var(--paper) 45%,transparent),color-mix(in srgb,var(--paper) 45%,transparent)),url(../assets/hero/desk-sky.webp) 50% 0/cover}
 .stack{margin-top:56px;display:grid;gap:24px}
-.stack li{position:sticky;top:calc(96px + var(--i)*20px);min-height:min(56svh,460px);padding:clamp(24px,4vw,60px);border-radius:clamp(14px,1.5vw,22px);display:flex;align-items:end;background:var(--red);color:var(--paper)}
-.stack li:nth-child(3n+2){background:var(--sun);color:var(--ink)}.stack li:nth-child(3n){background:var(--blue)}
+.stack li{position:sticky;top:calc(96px + var(--i)*20px);min-height:min(56svh,460px);padding:clamp(24px,4vw,60px);border-radius:clamp(14px,1.5vw,22px);display:flex;align-items:end}
+/* more solid than other glass: the cards lie on top of each other */
+#why .stack li{background:color-mix(in srgb,var(--white) 90%,var(--sky))}
 .stack p{font:500 clamp(24px,3.4vw,52px)/1.12 var(--disp);letter-spacing:-.02em;max-width:24ch}
 #founder{display:grid;grid-template-columns:.85fr 1fr;gap:clamp(32px,6vw,100px);align-items:center}
 #founder h2{margin-bottom:32px}#founder p{font-size:19px;max-width:56ch}#founder p+p{margin-top:18px}#founder .sign{font:400 clamp(34px,3.4vw,52px)/1 var(--poster);text-transform:uppercase;margin-top:32px;color:var(--red)}

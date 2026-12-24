@@ -17,20 +17,24 @@
   },
   "nav": [
     {
-      "label": "Work",
-      "href": "/work/"
-    },
-    {
-      "label": "Services",
-      "href": "/services/"
+      "label": "Home",
+      "href": "/"
     },
     {
       "label": "About",
       "href": "/about/"
     },
     {
+      "label": "Services",
+      "href": "/services/"
+    },
+    {
       "label": "Clients",
       "href": "/clients/"
+    },
+    {
+      "label": "Work",
+      "href": "/work/"
     },
     {
       "label": "Blog",

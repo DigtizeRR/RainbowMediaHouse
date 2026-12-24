@@ -9,7 +9,7 @@ type Props = { site: Content['site']; path: string; ground: Ground }
 export function Nav({ site, path, ground }: Props) {
   const [open, setOpen] = useState(false)
   const menuRef = useRef<HTMLButtonElement>(null)
-  const mode = useNavMode()
+  const mode = useNavMode(path === '/')
 
   useEffect(() => {
     if (!open) return
@@ -27,6 +27,18 @@ export function Nav({ site, path, ground }: Props) {
     .filter(Boolean)
     .join(' ')
 
+  // Half of the links on each side of the logo.
+  const half = Math.ceil(site.nav.length / 2)
+  const link = (l: Content['site']['nav'][number]) => (
+    <a
+      key={l.href}
+      href={l.href}
+      aria-current={path === l.href ? 'page' : l.href !== '/' && path.startsWith(l.href) ? 'true' : undefined}
+    >
+      {l.label}
+    </a>
+  )
+
   return (
     <header className={className} style={onGround ? { color: ground.fg } : undefined}>
       <a className="logo" href="/" aria-label={`${site.name}, home`}>
@@ -34,18 +46,13 @@ export function Nav({ site, path, ground }: Props) {
         <img className="logo-light" src={site.logoLight.src} alt="" width="358" height="480" />
       </a>
       <nav id="links" className={open ? 'open' : undefined} aria-label="Main">
-        {site.nav.map((l) => (
-          <a
-            key={l.href}
-            href={l.href}
-            aria-current={path === l.href ? 'page' : l.href !== '/' && path.startsWith(l.href) ? 'true' : undefined}
-          >
-            {l.label}
+        <div>{site.nav.slice(0, half).map(link)}</div>
+        <div>
+          {site.nav.slice(half).map(link)}
+          <a className="btn" href={site.cta.href}>
+            {site.cta.label}
           </a>
-        ))}
-        <a className="btn" href={site.cta.href}>
-          {site.cta.label}
-        </a>
+        </div>
       </nav>
       <button
         ref={menuRef}

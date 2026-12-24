@@ -20,10 +20,10 @@
 .progress{display:none}
 
 @media (prefers-reduced-motion:no-preference){
-  /* between pages: the old page lifts off, the three brand colours show, the new page follows.
+  /* between pages: the old page lifts off and the new page follows.
      A cover with the same view-transition-name on both pages travels across. */
   @view-transition{navigation:auto}
-  ::view-transition{background:linear-gradient(90deg,var(--red) 0 33.4%,var(--sun) 0 66.7%,var(--blue) 0)}
+  ::view-transition{background:var(--sand)}
   ::view-transition-old(root){animation:page-out .5s cubic-bezier(.7,0,.3,1) both;mix-blend-mode:normal}
   ::view-transition-new(root){animation:page-in .5s .14s cubic-bezier(.7,0,.3,1) both;mix-blend-mode:normal}
   ::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.7,0,.3,1)}
@@ -46,7 +46,7 @@
     .lit .w{animation:light linear both;animation-timeline:--lit;animation-range:cover calc(16% + var(--i)/var(--n)*30%) cover calc(24% + var(--i)/var(--n)*30%)}
 
     /* pictures move slower than their frame */
-    .pan img,.wide-pic img,#founder .photo img{height:110%;margin-top:-5%;animation:drift-y linear both;animation-timeline:view()}
+    .wide-pic img,#founder .photo img{height:110%;margin-top:-5%;animation:drift-y linear both;animation-timeline:view()}
 
     /* cards pile up */
     .stack li{animation:sink linear both;animation-timeline:view();animation-range:exit-crossing 0% exit-crossing 60%}
@@ -54,7 +54,7 @@
     .wall li{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
     .cta-row .arch{animation:grow-up linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
 
-    .progress{display:block;position:fixed;z-index:21;inset:0 0 auto;height:6px;transform-origin:0 0;background:linear-gradient(90deg,var(--red) 0 33.4%,var(--sun) 0 66.7%,var(--blue) 0);animation:grow linear both;animation-timeline:scroll(root)}
+    .progress{display:block;position:fixed;z-index:21;inset:0 0 auto;height:3px;transform-origin:0 0;background:linear-gradient(90deg,var(--red) 0 33.4%,var(--sun) 0 66.7%,var(--blue) 0);animation:grow linear both;animation-timeline:scroll(root)}
   }
 
   /* project pictures: the row is pinned and travels sideways as the page scrolls */

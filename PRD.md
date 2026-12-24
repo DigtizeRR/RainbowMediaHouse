@@ -30,7 +30,7 @@ The approved **Version 7** design from `Refrence/`, extended to separate pages a
 
 | Address | Content |
 |---|---|
-| `/` | Hero film, statement, 6 services, 4 projects, clients, testimonials, 3 posts |
+| `/` | Clouds, rainbow, hero film, 6 services in a drifting row, statement, 4 projects, clients, testimonials, 3 posts |
 | `/about/` | Statement, why us, mission, founder, process, testimonials |
 | `/services/`, `/services/…/` | 15 services with filter; one page each: introduction, what it covers, related work, process, other services |
 | `/work/`, `/work/…/` | 12 projects with filter; one page each: facts, story, pictures, deliverables, next project |

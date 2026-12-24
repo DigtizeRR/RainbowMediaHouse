@@ -15,6 +15,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - The CMS runs on staging: https://staging.rainbowmediahouse.com/admin/. Edits show on the site at once and are backed up daily.
 
 ### Changed
+- Home opens in the clouds. Scrolling parts them, shows the rainbow, then raises the hill with the television.
+- Header: logo in the middle, links on both sides, current page in red, frosted glass while scrolling.
+- Services are tall photo cards with frosted labels; on Home they drift in an endless row right after the film.
+- Calmer colours: glass cards for quotes and process, grey client logos, inner pages open on pale clouds.
 - The contact form sends its message directly instead of opening the visitor's mail app.
 - The real Rainbow Media House logo replaces the drawn mark, also as the browser icon.
 - Home shows a selection and links to the full pages. The contact form moved to its own page.

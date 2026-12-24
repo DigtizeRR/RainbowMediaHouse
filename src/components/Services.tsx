@@ -25,18 +25,11 @@ export function Services({ services, taglines, ask }: Props) {
         {shown.map((s) => (
           <ServiceCard key={s.slug} service={s} />
         ))}
-        {/* Fills the empty cell when the grid has an odd number of services. */}
-        {shown.length % 2 === 1 && (
-          <a className="s ask" href="/contact/">
-            <div className="pan">
-              <b>{ask.panel}</b>
-            </div>
-            <div className="cap">
-              <h3>{ask.title}</h3>
-              <p>{ask.text}</p>
-            </div>
-          </a>
-        )}
+        <a className="tall ask" href="/contact/">
+          <h3>{ask.title}</h3>
+          <b aria-hidden="true">{ask.panel}</b>
+          <p>{ask.text}</p>
+        </a>
       </div>
     </section>
   )

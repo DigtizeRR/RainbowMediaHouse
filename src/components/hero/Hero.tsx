@@ -1,4 +1,6 @@
 import { useRef } from 'react'
+import cloudLeft from '../../assets/hero/cloud-left.webp'
+import cloudRight from '../../assets/hero/cloud-right.webp'
 import deskBow from '../../assets/hero/desk-bow.webp'
 import deskFg from '../../assets/hero/desk-fg.webp'
 import deskSky from '../../assets/hero/desk-sky.webp'
@@ -28,7 +30,7 @@ export function Hero({ hero }: { hero: Content['home']['hero'] }) {
   const film = useShowreel(heroRef, reelRef, still)
 
   return (
-    <section ref={heroRef} className={still ? 'hero still' : 'hero'} id="hero" aria-labelledby="h1">
+    <section ref={heroRef} className={still ? 'hero still' : 'hero cloudy'} id="hero" aria-labelledby="h1">
       <div className="stage">
         <div className="cam back" aria-hidden="true">
           <Layer name="sky" tall={mobSky} wide={deskSky} />
@@ -54,6 +56,10 @@ export function Hero({ hero }: { hero: Content['home']['hero'] }) {
           <Layer name="fg" tall={mobFg} wide={deskFg} />
           {/* Sharper television for the wide picture. Lazy: hidden on tall screens, so phones never download it. */}
           <img className="detail" src={deskTv} alt="" loading="lazy" />
+        </div>
+        <div className="clouds" aria-hidden="true">
+          <img className="left" src={cloudLeft} alt="" fetchPriority="high" />
+          <img className="right" src={cloudRight} alt="" fetchPriority="high" />
         </div>
         <div className="copy">
           <h1 id="h1">

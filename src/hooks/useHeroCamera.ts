@@ -1,4 +1,5 @@
 import { useLayoutEffect, type RefObject } from 'react'
+import { CLOUDY_UNTIL, heroScroll } from './heroScroll'
 
 type Point = [x: number, y: number]
 type Quad = [topLeft: Point, topRight: Point, bottomRight: Point, bottomLeft: Point]
@@ -35,7 +36,7 @@ function lay(w: number, h: number, [a, b, c, d]: Quad) {
 }
 
 /**
- * Scrolling through the hero moves the camera into the television until the film fills the screen.
+ * Scrolling through the hero parts the clouds, shows the rainbow and raises the hill; then it moves the camera into the television until the film fills the screen.
  * Writes styles directly so scrolling never re-renders React. `still` (reduced motion) is a one-screen hero.
  */
 export function useHeroCamera(ref: RefObject<HTMLElement | null>, still: boolean) {
@@ -45,18 +46,18 @@ export function useHeroCamera(ref: RefObject<HTMLElement | null>, still: boolean
     const stage = find('.stage'), back = find('.back'), front = find('.front')
     const film = find('.film'), inner = find('.film-in'), bar = find('.filmbar')
     const copy = find('.copy'), hint = find('.hint'), shade = find('.shade')
+    const clouds = find('.clouds'), bow = find('.bow')
     // Same query as the <source> and CSS switch, so geometry and picture always agree.
     const tall = window.matchMedia('(max-aspect-ratio: 9/10)')
 
-    let vw = 0, vh = 0, run = 0
+    let vw = 0, vh = 0
     let quad: Quad, cx = 0, cy = 0, end = 1
-    let last = -1
+    let last = ''
 
     const measure = () => {
       vw = stage.clientWidth
       vh = stage.clientHeight
       if (!vw || !vh) return
-      run = hero.offsetHeight - vh
       const art = tall.matches ? ART.tall : ART.wide
       const w = Math.max(vw, vh * art.ratio)
       const h = w / art.ratio
@@ -69,20 +70,30 @@ export function useHeroCamera(ref: RefObject<HTMLElement | null>, still: boolean
       end = Math.max(vw / Math.min(b[0] - a[0], c[0] - d[0]), vh / Math.min(d[1] - a[1], c[1] - b[1])) * 1.16
       const vars = { '--cw': w, '--ch': h, '--cl': left, '--ox': cx - left, '--oy': cy - top }
       for (const [name, value] of Object.entries(vars)) stage.style.setProperty(name, `${value}px`)
-      last = -1
+      last = ''
     }
 
     const draw = () => {
       if (!vw || !vh) return
-      const t = run > 4 ? Math.min(1, Math.max(0, window.scrollY / run)) : 0
-      if (t === last) return
-      last = t
+      const { still, intro, camera: t } = heroScroll(hero)
+      const now = `${intro} ${t}`
+      if (now === last) return
+      last = now
+
+      const parted = ramp(intro, 0, 0.62)
+      clouds.style.setProperty('--p', parted.toFixed(4))
+      clouds.style.visibility = parted < 1 ? 'visible' : 'hidden'
+      bow.style.opacity = `${ramp(intro, 0.22, 0.6)}`
+      /** How far the hill still is below its place. */
+      const below = (1 - ramp(intro, 0.5, 1)) * vh * 0.62
+      const arrived = ramp(intro, 0.78, 1)
 
       const z = ramp(t, 0.06, 0.74)
       const s = end ** z
       const px = (vw / 2 - cx) * z
       const py = (vh / 2 - cy) * z
       back.style.transform = front.style.transform = `translate3d(${px}px,${py}px,0) scale(${s})`
+      if (below) front.style.transform = `translate3d(0,${below}px,0)`
       const set = 1 - ramp(z, 0.88, 0.985)
       front.style.opacity = `${set}`
       front.style.visibility = set ? 'visible' : 'hidden'
@@ -92,7 +103,7 @@ export function useHeroCamera(ref: RefObject<HTMLElement | null>, still: boolean
       const port: Quad = [[0, 0], [vw, 0], [vw, vh], [0, vh]]
       const q = quad.map(([x, y], i) => [
         (cx + px + (x - cx) * s * FILM_GROW) * (1 - e) + port[i][0] * e,
-        (cy + py + (y - cy) * s * FILM_GROW) * (1 - e) + port[i][1] * e,
+        (cy + py + below + (y - cy) * s * FILM_GROW) * (1 - e) + port[i][1] * e,
       ]) as Quad
       film.style.transform = lay(vw, vh, q)
       // Cover-fit the 16:9 film in the current shape.
@@ -103,10 +114,13 @@ export function useHeroCamera(ref: RefObject<HTMLElement | null>, still: boolean
       film.style.setProperty('--glass', (1 - ramp(z, 0.35, 0.85)).toFixed(3))
 
       const text = 1 - ramp(t, 0.03, 0.2)
-      copy.style.opacity = hint.style.opacity = shade.style.opacity = `${text}`
-      copy.style.transform = `translate3d(0,${(1 - text) * -40}px,0)`
+      copy.style.opacity = shade.style.opacity = `${text * arrived}`
+      copy.style.transform = `translate3d(0,${(1 - text) * -40 + (1 - arrived) * 40}px,0)`
+      copy.style.pointerEvents = arrived > 0.5 ? '' : 'none'
+      hint.style.opacity = `${Math.max(1 - ramp(intro, 0, 0.2), text * arrived)}`
+      hero.classList.toggle('cloudy', intro < CLOUDY_UNTIL)
       hero.classList.toggle('full', text === 0)
-      const controls = run > 4 ? ramp(t, 0.74, 0.84) : 1
+      const controls = still ? 1 : ramp(t, 0.74, 0.84)
       bar.style.opacity = `${controls}`
       bar.style.visibility = controls > 0.02 ? 'visible' : 'hidden'
     }
@@ -128,9 +142,16 @@ export function useHeroCamera(ref: RefObject<HTMLElement | null>, still: boolean
     const resize = new ResizeObserver(refresh)
     resize.observe(stage)
     window.addEventListener('scroll', onScroll, { passive: true })
+    // Keyboard focus on a button that is still behind the clouds: go to where it shows.
+    const onFocus = () => {
+      const { intro, start } = heroScroll(hero)
+      if (intro < 1) window.scrollTo(0, start)
+    }
+    copy.addEventListener('focusin', onFocus)
     return () => {
       resize.disconnect()
       window.removeEventListener('scroll', onScroll)
+      copy.removeEventListener('focusin', onFocus)
       cancelAnimationFrame(frame)
     }
   }, [ref, still])

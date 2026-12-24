@@ -1,14 +1,8 @@
-import type { Content, Discipline, Post, Project, Service } from '../content/schema.ts'
+import type { Content, Post, Project, Service } from '../content/schema.ts'
 
 /** Ground and text colour at the top of a page. The nav sits on it until the page scrolls. */
 export type Ground = { bg: string; fg: string }
 export type Seo = { title: string; description: string }
-
-export const DISCIPLINE_COLOR: Record<Discipline, string> = {
-  Branding: 'var(--red)',
-  Designing: 'var(--blue)',
-  Marketing: 'var(--green)',
-}
 
 const DARK_TOKENS = ['ink', 'red', 'blue', 'green', 'sky'].map((t) => `var(--${t})`)
 /** Whether a colour from the content is dark. */
@@ -18,11 +12,11 @@ export function isDark(color: string) {
   return r * 0.299 + g * 0.587 + b * 0.114 < 140
 }
 
-export type ServiceCard = Pick<Service, 'name' | 'slug' | 'discipline' | 'text' | 'picture' | 'bg' | 'fg'>
+export type ServiceCard = Pick<Service, 'name' | 'slug' | 'discipline' | 'includes' | 'picture' | 'tall' | 'bg'>
 export type WorkCard = Pick<Project, 'name' | 'slug' | 'categories' | 'year' | 'cover' | 'bg' | 'fg'>
 export type PostCard = Pick<Post, 'title' | 'slug' | 'date' | 'excerpt' | 'cover'>
 
-const serviceCard = ({ name, slug, discipline, text, picture, bg, fg }: Service): ServiceCard => ({ name, slug, discipline, text, picture, bg, fg })
+const serviceCard = ({ name, slug, discipline, includes, picture, tall, bg }: Service): ServiceCard => ({ name, slug, discipline, includes, picture, tall, bg })
 const workCard = ({ name, slug, categories, year, cover, bg, fg }: Project): WorkCard => ({ name, slug, categories, year, cover, bg, fg })
 const postCard = ({ title, slug, date, excerpt, cover }: Post): PostCard => ({ title, slug, date, excerpt, cover })
 
@@ -31,7 +25,7 @@ function pick<T extends { slug: string }>(from: T[], slugs: string[]) {
 }
 
 type PageOf = {
-  home: Pick<Content, 'home' | 'testimonials'> & { services: ServiceCard[]; work: WorkCard[]; posts: PostCard[]; read: string; clients: string[] }
+  home: Pick<Content, 'home' | 'testimonials'> & { services: ServiceCard[]; work: WorkCard[]; posts: PostCard[]; read: string; clients: Content['clients'] }
   about: Pick<Content, 'about' | 'process' | 'testimonials'>
   services: Pick<Content, 'servicesPage' | 'process'> & { services: ServiceCard[] }
   service: { service: Service; detail: Content['servicesPage']['detail']; work: WorkCard[]; more: ServiceCard[]; process: Content['process'] }
@@ -59,6 +53,8 @@ export type View = {
 }
 
 const on = (bg: string, fg = 'var(--paper)'): Ground => ({ bg, fg })
+/** Inner pages open on the pale cloud picture (`.mast`). */
+const CLOUDS = on('var(--sand)', 'var(--ink)')
 const SUFFIX = ' — '
 
 /** What to show at `path`, or `undefined` if there is no such page. `drafts` includes unpublished items. */
@@ -83,29 +79,29 @@ export function resolve(content: Content, path: string, drafts = false): View | 
         work: pick(projects, home.work.featured).map(workCard),
         posts: posts.slice(0, 3).map(postCard),
         read: content.blogPage.read,
-        clients: content.clients.map((c) => c.name),
+        clients: content.clients,
       })
     }
     case '/about/': {
       const { about, process, testimonials } = content
-      return view(about.seo, on('var(--sun)', 'var(--ink)'), { kind: 'about', about, process, testimonials })
+      return view(about.seo, CLOUDS, { kind: 'about', about, process, testimonials })
     }
     case '/services/': {
       const { servicesPage, process } = content
-      return view(servicesPage.seo, on('var(--blue)'), { kind: 'services', servicesPage, process, services: services.map(serviceCard) })
+      return view(servicesPage.seo, CLOUDS, { kind: 'services', servicesPage, process, services: services.map(serviceCard) })
     }
     case '/work/':
-      return view(content.workPage.seo, on('var(--ink)'), { kind: 'work', workPage: content.workPage, work: projects.map(workCard) })
+      return view(content.workPage.seo, CLOUDS, { kind: 'work', workPage: content.workPage, work: projects.map(workCard) })
     case '/clients/': {
       const { clientsPage, clients, testimonials } = content
-      return view(clientsPage.seo, on('var(--green)'), { kind: 'clients', clientsPage, clients, testimonials })
+      return view(clientsPage.seo, CLOUDS, { kind: 'clients', clientsPage, clients, testimonials })
     }
     case '/blog/':
-      return view(content.blogPage.seo, on('var(--sand)', 'var(--ink)'), { kind: 'blog', blogPage: content.blogPage, posts: posts.map(postCard) })
+      return view(content.blogPage.seo, CLOUDS, { kind: 'blog', blogPage: content.blogPage, posts: posts.map(postCard) })
     case '/faqs/':
-      return view(content.faqPage.seo, on('var(--red)'), { kind: 'faqs', faqPage: content.faqPage, faqs: content.faqs })
+      return view(content.faqPage.seo, CLOUDS, { kind: 'faqs', faqPage: content.faqPage, faqs: content.faqs })
     case '/contact/':
-      return view(content.contactPage.seo, on('var(--sky)', 'var(--ink)'), { kind: 'contact', contactPage: content.contactPage })
+      return view(content.contactPage.seo, CLOUDS, { kind: 'contact', contactPage: content.contactPage })
   }
 
   const [, section, slug, rest] = path.split('/')
@@ -116,7 +112,7 @@ export function resolve(content: Content, path: string, drafts = false): View | 
     const service = services.find((s) => s.slug === slug)
     if (!service) return
     const others = services.filter((s) => s !== service)
-    return view(titled(service.name, `${service.text} ${service.intro}`), on(DISCIPLINE_COLOR[service.discipline]), {
+    return view(titled(service.name, `${service.text} ${service.intro}`), CLOUDS, {
       kind: 'service',
       service,
       detail: content.servicesPage.detail,
@@ -142,7 +138,7 @@ export function resolve(content: Content, path: string, drafts = false): View | 
   if (section === 'blog') {
     const post = posts.find((p) => p.slug === slug)
     if (!post) return
-    return view(titled(post.title, post.excerpt), on('var(--sand)', 'var(--ink)'), {
+    return view(titled(post.title, post.excerpt), CLOUDS, {
       kind: 'post',
       post,
       blogPage: content.blogPage,

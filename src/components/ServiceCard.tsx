@@ -1,20 +1,18 @@
-import { DISCIPLINE_COLOR, type ServiceCard as Service } from '../site/view'
+import type { ServiceCard as Service } from '../site/view'
 
-export function ServiceCard({ service: { name, slug, discipline, text, picture, bg, fg } }: { service: Service }) {
+/** A tall photo with the name on top and, on frosted glass, what the service covers. */
+export function ServiceCard({ service, dupe }: { service: Service; dupe?: boolean }) {
+  const { name, slug, includes, tall, picture, bg } = service
+  const photo = tall.src ? tall : picture
   return (
-    <a className="s rise" href={`/services/${slug}/`}>
-      <div className="pan" style={{ '--c': bg, '--t': fg }}>
-        {picture.src ? (
-          <img src={picture.src} alt={picture.alt} width="1280" height="880" loading="lazy" />
-        ) : (
-          <b aria-hidden="true">{name}</b>
-        )}
-      </div>
-      <div className="cap">
-        <h3>{name}</h3>
-        <span style={{ '--dot': DISCIPLINE_COLOR[discipline] }}>{discipline}</span>
-        <p>{text}</p>
-      </div>
+    <a className="tall" href={`/services/${slug}/`} style={{ '--c': bg }} tabIndex={dupe ? -1 : undefined}>
+      {photo.src && <img src={photo.src} alt={photo.alt} width="1080" height="1080" loading="lazy" />}
+      <h3>{name}</h3>
+      <ul className="pills">
+        {includes.map((x) => (
+          <li key={x}>{x}</li>
+        ))}
+      </ul>
     </a>
   )
 }

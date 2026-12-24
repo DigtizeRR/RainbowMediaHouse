@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
+import { heroScroll } from '../../hooks/heroScroll'
 
 const SCROLL_MS = 2600
 const easeInOutCubic = (k: number) => (k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2)
@@ -60,9 +61,9 @@ export function useShowreel(
     held.current = false
     play()
     if (still) return
-    const hero = heroRef.current!
+    const camera = heroScroll(heroRef.current!)
     const from = window.scrollY
-    const to = hero.offsetTop + (hero.offsetHeight - hero.firstElementChild!.clientHeight) * 0.9
+    const to = camera.start + (camera.end - camera.start) * 0.9
     const start = performance.now()
     const takeover = new AbortController()
     for (const type of ['wheel', 'touchstart']) {
