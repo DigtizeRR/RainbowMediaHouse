@@ -1,12 +1,15 @@
-.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px var(--gut);color:#fff;transition:transform .45s var(--ease),background .3s,color .3s,padding .3s}
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px var(--gut);color:var(--white);transition:transform .45s var(--ease),background .3s,color .3s,padding .3s}
 .nav.bar{background:var(--paper);color:var(--ink);padding-block:10px}
 /* hidden while the film plays, unless keyboard focus is inside */
 .nav.away:not(:has(:focus-visible)){transform:translateY(-110%)}
-.logo{display:flex;align-items:center;gap:12px;font:600 17px/1 var(--disp);text-decoration:none}
-#links{display:flex;align-items:center;gap:30px}#links a:not(.btn){text-decoration:none;font-weight:500;padding:12px 0;border-bottom:2px solid transparent}#links a:not(.btn):hover{border-color:currentColor}
+/* the real logo: colour on light grounds, white on dark ones */
+.logo{display:grid;flex:none}.logo img{grid-area:1/1;width:auto;height:76px;transition:height .3s,opacity .3s}.nav.bar .logo img,.nav.open .logo img{height:54px}
+.logo-light,.on-dark .logo-ink{opacity:0}.on-dark .logo-light{opacity:1}
+#links{display:flex;align-items:center;gap:30px}#links a:not(.btn){text-decoration:none;font-weight:500;padding:12px 0;border-bottom:2px solid transparent}#links a:not(.btn):hover,#links [aria-current]{border-color:currentColor}
 #menu{display:none}
 
 @media (max-width:860px){
+  .nav .logo img{height:58px}
   #menu{display:inline-flex;min-height:44px}
   #links{position:absolute;inset:100% 0 auto;display:none;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);color:var(--ink);padding:8px var(--gut) 24px}#links.open{display:flex}#links a:not(.btn){font:500 28px/1.2 var(--disp);padding:14px 0;border-bottom:1px solid var(--line)}#links .btn{margin-top:20px}
   .nav.open{background:var(--paper);color:var(--ink)}

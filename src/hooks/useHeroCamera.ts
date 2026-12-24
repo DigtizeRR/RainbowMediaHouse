@@ -73,7 +73,7 @@ export function useHeroCamera(ref: RefObject<HTMLElement | null>, still: boolean
     }
 
     const draw = () => {
-      if (!vw || !vh) return // Home is hidden behind a project page
+      if (!vw || !vh) return
       const t = run > 4 ? Math.min(1, Math.max(0, window.scrollY / run)) : 0
       if (t === last) return
       last = t
@@ -124,6 +124,7 @@ export function useHeroCamera(ref: RefObject<HTMLElement | null>, still: boolean
     }
 
     refresh()
+    film.style.visibility = 'visible'
     const resize = new ResizeObserver(refresh)
     resize.observe(stage)
     window.addEventListener('scroll', onScroll, { passive: true })

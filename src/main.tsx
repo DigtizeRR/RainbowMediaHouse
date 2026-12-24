@@ -1,16 +1,21 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { hydrateRoot } from 'react-dom/client'
 import './styles/fonts.css'
 import './styles/tokens.css'
 import './styles/base.css'
 import './styles/nav.css'
 import './styles/hero.css'
 import './styles/sections.css'
-import './styles/project.css'
+import './styles/pages.css'
+import './styles/motion.css'
 import App from './App.tsx'
+import type { View } from './site/view.ts'
 
-createRoot(document.getElementById('root')!).render(
+const view = JSON.parse(document.getElementById('view')!.textContent) as View
+
+hydrateRoot(
+  document.getElementById('root')!,
   <StrictMode>
-    <App />
+    <App view={view} />
   </StrictMode>,
 )

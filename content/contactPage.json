@@ -1,0 +1,28 @@
+{
+  "seo": {
+    "title": "Contact — Rainbow Media House",
+    "description": "Tell us what you are working on. Request a personalized strategy or write to hello@rainbowmediahouse.com."
+  },
+  "top": {
+    "title": "Let’s talk.",
+    "lead": "We’re always ready to brainstorm some colorful ideas with you!"
+  },
+  "formHeading": "Request a personalized strategy",
+  "form": {
+    "name": "Name",
+    "company": "Company",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "message": "What are you working on? (optional)",
+    "button": "Get in touch",
+    "note": "This opens your mail app with the details filled in.",
+    "sent": "If your mail app did not open, write to"
+  },
+  "careers": {
+    "heading": "Join our colorful team to create some magic!",
+    "button": {
+      "label": "See open positions",
+      "href": "https://www.linkedin.com/company/rainbow-media-house/jobs/"
+    }
+  }
+}

@@ -9,16 +9,15 @@ const subscribe = (onChange: () => void) => {
   }
 }
 
-/** `''` over the artwork, `'away'` while the camera is moving into the film, `'bar'` over the page. */
-export function useNavMode(onProject: boolean) {
-  return useSyncExternalStore(subscribe, () => {
-    const y = window.scrollY
-    if (onProject) return y > 40 ? 'bar' : ''
-    const hero = document.getElementById('hero')
-    if (!hero) return ''
-    const height = hero.offsetHeight
-    if (y > height - 90) return 'bar'
-    const run = height - hero.firstElementChild!.clientHeight
-    return run > 4 && y / run > 0.2 ? 'away' : ''
-  })
+function read() {
+  const y = window.scrollY
+  const hero = document.getElementById('hero')
+  if (!hero) return y > 40 ? 'bar' : ''
+  const height = hero.offsetHeight
+  if (y > height - 90) return 'bar'
+  const run = height - hero.firstElementChild!.clientHeight
+  return run > 4 && y / run > 0.2 ? 'away' : ''
 }
+
+/** `''` over the top of the page, `'away'` while the hero camera is moving into the film, `'bar'` over the page. */
+export const useNavMode = () => useSyncExternalStore(subscribe, read, () => '')

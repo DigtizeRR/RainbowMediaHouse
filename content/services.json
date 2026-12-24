@@ -1,0 +1,347 @@
+[
+  {
+    "published": true,
+    "name": "Logo & Identity",
+    "slug": "logo-identity",
+    "discipline": "Branding",
+    "text": "Marks, colour, type and the visual system around them.",
+    "picture": {
+      "src": "/uploads/services/logo.webp",
+      "alt": "Four client logos, including Masala Hut, The Trippy Tribe and Nutrition By Yashika"
+    },
+    "bg": "var(--sand)",
+    "fg": "var(--ink)",
+    "intro": "A logo is the part people remember. The identity around it is what makes them recognise you everywhere else. We design both together, so your brand looks like itself on a swing tag, a shopfront and a phone screen.",
+    "includes": [
+      "Logo design",
+      "Colour and type",
+      "Visual elements",
+      "Use across print and screen"
+    ],
+    "projects": [
+      "logo-design",
+      "ell-diamonds",
+      "hartvan-clothing"
+    ]
+  },
+  {
+    "published": true,
+    "name": "3D Ad Creatives",
+    "slug": "3d-ad-creatives",
+    "discipline": "Designing",
+    "text": "Dimensional ad visuals built to stop the scroll.",
+    "picture": {
+      "src": "/uploads/services/three.webp",
+      "alt": "3D jewellery scenes made for ELL Diamonds"
+    },
+    "bg": "var(--sand)",
+    "fg": "var(--ink)",
+    "intro": "Some products need more than a flat picture. We build them into three-dimensional scenes with their own light, depth and material, made to hold attention in a busy feed.",
+    "includes": [
+      "Scene and art direction",
+      "3D product visuals",
+      "Formats for social and ads"
+    ],
+    "projects": [
+      "ell-diamonds",
+      "social-media"
+    ]
+  },
+  {
+    "published": true,
+    "name": "Social Media",
+    "slug": "social-media",
+    "discipline": "Marketing",
+    "text": "Strategy, content and community across your channels.",
+    "picture": {
+      "src": "/uploads/services/post.webp",
+      "alt": "Three social media posts designed for clients"
+    },
+    "bg": "var(--sand)",
+    "fg": "var(--ink)",
+    "intro": "A good feed has a point of view. We plan what your brand talks about, design how it looks, and keep the two consistent from post to post.",
+    "includes": [
+      "Channel strategy",
+      "Content planning",
+      "Post design",
+      "Community"
+    ],
+    "projects": [
+      "social-media",
+      "onlyplant-nutrition",
+      "muwin"
+    ]
+  },
+  {
+    "published": true,
+    "name": "Packaging",
+    "slug": "packaging",
+    "discipline": "Branding",
+    "text": "Packs that stand out on the shelf and still feel like the brand.",
+    "picture": {
+      "src": "/uploads/services/pack.webp",
+      "alt": "Milk pouches, pet shampoo bottles and coffee cups with client branding"
+    },
+    "bg": "var(--sand)",
+    "fg": "var(--ink)",
+    "intro": "Packaging does its job in a few seconds, next to everyone else’s. We design packs that are easy to spot, easy to read and clearly part of your brand.",
+    "includes": [
+      "Pack design",
+      "Product ranges and variants",
+      "Print-ready artwork",
+      "Mockups"
+    ],
+    "projects": [
+      "krishna-dairy",
+      "hartvan-clothing"
+    ]
+  },
+  {
+    "published": true,
+    "name": "Web Design & Development",
+    "slug": "web-design-development",
+    "discipline": "Designing",
+    "text": "Sites designed and built in-house, start to launch.",
+    "picture": {
+      "src": "/uploads/services/web.webp",
+      "alt": "The Hartvan online store on a screen"
+    },
+    "bg": "var(--sand)",
+    "fg": "var(--ink)",
+    "intro": "Your website is often the first place people meet your brand. We design and build it under one roof, so what you approve is what goes live.",
+    "includes": [
+      "Web design",
+      "Development",
+      "Online stores",
+      "Launch"
+    ],
+    "projects": [
+      "website-design-development",
+      "hartvan-clothing",
+      "ell-diamonds"
+    ]
+  },
+  {
+    "published": true,
+    "name": "Photo & Video Production",
+    "slug": "photo-video-production",
+    "discipline": "Marketing",
+    "text": "Art-directed shoots that give your brand its imagery.",
+    "picture": {
+      "src": "/uploads/services/photo.webp",
+      "alt": "Three stills from product shoots for Panash"
+    },
+    "bg": "var(--sand)",
+    "fg": "var(--ink)",
+    "intro": "Your own pictures beat borrowed ones. We plan the idea, direct the shoot and deliver images and films that belong to your brand alone.",
+    "includes": [
+      "Art direction",
+      "Product photography",
+      "Lifestyle photography",
+      "Video"
+    ],
+    "projects": [
+      "panash-wellness",
+      "bare-minimum",
+      "just-beanify"
+    ]
+  },
+  {
+    "published": true,
+    "name": "Brand Image",
+    "slug": "brand-image",
+    "discipline": "Branding",
+    "text": "Positioning, audience and the idea your brand stands on.",
+    "picture": {
+      "src": "/uploads/services/image.webp",
+      "alt": "A Hartvan tote bag and branded discount vouchers"
+    },
+    "bg": "var(--sand)",
+    "fg": "var(--ink)",
+    "intro": "Before the logo comes the idea. We work out who you are for, what sets you apart and what people should feel when they meet your brand.",
+    "includes": [
+      "Brand positioning",
+      "Audience",
+      "The core brand idea"
+    ],
+    "projects": [
+      "hartvan-clothing",
+      "krishna-dairy",
+      "muwin"
+    ]
+  },
+  {
+    "published": true,
+    "name": "Animation Design",
+    "slug": "animation-design",
+    "discipline": "Designing",
+    "text": "Motion that explains, delights and gets remembered.",
+    "picture": {
+      "src": "/uploads/services/motion.webp",
+      "alt": "A diamond animation playing on a tablet"
+    },
+    "bg": "var(--sand)",
+    "fg": "var(--ink)",
+    "intro": "Movement can explain in seconds what a paragraph cannot. We animate logos, products and ideas so they are easier to follow and harder to forget.",
+    "includes": [
+      "Logo animation",
+      "Product animation",
+      "Explainer motion"
+    ],
+    "projects": [
+      "ell-diamonds"
+    ]
+  },
+  {
+    "published": true,
+    "name": "Copywriting",
+    "slug": "copywriting",
+    "discipline": "Marketing",
+    "text": "Words that sound like you and get people to act.",
+    "picture": {
+      "src": "/uploads/services/copy.webp",
+      "alt": "An advert with the headline Because your face deserves better"
+    },
+    "bg": "var(--sand)",
+    "fg": "var(--ink)",
+    "intro": "Good copy sounds like a person, and that person sounds like your brand. We write headlines, captions and pages that are clear first and clever second.",
+    "includes": [
+      "Headlines and ad copy",
+      "Website copy",
+      "Captions"
+    ],
+    "projects": [
+      "social-media"
+    ]
+  },
+  {
+    "published": true,
+    "name": "Style Guides",
+    "slug": "style-guides",
+    "discipline": "Branding",
+    "text": "The rulebook that keeps your brand consistent as it grows.",
+    "picture": {
+      "src": "/uploads/services/guide.webp",
+      "alt": "A printed brochure and coffee shop flyers"
+    },
+    "bg": "var(--sand)",
+    "fg": "var(--ink)",
+    "intro": "A brand gets used by many hands. A style guide shows each of them how to use the logo, colours and type, so it stays recognisable as the team grows.",
+    "includes": [
+      "Logo rules",
+      "Colour and type rules",
+      "Examples in use"
+    ],
+    "projects": [
+      "ell-diamonds",
+      "madhusudan-group"
+    ]
+  },
+  {
+    "published": true,
+    "name": "Graphic Design",
+    "slug": "graphic-design",
+    "discipline": "Designing",
+    "text": "Print, social, editorial: everything your brand puts out.",
+    "picture": {
+      "src": "/uploads/services/graphic.webp",
+      "alt": "Two posters: In the fabric of time, and Future of fashion"
+    },
+    "bg": "var(--sand)",
+    "fg": "var(--ink)",
+    "intro": "From a visiting card to a campaign poster, every piece should look like it came from the same place. We design the everyday material that carries your brand.",
+    "includes": [
+      "Stationery",
+      "Brochures and print",
+      "Posters",
+      "Social graphics"
+    ],
+    "projects": [
+      "madhusudan-group",
+      "social-media"
+    ]
+  },
+  {
+    "published": true,
+    "name": "Campaign Strategy",
+    "slug": "campaign-strategy",
+    "discipline": "Marketing",
+    "text": "Launches and campaigns planned around clear goals.",
+    "picture": {
+      "src": "/uploads/services/campaign.webp",
+      "alt": "Two adverts from an Onlyplant rolled oats launch"
+    },
+    "bg": "var(--sand)",
+    "fg": "var(--ink)",
+    "intro": "A campaign works when every piece pulls in the same direction. We agree the goal first, then plan the message, the channels and the timing around it.",
+    "includes": [
+      "Goals and message",
+      "Channel plan",
+      "Campaign creative"
+    ],
+    "projects": [
+      "onlyplant-nutrition",
+      "social-media"
+    ]
+  },
+  {
+    "published": true,
+    "name": "Voice & Tone",
+    "slug": "voice-tone",
+    "discipline": "Branding",
+    "text": "How your brand speaks, in copy, captions and conversations.",
+    "picture": {
+      "src": "",
+      "alt": ""
+    },
+    "bg": "var(--sun)",
+    "fg": "var(--ink)",
+    "intro": "People notice how you speak as much as what you say. We define a voice your team can actually write in, and show how it changes from a caption to a reply.",
+    "includes": [
+      "Voice principles",
+      "Tone by situation",
+      "Before and after examples"
+    ],
+    "projects": []
+  },
+  {
+    "published": true,
+    "name": "Design Research",
+    "slug": "design-research",
+    "discipline": "Designing",
+    "text": "Understanding your audience before we pick up a pen.",
+    "picture": {
+      "src": "",
+      "alt": ""
+    },
+    "bg": "var(--red)",
+    "fg": "var(--paper)",
+    "intro": "Good design starts with good questions. We look at your audience, your category and your competitors first, so design decisions have a reason behind them.",
+    "includes": [
+      "Audience research",
+      "Category review",
+      "Findings and direction"
+    ],
+    "projects": []
+  },
+  {
+    "published": true,
+    "name": "PR Marketing",
+    "slug": "pr-marketing",
+    "discipline": "Marketing",
+    "text": "Getting your story told beyond your own channels.",
+    "picture": {
+      "src": "",
+      "alt": ""
+    },
+    "bg": "var(--blue)",
+    "fg": "var(--paper)",
+    "intro": "Some stories are stronger when somebody else tells them. We find the angle in your brand worth talking about and prepare it for the people who can carry it further.",
+    "includes": [
+      "Story angles",
+      "Press material",
+      "Outreach planning"
+    ],
+    "projects": []
+  }
+]

@@ -1,6 +1,6 @@
 name: CI/CD
 
-# Every push and PR: lint + build.
+# Every push and PR: lint + test + build.
 # Push to main (or manual run on main): deploy to https://staging.rainbowmediahouse.com over FTPS.
 # Production (rainbowmediahouse.com, WordPress) is NOT deployed from here.
 on:
@@ -25,6 +25,7 @@ jobs:
 
       - run: npm ci
       - run: npm run lint
+      - run: npm test
       - run: npm run build
 
       - name: Add staging server config

@@ -5,6 +5,19 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 ## [Unreleased]
 
 ### Added
+- Separate pages with their own addresses: About, Services, Work, Clients, Blog, FAQs, Contact, and one page per service, project and post.
+- CMS at `/admin/` for all content: drafts, preview, history, media library, several editors.
+- Project photographs, 4 more projects, client logos, testimonials, founder message and full blog posts from the live site.
+- Page transitions, scroll-driven motion, pinned picture row on project pages.
+- Titles, descriptions, sharing pictures, structured data and a sitemap for every page.
+- "Designed by Digtize" in the footer.
+- Redirects from the WordPress addresses.
+
+### Changed
+- The real Rainbow Media House logo replaces the drawn mark, also as the browser icon.
+- Home shows a selection and links to the full pages. The contact form moved to its own page.
+
+### Added in the Version 7 port
 - Version 7 design. Hero: scroll into a vintage television until the showreel fills the screen, with Pause and Sound controls.
 - Services: 15 services with pictures, filter by discipline, "Show all".
 - Work: 8 projects with filters. Project pages for Hartvan Clothing (`#hartvan`) and ELL Diamonds (`#ell`).

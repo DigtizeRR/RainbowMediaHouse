@@ -1,0 +1,932 @@
+[
+  {
+    "published": true,
+    "name": "Hartvan Clothing",
+    "slug": "hartvan-clothing",
+    "categories": [
+      "Branding",
+      "Designing",
+      "Website"
+    ],
+    "year": 2023,
+    "lead": "A streetwear brand with a passion for bold designs and comfortable, high-quality clothing.",
+    "cover": {
+      "src": "/uploads/work/hartvan-clothing-3.webp",
+      "alt": "Person carrying a white canvas tote bag with the Hartvan logo"
+    },
+    "bg": "var(--ink)",
+    "fg": "var(--sun)",
+    "facts": [
+      {
+        "term": "Client",
+        "detail": "Hartvan Clothing"
+      },
+      {
+        "term": "Category",
+        "detail": "Streetwear fashion"
+      },
+      {
+        "term": "Scope",
+        "detail": "Strategy, identity, packaging, website"
+      },
+      {
+        "term": "Year",
+        "detail": "2023"
+      }
+    ],
+    "parts": [
+      {
+        "heading": "One bold label, one consistent identity.",
+        "text": "Hartvan asked for a logo, a brand identity, packaging and a website: everything a streetwear label needs to look like itself everywhere."
+      },
+      {
+        "heading": "From the swing tag to the cart.",
+        "text": "The identity was rolled out across logo design, packaging and a website, so the experience feels like one brand wherever a customer meets it."
+      }
+    ],
+    "delivered": [
+      "Brand strategy & positioning",
+      "Logo design",
+      "Identity system",
+      "Art direction & styling guidance",
+      "Packaging",
+      "Website"
+    ],
+    "gallery": [
+      {
+        "src": "/uploads/work/hartvan-clothing-1.webp",
+        "alt": "Black Hartvan swing tag on a red cord, hanging from blue jeans"
+      },
+      {
+        "src": "/uploads/work/hartvan-clothing-2.webp",
+        "alt": "Hartvan logo printed inside the neck of a white T-shirt"
+      },
+      {
+        "src": "/uploads/work/hartvan-clothing-4.webp",
+        "alt": "Black Hartvan drawstring bag held above a cobbled street"
+      },
+      {
+        "src": "/uploads/work/hartvan-clothing-5.webp",
+        "alt": "White cap with the Hartvan logo, seen from above by the water"
+      },
+      {
+        "src": "/uploads/work/hartvan-clothing-6.webp",
+        "alt": "White Hartvan pouch held next to a black hat"
+      },
+      {
+        "src": "/uploads/work/hartvan-clothing-7.webp",
+        "alt": "White Hartvan T-shirt with a back print, worn by a skateboarder"
+      },
+      {
+        "src": "/uploads/work/hartvan-clothing-8.webp",
+        "alt": "White Hartvan T-shirt with a dragon back print, at a skate park"
+      }
+    ]
+  },
+  {
+    "published": true,
+    "name": "ELL Diamonds",
+    "slug": "ell-diamonds",
+    "categories": [
+      "Branding",
+      "Designing",
+      "Marketing",
+      "Website"
+    ],
+    "year": 2023,
+    "lead": "A luxury jewellery brand known for diamond pieces of timeless elegance.",
+    "cover": {
+      "src": "/uploads/work/ell-diamonds-1.webp",
+      "alt": "White ELL Diamonds gift box with a red ribbon"
+    },
+    "bg": "#BFD8EC",
+    "fg": "#1B2C73",
+    "facts": [
+      {
+        "term": "Client",
+        "detail": "ELL Diamonds"
+      },
+      {
+        "term": "Category",
+        "detail": "Luxury jewellery"
+      },
+      {
+        "term": "Scope",
+        "detail": "Strategy, logo, visual identity, guidelines, website"
+      },
+      {
+        "term": "Year",
+        "detail": "2023"
+      }
+    ],
+    "parts": [
+      {
+        "heading": "Establish the identity, then raise it.",
+        "text": "Give ELL a clear brand identity, and enhance how that identity carries the brand’s sense of quality and elegance."
+      },
+      {
+        "heading": "Guidelines that keep it consistent.",
+        "text": "Brand guidelines document how the identity is used, so it stays as precise in every application as on day one."
+      }
+    ],
+    "delivered": [
+      "Brand strategy",
+      "Logo design",
+      "Visual identity & elements",
+      "Brand guidelines",
+      "Website"
+    ],
+    "gallery": [
+      {
+        "src": "/uploads/work/ell-diamonds-2.webp",
+        "alt": "ELL Diamonds logo in black on white"
+      },
+      {
+        "src": "/uploads/work/ell-diamonds-3.webp",
+        "alt": "White ELL Diamonds product boxes on a desk"
+      },
+      {
+        "src": "/uploads/work/ell-diamonds-4.webp",
+        "alt": "ELL Diamonds poster in a shop window"
+      },
+      {
+        "src": "/uploads/work/ell-diamonds-5.webp",
+        "alt": "ELL Diamonds advert in an open magazine"
+      },
+      {
+        "src": "/uploads/work/ell-diamonds-6.webp",
+        "alt": "Shoppers carrying ELL Diamonds bags"
+      },
+      {
+        "src": "/uploads/work/ell-diamonds-7.webp",
+        "alt": "ELL Diamonds pavement sign on a sunny street"
+      }
+    ]
+  },
+  {
+    "published": true,
+    "name": "Panash Wellness",
+    "slug": "panash-wellness",
+    "categories": [
+      "Marketing"
+    ],
+    "year": 2023,
+    "lead": "Natural, cruelty-free Ayurvedic products that blend tradition with science.",
+    "cover": {
+      "src": "/uploads/work/panash-wellness-3.webp",
+      "alt": "Panash bottle with roses and a brass vase"
+    },
+    "bg": "var(--green)",
+    "fg": "var(--paper)",
+    "facts": [
+      {
+        "term": "Client",
+        "detail": "Panash Wellness"
+      },
+      {
+        "term": "Category",
+        "detail": "Ayurvedic skincare"
+      },
+      {
+        "term": "Scope",
+        "detail": "Photography, art direction, videography"
+      },
+      {
+        "term": "Year",
+        "detail": "2023"
+      }
+    ],
+    "parts": [
+      {
+        "heading": "The brand’s essence, in pictures.",
+        "text": "Rainbow Media House partnered with Panash Wellness to capture their brand essence through stunning photography, showcasing their natural beauty and commitment to Ayurveda."
+      }
+    ],
+    "delivered": [
+      "Photography",
+      "Art direction",
+      "Videography"
+    ],
+    "gallery": [
+      {
+        "src": "/uploads/work/panash-wellness-1.webp",
+        "alt": "Panash face oil on a brass dish with pearls"
+      },
+      {
+        "src": "/uploads/work/panash-wellness-2.webp",
+        "alt": "Jar of Panash face scrub among white petals and an oil lamp"
+      },
+      {
+        "src": "/uploads/work/panash-wellness-4.webp",
+        "alt": "Jars of Panash face scrub with saffron and rose petals"
+      },
+      {
+        "src": "/uploads/work/panash-wellness-5.webp",
+        "alt": "Panash dropper bottle on a wooden slice covered in saffron"
+      }
+    ]
+  },
+  {
+    "published": true,
+    "name": "Krishna Dairy",
+    "slug": "krishna-dairy",
+    "categories": [
+      "Branding",
+      "Designing"
+    ],
+    "year": 2022,
+    "lead": "A leading dairy based in Tamil Nadu that has been serving the South Indian market for years.",
+    "cover": {
+      "src": "/uploads/work/krishna-dairy-1.webp",
+      "alt": "Blue Krishna Full Cream Milk pouch"
+    },
+    "bg": "var(--blue)",
+    "fg": "var(--paper)",
+    "facts": [
+      {
+        "term": "Client",
+        "detail": "Krishna Dairy"
+      },
+      {
+        "term": "Category",
+        "detail": "Dairy"
+      },
+      {
+        "term": "Scope",
+        "detail": "Visual identity, brand positioning, packaging"
+      },
+      {
+        "term": "Year",
+        "detail": "2022"
+      }
+    ],
+    "parts": [
+      {
+        "heading": "A new pack for a well-known dairy.",
+        "text": "Krishna Dairy tasked us with a new packaging design for their dairy products: visually appealing and modern, while reflecting the brand’s commitment to quality and sustainability."
+      }
+    ],
+    "delivered": [
+      "Visual identity",
+      "Brand positioning",
+      "Product packaging"
+    ],
+    "gallery": [
+      {
+        "src": "/uploads/work/krishna-dairy-2.webp",
+        "alt": "Krishna Full Cream Milk pouch with a milk-splash figure"
+      },
+      {
+        "src": "/uploads/work/krishna-dairy-3.webp",
+        "alt": "Krishna Full Cream Milk pouch with a pouring milk design"
+      },
+      {
+        "src": "/uploads/work/krishna-dairy-4.webp",
+        "alt": "Krishna Cooking Butter box, front"
+      },
+      {
+        "src": "/uploads/work/krishna-dairy-5.webp",
+        "alt": "Krishna Cooking Butter box, side"
+      },
+      {
+        "src": "/uploads/work/krishna-dairy-6.webp",
+        "alt": "Krishna Cooking Butter box, back"
+      },
+      {
+        "src": "/uploads/work/krishna-dairy-7.webp",
+        "alt": "White and red Krishna Gold milk pouch"
+      },
+      {
+        "src": "/uploads/work/krishna-dairy-8.webp",
+        "alt": "Krishna Gold milk pouch on a red background"
+      },
+      {
+        "src": "/uploads/work/krishna-dairy-9.webp",
+        "alt": "Krishna Gold milk pouch with a milk-splash design"
+      }
+    ]
+  },
+  {
+    "published": true,
+    "name": "Just Beanify",
+    "slug": "just-beanify",
+    "categories": [
+      "Branding",
+      "Designing",
+      "Marketing"
+    ],
+    "year": 2022,
+    "lead": "Espresso, cappuccino, latte and other specialty coffee, made from freshly ground beans sourced from the finest estates.",
+    "cover": {
+      "src": "/uploads/work/just-beanify-10.webp",
+      "alt": "Woman in a teal headscarf holding a Just Beanify cup"
+    },
+    "bg": "var(--sun)",
+    "fg": "var(--ink)",
+    "facts": [
+      {
+        "term": "Client",
+        "detail": "Just Beanify"
+      },
+      {
+        "term": "Category",
+        "detail": "Coffee"
+      },
+      {
+        "term": "Scope",
+        "detail": "Brand positioning, visual identity, photography"
+      },
+      {
+        "term": "Year",
+        "detail": "2022"
+      }
+    ],
+    "parts": [
+      {
+        "heading": "Coffee worth looking at.",
+        "text": "Just Beanify tasked us with capturing high-quality product and lifestyle photos for their coffee cart and menu items."
+      }
+    ],
+    "delivered": [
+      "Brand positioning",
+      "Visual identity",
+      "Art direction",
+      "Style guidance"
+    ],
+    "gallery": [
+      {
+        "src": "/uploads/work/just-beanify-1.webp",
+        "alt": "Barista pouring milk into a Just Beanify cup"
+      },
+      {
+        "src": "/uploads/work/just-beanify-2.webp",
+        "alt": "Just Beanify mug on a kitchen counter with cookies"
+      },
+      {
+        "src": "/uploads/work/just-beanify-3.webp",
+        "alt": "Just Beanify mug in front of a Christmas tree"
+      },
+      {
+        "src": "/uploads/work/just-beanify-4.webp",
+        "alt": "Just Beanify mug in a gift box beside cookies"
+      },
+      {
+        "src": "/uploads/work/just-beanify-5.webp",
+        "alt": "Just Beanify mug on a festive table, seen from above"
+      },
+      {
+        "src": "/uploads/work/just-beanify-6.webp",
+        "alt": "Just Beanify mug next to wrapped presents"
+      },
+      {
+        "src": "/uploads/work/just-beanify-7.webp",
+        "alt": "Just Beanify mug on a shelf with festive plates"
+      },
+      {
+        "src": "/uploads/work/just-beanify-8.webp",
+        "alt": "Just Beanify takeaway cup held over a notebook in bed"
+      },
+      {
+        "src": "/uploads/work/just-beanify-9.webp",
+        "alt": "Just Beanify cup under a coffee machine"
+      }
+    ]
+  },
+  {
+    "published": true,
+    "name": "Muwin",
+    "slug": "muwin",
+    "categories": [
+      "Designing",
+      "Marketing",
+      "Website"
+    ],
+    "year": 2022,
+    "lead": "Premium quality garments made from ethically sourced fabrics that are both sustainable and environmentally friendly.",
+    "cover": {
+      "src": "/uploads/work/muwin-3.webp",
+      "alt": "Yellow and white dip-dyed Muwin T-shirt, worn with a straw hat"
+    },
+    "bg": "var(--red)",
+    "fg": "var(--paper)",
+    "facts": [
+      {
+        "term": "Client",
+        "detail": "Muwin"
+      },
+      {
+        "term": "Category",
+        "detail": "Sustainable clothing"
+      },
+      {
+        "term": "Scope",
+        "detail": "Brand positioning, visual identity, photography"
+      },
+      {
+        "term": "Year",
+        "detail": "2022"
+      }
+    ],
+    "parts": [
+      {
+        "heading": "One cohesive feed.",
+        "text": "Muwin asked for a visually appealing and cohesive aesthetic for their social media pages, with high-quality product images that showcase the sustainable and eco-friendly nature of their garments."
+      }
+    ],
+    "delivered": [
+      "Brand positioning",
+      "Visual identity",
+      "Art direction",
+      "Styling guidance"
+    ],
+    "gallery": [
+      {
+        "src": "/uploads/work/muwin-1.webp",
+        "alt": "Man in a maroon Muwin T-shirt"
+      },
+      {
+        "src": "/uploads/work/muwin-2.webp",
+        "alt": "Photographer in a grey and white Muwin T-shirt by a pool"
+      },
+      {
+        "src": "/uploads/work/muwin-4.webp",
+        "alt": "Muwin name printed at the hem of a red and white T-shirt"
+      },
+      {
+        "src": "/uploads/work/muwin-5.webp",
+        "alt": "White Muwin T-shirt worn while working on a laptop"
+      },
+      {
+        "src": "/uploads/work/muwin-6.webp",
+        "alt": "Yellow T-shirt with the Muwin symbol"
+      },
+      {
+        "src": "/uploads/work/muwin-7.webp",
+        "alt": "Blue and white dip-dyed Muwin T-shirt"
+      },
+      {
+        "src": "/uploads/work/muwin-8.webp",
+        "alt": "Black T-shirt with the Muwin symbol in white"
+      }
+    ]
+  },
+  {
+    "published": true,
+    "name": "Bare Minimum",
+    "slug": "bare-minimum",
+    "categories": [
+      "Branding",
+      "Marketing"
+    ],
+    "year": 2021,
+    "lead": "High-quality, affordable products that make it easy to adopt a more eco-friendly lifestyle.",
+    "cover": {
+      "src": "/uploads/work/bare-minimum-8.webp",
+      "alt": "Bare Minimum shampoo, conditioner and hair oil"
+    },
+    "bg": "#E9DDC8",
+    "fg": "#9E2B12",
+    "facts": [
+      {
+        "term": "Client",
+        "detail": "Bare Minimum"
+      },
+      {
+        "term": "Category",
+        "detail": "Personal care"
+      },
+      {
+        "term": "Scope",
+        "detail": "Brand positioning, visual identity, photography"
+      },
+      {
+        "term": "Year",
+        "detail": "2021"
+      }
+    ],
+    "parts": [
+      {
+        "heading": "Simple products, shown simply.",
+        "text": "Bare Minimum tasked us with capturing high-quality product images that highlight the premium quality of their products."
+      }
+    ],
+    "delivered": [
+      "Brand positioning",
+      "Visual identity",
+      "Visual guidance",
+      "Art direction"
+    ],
+    "gallery": [
+      {
+        "src": "/uploads/work/bare-minimum-1.webp",
+        "alt": "Bare Minimum shaving cream on a stone in water"
+      },
+      {
+        "src": "/uploads/work/bare-minimum-2.webp",
+        "alt": "Bare Minimum conditioner and shampoo bottles in a bathroom"
+      },
+      {
+        "src": "/uploads/work/bare-minimum-3.webp",
+        "alt": "Hand using a Bare Minimum face moisturizer pump"
+      },
+      {
+        "src": "/uploads/work/bare-minimum-4.webp",
+        "alt": "Bare Minimum face cleanser beside a mirror"
+      },
+      {
+        "src": "/uploads/work/bare-minimum-5.webp",
+        "alt": "Two Bare Minimum body wash bottles on stones"
+      },
+      {
+        "src": "/uploads/work/bare-minimum-6.webp",
+        "alt": "Bare Minimum shaving cream with a brush and razor"
+      },
+      {
+        "src": "/uploads/work/bare-minimum-7.webp",
+        "alt": "Wet hands holding a Bare Minimum body wash bottle"
+      },
+      {
+        "src": "/uploads/work/bare-minimum-9.webp",
+        "alt": "Shaving cream being squeezed from a Bare Minimum tube"
+      }
+    ]
+  },
+  {
+    "published": true,
+    "name": "Madhusudan Group",
+    "slug": "madhusudan-group",
+    "categories": [
+      "Branding",
+      "Designing",
+      "Marketing",
+      "Website"
+    ],
+    "year": 2021,
+    "lead": "A leading textile conglomerate that has been serving customers worldwide for over four decades.",
+    "cover": {
+      "src": "/uploads/work/madhusudan-group-9.webp",
+      "alt": "Purple Madhusudan Group presentation folders"
+    },
+    "bg": "#4B2E83",
+    "fg": "var(--paper)",
+    "facts": [
+      {
+        "term": "Client",
+        "detail": "Madhusudan Group"
+      },
+      {
+        "term": "Category",
+        "detail": "Textiles"
+      },
+      {
+        "term": "Scope",
+        "detail": "Brand positioning, visual identity, print"
+      },
+      {
+        "term": "Year",
+        "detail": "2021"
+      }
+    ],
+    "parts": [
+      {
+        "heading": "Stationery with a structure.",
+        "text": "We were tasked with creating a new stationery design for Madhusudan Group. This included developing a new design structure and providing designs for various stationery items."
+      }
+    ],
+    "delivered": [
+      "Brand positioning",
+      "Visual identity",
+      "Print design",
+      "Stationery design"
+    ],
+    "gallery": [
+      {
+        "src": "/uploads/work/madhusudan-group-1.webp",
+        "alt": "Madhusudan Group trade fair invitation"
+      },
+      {
+        "src": "/uploads/work/madhusudan-group-2.webp",
+        "alt": "Madhusudan Group folder with yarn colours"
+      },
+      {
+        "src": "/uploads/work/madhusudan-group-3.webp",
+        "alt": "Purple Madhusudan Group pen"
+      },
+      {
+        "src": "/uploads/work/madhusudan-group-4.webp",
+        "alt": "Madhusudan Group visiting cards"
+      },
+      {
+        "src": "/uploads/work/madhusudan-group-5.webp",
+        "alt": "Folded Madhusudan Group leaflet"
+      },
+      {
+        "src": "/uploads/work/madhusudan-group-6.webp",
+        "alt": "Madhusudan Group brochures and spreads"
+      },
+      {
+        "src": "/uploads/work/madhusudan-group-7.webp",
+        "alt": "Madhusudan Group identity card on a purple lanyard"
+      },
+      {
+        "src": "/uploads/work/madhusudan-group-8.webp",
+        "alt": "Pages from the Madhusudan Group company profile"
+      }
+    ]
+  },
+  {
+    "published": true,
+    "name": "OnlyPlant Nutrition",
+    "slug": "onlyplant-nutrition",
+    "categories": [
+      "Designing",
+      "Marketing"
+    ],
+    "year": 2021,
+    "lead": "A food brand with a range of products designed to support a healthy lifestyle.",
+    "cover": {
+      "src": "/uploads/work/onlyplant-nutrition-5.webp",
+      "alt": "Hand holding up a blue Onlyplant box"
+    },
+    "bg": "#F2C4D0",
+    "fg": "#5A1230",
+    "facts": [
+      {
+        "term": "Client",
+        "detail": "OnlyPlant"
+      },
+      {
+        "term": "Category",
+        "detail": "Nutrition"
+      },
+      {
+        "term": "Scope",
+        "detail": "Brand positioning, visual identity, photography"
+      },
+      {
+        "term": "Year",
+        "detail": "2021"
+      }
+    ],
+    "parts": [
+      {
+        "heading": "A set for every flavour.",
+        "text": "We were asked to work on photos for OnlyPlant’s social media platforms to showcase their products and enhance their brand image."
+      }
+    ],
+    "delivered": [
+      "Brand positioning",
+      "Visual identity",
+      "Art direction",
+      "Styling guidance"
+    ],
+    "gallery": [
+      {
+        "src": "/uploads/work/onlyplant-nutrition-1.webp",
+        "alt": "Onlyplant chocolate chip protein bars with cookies"
+      },
+      {
+        "src": "/uploads/work/onlyplant-nutrition-2.webp",
+        "alt": "Onlyplant bar being unwrapped behind a box"
+      },
+      {
+        "src": "/uploads/work/onlyplant-nutrition-3.webp",
+        "alt": "Onlyplant birthday cake protein bars on pink"
+      },
+      {
+        "src": "/uploads/work/onlyplant-nutrition-4.webp",
+        "alt": "Onlyplant cookies and cream protein bars with cookies"
+      },
+      {
+        "src": "/uploads/work/onlyplant-nutrition-6.webp",
+        "alt": "Onlyplant peanut butter bars on a blue and yellow set"
+      },
+      {
+        "src": "/uploads/work/onlyplant-nutrition-7.webp",
+        "alt": "Onlyplant bar being taken out of its box"
+      },
+      {
+        "src": "/uploads/work/onlyplant-nutrition-8.webp",
+        "alt": "Onlyplant blueberry protein bars on purple"
+      }
+    ]
+  },
+  {
+    "published": true,
+    "name": "Social Media",
+    "slug": "social-media",
+    "categories": [
+      "Designing",
+      "Marketing"
+    ],
+    "year": 2021,
+    "lead": "Graphic posts for social media marketing, designed for a few of our clients.",
+    "cover": {
+      "src": "/uploads/work/social-media-2.webp",
+      "alt": "Cafe Culture post: Delicious burger, order now"
+    },
+    "bg": "#17325C",
+    "fg": "var(--sun)",
+    "facts": [
+      {
+        "term": "Clients",
+        "detail": "OnlyPlant, Madhusudan Group, Cafe Culture"
+      },
+      {
+        "term": "Scope",
+        "detail": "Brand strategy, social media marketing, graphic design"
+      },
+      {
+        "term": "Year",
+        "detail": "2021"
+      }
+    ],
+    "parts": [
+      {
+        "heading": "Each brand, its own voice.",
+        "text": "We design and execute tailored social media marketing, with visually appealing posts that align with each brand’s unique identity and target audience."
+      }
+    ],
+    "delivered": [
+      "Brand strategy",
+      "Social media marketing",
+      "Graphic design"
+    ],
+    "gallery": [
+      {
+        "src": "/uploads/work/social-media-1.webp",
+        "alt": "Onlyplant post: Kickstart your day with high protein rolled oats"
+      },
+      {
+        "src": "/uploads/work/social-media-3.webp",
+        "alt": "Cafe Culture post: Quick Cuban orange mojito"
+      },
+      {
+        "src": "/uploads/work/social-media-4.webp",
+        "alt": "Cafe Culture post: Delicious pizza, order now"
+      },
+      {
+        "src": "/uploads/work/social-media-5.webp",
+        "alt": "Onlyplant post: Breakfast of champions"
+      },
+      {
+        "src": "/uploads/work/social-media-6.webp",
+        "alt": "Onlyplant post: Vegan rolled oats, any time of the day"
+      },
+      {
+        "src": "/uploads/work/social-media-7.webp",
+        "alt": "Madhusudan Group post for Independence Day"
+      },
+      {
+        "src": "/uploads/work/social-media-8.webp",
+        "alt": "Madhusudan Group post for Diwali"
+      },
+      {
+        "src": "/uploads/work/social-media-9.webp",
+        "alt": "Madhusudan Group post for Dussehra"
+      }
+    ]
+  },
+  {
+    "published": true,
+    "name": "Logo Design",
+    "slug": "logo-design",
+    "categories": [
+      "Designing"
+    ],
+    "year": 2021,
+    "lead": "Custom logos that represent our clients’ brand identities.",
+    "cover": {
+      "src": "/uploads/work/logo-design-4.webp",
+      "alt": "Hartvan Clothing logo"
+    },
+    "bg": "var(--paper)",
+    "fg": "var(--ink)",
+    "facts": [
+      {
+        "term": "Clients",
+        "detail": "Masala Hut, Mithara, Hartvan Clothing, Nutrition By Yashika, ELL Diamonds, Powered By Stories"
+      },
+      {
+        "term": "Scope",
+        "detail": "Brand strategy, visual identity, logo design"
+      },
+      {
+        "term": "Year",
+        "detail": "2021"
+      }
+    ],
+    "parts": [
+      {
+        "heading": "Marks people remember.",
+        "text": "We were tasked with creating custom logo designs that help our clients gain recognition and trust from their target audiences."
+      }
+    ],
+    "delivered": [
+      "Brand strategy",
+      "Art direction",
+      "Visual identity",
+      "Logo design"
+    ],
+    "gallery": [
+      {
+        "src": "/uploads/work/logo-design-1.webp",
+        "alt": "Masala Hut logo"
+      },
+      {
+        "src": "/uploads/work/logo-design-2.webp",
+        "alt": "Mithara logo"
+      },
+      {
+        "src": "/uploads/work/logo-design-3.webp",
+        "alt": "Nutrition By Yashika logo"
+      },
+      {
+        "src": "/uploads/work/logo-design-5.webp",
+        "alt": "Powered By Stories logo"
+      },
+      {
+        "src": "/uploads/work/logo-design-6.webp",
+        "alt": "ELL Diamonds logo"
+      }
+    ]
+  },
+  {
+    "published": true,
+    "name": "Website Design & Development",
+    "slug": "website-design-development",
+    "categories": [
+      "Website"
+    ],
+    "year": 2023,
+    "lead": "Stunning digital experiences for a diverse array of brands.",
+    "cover": {
+      "src": "/uploads/work/website-design-development-6.webp",
+      "alt": "ELL Diamonds home page on a desktop screen"
+    },
+    "bg": "#5B3FC4",
+    "fg": "var(--paper)",
+    "facts": [
+      {
+        "term": "Clients",
+        "detail": "Madhusudan Group, Hartvan Clothing, S.P. Textworld, Nutrition By Yashika, ELL Diamonds"
+      },
+      {
+        "term": "Scope",
+        "detail": "Web design, website development"
+      },
+      {
+        "term": "Year",
+        "detail": "2023"
+      }
+    ],
+    "parts": [
+      {
+        "heading": "Ideas into online realities.",
+        "text": "Our task has been to translate our clients’ visions into captivating online platforms, designed and developed for each brand."
+      }
+    ],
+    "delivered": [
+      "Web design",
+      "Website development"
+    ],
+    "gallery": [
+      {
+        "src": "/uploads/work/website-design-development-1.webp",
+        "alt": "Madhusudan Group website on a tablet"
+      },
+      {
+        "src": "/uploads/work/website-design-development-2.webp",
+        "alt": "Madhusudan Group website on an upright tablet"
+      },
+      {
+        "src": "/uploads/work/website-design-development-3.webp",
+        "alt": "Hartvan Clothing store on a tablet"
+      },
+      {
+        "src": "/uploads/work/website-design-development-4.webp",
+        "alt": "Hartvan Clothing product page on a laptop"
+      },
+      {
+        "src": "/uploads/work/website-design-development-5.webp",
+        "alt": "ELL Diamonds store on a tablet"
+      },
+      {
+        "src": "/uploads/work/website-design-development-7.webp",
+        "alt": "Nutrition By Yashika website on a laptop"
+      },
+      {
+        "src": "/uploads/work/website-design-development-8.webp",
+        "alt": "Nutrition By Yashika website on a tablet"
+      },
+      {
+        "src": "/uploads/work/website-design-development-9.webp",
+        "alt": "S.P. Textworld website on a tablet"
+      },
+      {
+        "src": "/uploads/work/website-design-development-10.webp",
+        "alt": "S.P. Textworld website on a laptop"
+      }
+    ]
+  }
+]

@@ -1,0 +1,324 @@
+[
+  {
+    "name": "Café Culture",
+    "logo": {
+      "src": "/uploads/clients/cafe-culture.webp",
+      "alt": "Café Culture"
+    }
+  },
+  {
+    "name": "Kalture",
+    "logo": {
+      "src": "/uploads/clients/kalture.webp",
+      "alt": "Kalture"
+    }
+  },
+  {
+    "name": "Yolo Farms",
+    "logo": {
+      "src": "/uploads/clients/yolo-farms.webp",
+      "alt": "Yolo Farms"
+    }
+  },
+  {
+    "name": "Cuspid Dental",
+    "logo": {
+      "src": "/uploads/clients/cuspid-dental.webp",
+      "alt": "Cuspid Dental"
+    }
+  },
+  {
+    "name": "Masala Hut",
+    "logo": {
+      "src": "/uploads/clients/masala-hut.webp",
+      "alt": "Masala Hut"
+    }
+  },
+  {
+    "name": "Mithara",
+    "logo": {
+      "src": "/uploads/clients/mithara.webp",
+      "alt": "Mithara"
+    }
+  },
+  {
+    "name": "Moneyplant Fintech",
+    "logo": {
+      "src": "/uploads/clients/moneyplant-fintech.webp",
+      "alt": "Moneyplant Fintech"
+    }
+  },
+  {
+    "name": "Onlyplant",
+    "logo": {
+      "src": "/uploads/clients/onlyplant.webp",
+      "alt": "Onlyplant"
+    }
+  },
+  {
+    "name": "Madhusudan Group",
+    "logo": {
+      "src": "/uploads/clients/madhusudan-group.webp",
+      "alt": "Madhusudan Group"
+    }
+  },
+  {
+    "name": "House of Brahma",
+    "logo": {
+      "src": "/uploads/clients/house-of-brahma.webp",
+      "alt": "House of Brahma"
+    }
+  },
+  {
+    "name": "Bare Minimum",
+    "logo": {
+      "src": "/uploads/clients/bare-minimum.webp",
+      "alt": "Bare Minimum"
+    }
+  },
+  {
+    "name": "Just Beanify",
+    "logo": {
+      "src": "/uploads/clients/just-beanify.webp",
+      "alt": "Just Beanify"
+    }
+  },
+  {
+    "name": "Muwin",
+    "logo": {
+      "src": "/uploads/clients/muwin.webp",
+      "alt": "Muwin"
+    }
+  },
+  {
+    "name": "Amara Fashion",
+    "logo": {
+      "src": "/uploads/clients/amara-fashion.webp",
+      "alt": "Amara Fashion"
+    }
+  },
+  {
+    "name": "Riva The Exhibition",
+    "logo": {
+      "src": "/uploads/clients/riva-the-exhibition.webp",
+      "alt": "Riva The Exhibition"
+    }
+  },
+  {
+    "name": "Hartvan Clothing",
+    "logo": {
+      "src": "/uploads/clients/hartvan-clothing.webp",
+      "alt": "Hartvan Clothing"
+    }
+  },
+  {
+    "name": "ELL Diamonds",
+    "logo": {
+      "src": "/uploads/clients/ell-diamonds.webp",
+      "alt": "ELL Diamonds"
+    }
+  },
+  {
+    "name": "Powered By Stories",
+    "logo": {
+      "src": "/uploads/clients/powered-by-stories.webp",
+      "alt": "Powered By Stories"
+    }
+  },
+  {
+    "name": "S.P. Textworld",
+    "logo": {
+      "src": "/uploads/clients/s-p-textworld.webp",
+      "alt": "S.P. Textworld"
+    }
+  },
+  {
+    "name": "Panash",
+    "logo": {
+      "src": "/uploads/clients/panash.webp",
+      "alt": "Panash"
+    }
+  },
+  {
+    "name": "Èsin Skin Care",
+    "logo": {
+      "src": "/uploads/clients/esin-skin-care.webp",
+      "alt": "Èsin Skin Care"
+    }
+  },
+  {
+    "name": "Teaquil",
+    "logo": {
+      "src": "/uploads/clients/teaquil.webp",
+      "alt": "Teaquil"
+    }
+  },
+  {
+    "name": "Madhusudan Wellness",
+    "logo": {
+      "src": "/uploads/clients/madhusudan-wellness.webp",
+      "alt": "Madhusudan Wellness"
+    }
+  },
+  {
+    "name": "Sri Hari Dairy Farm",
+    "logo": {
+      "src": "/uploads/clients/sri-hari-dairy-farm.webp",
+      "alt": "Sri Hari Dairy Farm"
+    }
+  },
+  {
+    "name": "Kneesol",
+    "logo": {
+      "src": "/uploads/clients/kneesol.webp",
+      "alt": "Kneesol"
+    }
+  },
+  {
+    "name": "Alpino",
+    "logo": {
+      "src": "/uploads/clients/alpino.webp",
+      "alt": "Alpino"
+    }
+  },
+  {
+    "name": "Voot",
+    "logo": {
+      "src": "/uploads/clients/voot.webp",
+      "alt": "Voot"
+    }
+  },
+  {
+    "name": "Focuz Medical",
+    "logo": {
+      "src": "/uploads/clients/focuz-medical.webp",
+      "alt": "Focuz Medical"
+    }
+  },
+  {
+    "name": "Krishna",
+    "logo": {
+      "src": "/uploads/clients/krishna.webp",
+      "alt": "Krishna"
+    }
+  },
+  {
+    "name": "Nutrition By Yashika",
+    "logo": {
+      "src": "/uploads/clients/nutrition-by-yashika.webp",
+      "alt": "Nutrition By Yashika"
+    }
+  },
+  {
+    "name": "Wizikey",
+    "logo": {
+      "src": "/uploads/clients/wizikey.webp",
+      "alt": "Wizikey"
+    }
+  },
+  {
+    "name": "Texport Syndicate",
+    "logo": {
+      "src": "/uploads/clients/texport-syndicate.webp",
+      "alt": "Texport Syndicate"
+    }
+  },
+  {
+    "name": "Motion Pro",
+    "logo": {
+      "src": "/uploads/clients/motion-pro.webp",
+      "alt": "Motion Pro"
+    }
+  },
+  {
+    "name": "The Trippy Tribe",
+    "logo": {
+      "src": "/uploads/clients/the-trippy-tribe.webp",
+      "alt": "The Trippy Tribe"
+    }
+  },
+  {
+    "name": "VRA Finance and Investment",
+    "logo": {
+      "src": "/uploads/clients/vra-finance-and-investment.webp",
+      "alt": "VRA Finance and Investment"
+    }
+  },
+  {
+    "name": "Karan Letex",
+    "logo": {
+      "src": "/uploads/clients/karan-letex.webp",
+      "alt": "Karan Letex"
+    }
+  },
+  {
+    "name": "Karan Smartex",
+    "logo": {
+      "src": "/uploads/clients/karan-smartex.webp",
+      "alt": "Karan Smartex"
+    }
+  },
+  {
+    "name": "Nav Infra",
+    "logo": {
+      "src": "/uploads/clients/nav-infra.webp",
+      "alt": "Nav Infra"
+    }
+  },
+  {
+    "name": "Mestre",
+    "logo": {
+      "src": "/uploads/clients/mestre.webp",
+      "alt": "Mestre"
+    }
+  },
+  {
+    "name": "Divyasudha",
+    "logo": {
+      "src": "/uploads/clients/divyasudha.webp",
+      "alt": "Divyasudha"
+    }
+  },
+  {
+    "name": "JSK Consultants",
+    "logo": {
+      "src": "/uploads/clients/jsk-consultants.webp",
+      "alt": "JSK Consultants"
+    }
+  },
+  {
+    "name": "Bagicha Wilderness",
+    "logo": {
+      "src": "/uploads/clients/bagicha-wilderness.webp",
+      "alt": "Bagicha Wilderness"
+    }
+  },
+  {
+    "name": "The Destination Crafter",
+    "logo": {
+      "src": "/uploads/clients/the-destination-crafter.webp",
+      "alt": "The Destination Crafter"
+    }
+  },
+  {
+    "name": "Raghav Pulses",
+    "logo": {
+      "src": "/uploads/clients/raghav-pulses.webp",
+      "alt": "Raghav Pulses"
+    }
+  },
+  {
+    "name": "A.C.E. Enterprise",
+    "logo": {
+      "src": "/uploads/clients/a-c-e-enterprise.webp",
+      "alt": "A.C.E. Enterprise"
+    }
+  },
+  {
+    "name": "The Meraki Tribe",
+    "logo": {
+      "src": "/uploads/clients/the-meraki-tribe.webp",
+      "alt": "The Meraki Tribe"
+    }
+  }
+]

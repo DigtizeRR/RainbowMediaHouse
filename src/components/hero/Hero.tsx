@@ -6,9 +6,7 @@ import deskTv from '../../assets/hero/desk-tv.webp'
 import mobBow from '../../assets/hero/mob-bow.webp'
 import mobFg from '../../assets/hero/mob-fg.webp'
 import mobSky from '../../assets/hero/mob-sky.webp'
-import poster from '../../assets/hero/reel-poster.jpg'
-import showreel from '../../assets/film/showreel.mp4'
-import { hero } from '../../content/site'
+import type { Content } from '../../content/schema'
 import { useHeroCamera } from '../../hooks/useHeroCamera'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { useShowreel } from './useShowreel'
@@ -22,7 +20,7 @@ function Layer({ name, tall, wide }: { name: string; tall: string; wide: string 
   )
 }
 
-export function Hero() {
+export function Hero({ hero }: { hero: Content['home']['hero'] }) {
   const heroRef = useRef<HTMLElement>(null)
   const reelRef = useRef<HTMLVideoElement>(null)
   const still = useReducedMotion()
@@ -41,12 +39,11 @@ export function Hero() {
           <div className="film-in">
             <video
               ref={reelRef}
-              src={showreel}
-              poster={poster}
+              src={hero.film}
+              poster={hero.poster.src}
               muted
               loop
               playsInline
-              autoPlay={!still}
               preload="auto"
               aria-label={hero.filmLabel}
               {...film.events}
@@ -60,18 +57,18 @@ export function Hero() {
         </div>
         <div className="copy">
           <h1 id="h1">
-            <span>{hero.title.first}</span>{' '}
+            <span>{hero.first}</span>{' '}
             <span>
-              {hero.title.second} <i className="br">{hero.title.last}</i>
+              {hero.second} <i className="br">{hero.last}</i>
             </span>
           </h1>
           <p>{hero.sub}</p>
           <div className="cta">
-            <a className="btn solid" href="#work">
-              Explore our work
+            <a className="btn solid" href="/work/">
+              {hero.workButton}
             </a>
             <button className="btn" type="button" onClick={film.show}>
-              Play our film
+              {hero.filmButton}
             </button>
           </div>
         </div>

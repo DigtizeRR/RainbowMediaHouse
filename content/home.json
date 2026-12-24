@@ -1,0 +1,58 @@
+{
+  "seo": {
+    "title": "Rainbow Media House — A little colour. A different perspective.",
+    "description": "Rainbow Media House is an independent creative studio in India. Brands, campaigns and films. Made to move people."
+  },
+  "hero": {
+    "first": "A little colour.",
+    "second": "A different",
+    "last": "perspective.",
+    "sub": "Brands, campaigns and films. Made to move people.",
+    "hint": "Scroll into the film",
+    "workButton": "Explore our work",
+    "filmButton": "Play our film",
+    "film": "/uploads/film/showreel.mp4",
+    "poster": {
+      "src": "/uploads/film/poster.jpg",
+      "alt": ""
+    },
+    "filmLabel": "Rainbow Media House showreel",
+    "sceneLabel": "A vintage television playing our showreel, on top of a grassy hill covered in pink, blue and orange wildflowers, framed by a rainbow and white clouds"
+  },
+  "studio": {
+    "statement": "We sprinkle creativity and magic in your brand’s journey through branding, design, content, and strategy.",
+    "small": "We’re not afraid to push boundaries and take risks. Let’s create some magic together!",
+    "button": {
+      "label": "About the studio",
+      "href": "/about/"
+    }
+  },
+  "services": {
+    "heading": "Three colours. One brand.",
+    "button": "See all services",
+    "featured": [
+      "logo-identity",
+      "3d-ad-creatives",
+      "social-media",
+      "packaging",
+      "web-design-development",
+      "photo-video-production"
+    ]
+  },
+  "work": {
+    "heading": "Selected work, in full colour.",
+    "button": "See all work",
+    "featured": [
+      "hartvan-clothing",
+      "ell-diamonds",
+      "panash-wellness",
+      "krishna-dairy"
+    ]
+  },
+  "clientsHeading": "Some friends we’ve made while working together.",
+  "testimonialsHeading": "Kind words, from the people we work with.",
+  "journal": {
+    "heading": "Notes on marketing, brands and people.",
+    "button": "Read the blog"
+  }
+}

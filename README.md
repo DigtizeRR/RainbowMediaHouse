@@ -1,6 +1,6 @@
 # Rainbow Media House — website
 
-React port of the approved **Version 7** design. Reference exports live in `Refrence/` (read-only).
+Multi-page site in the approved **Version 7** design, with its own CMS. Reference exports live in `Refrence/` (read-only).
 
 ## Run
 
@@ -8,17 +8,40 @@ Requires Node 22 (installed at `~/.local/node`; `~/.zshrc` adds it to `PATH`).
 
 ```sh
 npm install
-npm run dev       # http://localhost:5173
+npm run dev       # site http://localhost:5173, CMS http://localhost:5173/admin/
 npm run lint      # oxlint
-npm run build     # type-check + production build → dist/
-npm run preview   # serve dist/
+npm test          # CMS server tests
+npm run build     # type-check + production build → build/ (server, CMS) and dist/ (static site)
+npm start         # built site + CMS on http://localhost:3000
 ```
 
-View the original design side by side (static server; stop it before `npm run preview`, Vite allows one preview per project):
+View the original design side by side (static server):
 
 ```sh
 npx vite preview --outDir "Refrence/Rainbow Media House — Version 7" --port 8000   # http://localhost:8000
 ```
+
+## CMS
+
+Everything on the site is edited at `/admin/`: posts, projects, services, clients, testimonials, questions, every page's text, menu, footer, logo, film, media.
+
+- **First sign-in:** the server prints a setup code (also in `data/setup-code.txt`). It creates the first editor; add more under Editors.
+- **Edit locally:** `npm run dev`, change content, Save. Saves land in `content/` as ordinary file changes. Commit and push to publish to staging. The GitHub repo is public, so drafts are visible there.
+- **Drafts:** switch off Published. The item stays off the site but shows in Preview.
+- **History:** every save keeps the version it replaces (last 50 per document).
+- **Add a field:** one line in `src/content/schema.ts`. It appears in the CMS, the types and the server check. On a hosted CMS the field starts empty, so fill it in after the deploy.
+
+### Host the CMS
+
+Needs Node 22.18 or newer (cPanel → Setup Node.js App). `build/` has no dependencies to install.
+
+1. Upload `build/` and `content/` side by side. Startup file: `build/server/main.js`.
+2. Set `DATA_DIR` to a folder outside the web root and outside the deploy, for example `/home/rainbowm/cms-data`. First start copies `content/` there; later deploys never overwrite it. Back this folder up.
+3. Set `NOINDEX=1` on staging. The host sets `PORT`.
+4. HTTPS only. The session cookie is marked Secure when the proxy sends `X-Forwarded-Proto: https`.
+5. Open `/admin/` and enter the code from `DATA_DIR/private/setup-code.txt`.
+
+Once the CMS is hosted, the server renders the pages from `DATA_DIR`. Stop the static upload to the same address, or it will show the older content from the repo.
 
 ## Deploy
 
@@ -29,14 +52,14 @@ npx vite preview --outDir "Refrence/Rainbow Media House — Version 7" --port 80
 
 Pipeline: `.github/workflows/ci-cd.yml`
 
-1. Every push and pull request: `npm ci` → `npm run lint` → `npm run build`.
-2. Push to `main` (or **Actions → CI/CD → Run workflow** on `main`): uploads `dist/` to staging over FTPS.
+1. Every push and pull request: `npm ci` → `npm run lint` → `npm test` → `npm run build`.
+2. Push to `main` (or **Actions → CI/CD → Run workflow** on `main`): uploads `dist/` (the static site, without the CMS) to staging over FTPS.
 
 Details:
 - Host: cPanel account `rainbowm` on `s11776.bom1.stableserver.net`. Staging docroot `/home/rainbowm/staging.rainbowmediahouse.com`.
 - FTP account `deploy-staging@rainbowmediahouse.com` is jailed to the staging folder; it cannot reach the WordPress site or the other domains on the account.
 - Credentials live in the GitHub **staging** environment secrets (`STAGING_FTP_USERNAME`, `STAGING_FTP_PASSWORD`). Only `main` may deploy to that environment.
-- `deploy/staging/` holds server files added at deploy time: `.htaccess` (HTTPS redirect, `noindex`, no-cache HTML), `assets.htaccess` (1-year immutable cache for hashed files), `robots.txt` (disallow all).
+- `deploy/staging/` holds server files added at deploy time: `.htaccess` (HTTPS redirect, `noindex`, no-cache HTML, 404 page, redirects from the WordPress addresses), `assets.htaccess` (1-year immutable cache for hashed files), `robots.txt` (disallow all).
 - Uploads are incremental: the action keeps `.ftp-deploy-sync-state.json` on the server and only sends changed files. Files it did not upload (cPanel's `.user.ini`, `php.ini`, `cgi-bin/`) are left alone.
 
 Rotate the FTP password: cPanel → FTP Accounts → `deploy-staging` → Change Password, then update `STAGING_FTP_PASSWORD` in GitHub → Settings → Environments → staging.
@@ -44,13 +67,16 @@ Rotate the FTP password: cPanel → FTP Accounts → `deploy-staging` → Change
 ## Layout
 
 ```
+content/               all site content as JSON + uploads/ (edited by the CMS)
 src/
-  App.tsx              page order; Home or project page
-  content/site.ts      ALL copy, links, services, projects, project pages, posts, FAQ
-  components/          one file per section (hero/ holds the film controls)
-  hooks/               hero camera, nav mode, project route, pointer label, reduced motion, tab hidden
-  styles/              tokens.css → base.css → nav/hero/sections/project.css
-  assets/              hero, services, film, fonts (from V7)
+  content/             fields.ts (field kinds, checks) and schema.ts (what can be edited)
+  site/                view.ts (addresses → page data), render.tsx (page → HTML, SEO tags, sitemap)
+  pages/               one file per kind of page
+  components/          shared sections (hero/ holds the film controls)
+  hooks/               hero camera, nav mode, pointer label and picture, reduced motion, tab hidden
+  styles/              tokens.css → base.css → nav/hero/sections/pages.css → motion.css
+admin/                 the CMS screens
+server/                CMS API, sign-in, content files, uploads; export.ts writes dist/
 deploy/staging/        server config copied into dist/ on deploy
 .github/workflows/     CI/CD
 docs/                  audit, design system, content register, decisions, roadmap, QA
@@ -63,6 +89,7 @@ docs/                  audit, design system, content register, decisions, roadma
 | `PRD.md` | Scope, requirements, acceptance |
 | `AGENTS.md` | Rules for AI coding assistants on this repo |
 | `CHANGELOG.md` | Release notes |
+| `docs/AUDIT_MULTIPAGE.md` | Audit and plan for separate pages, live content and the CMS |
 | `docs/AUDIT_V7.md` | V7 reference audit and plan: findings, fixed vs flagged |
 | `docs/AUDIT_V6.md` | Previous design, history only |
 | `docs/DESIGN_SYSTEM.md` | Tokens, type, motion, breakpoints |

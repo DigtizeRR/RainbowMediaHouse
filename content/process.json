@@ -1,0 +1,21 @@
+{
+  "heading": "Four steps. No mystery.",
+  "steps": [
+    {
+      "title": "Discovery",
+      "text": "We dig deep into your brand, goals and audience."
+    },
+    {
+      "title": "Strategy",
+      "text": "We build a plan that’s made for you, not borrowed from someone else."
+    },
+    {
+      "title": "Execution",
+      "text": "Our specialists bring the plan to life: design, content, campaigns."
+    },
+    {
+      "title": "Measurement",
+      "text": "We track performance and let the data guide what happens next."
+    }
+  ]
+}

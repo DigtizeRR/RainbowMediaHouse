@@ -1,0 +1,102 @@
+{
+  "name": "Rainbow Media House",
+  "url": "https://rainbowmediahouse.com",
+  "email": "hello@rainbowmediahouse.com",
+  "location": "India",
+  "logo": {
+    "src": "/uploads/brand/logo.webp",
+    "alt": "Rainbow Media House"
+  },
+  "logoLight": {
+    "src": "/uploads/brand/logo-white.webp",
+    "alt": "Rainbow Media House"
+  },
+  "shareImage": {
+    "src": "/uploads/film/poster.jpg",
+    "alt": "A still from the Rainbow Media House showreel"
+  },
+  "nav": [
+    {
+      "label": "Work",
+      "href": "/work/"
+    },
+    {
+      "label": "Services",
+      "href": "/services/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
+    },
+    {
+      "label": "Clients",
+      "href": "/clients/"
+    },
+    {
+      "label": "Blog",
+      "href": "/blog/"
+    }
+  ],
+  "cta": {
+    "label": "Start a project",
+    "href": "/contact/"
+  },
+  "socials": [
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/rainbowmediahouse/"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/company/rainbow-media-house/"
+    },
+    {
+      "label": "Facebook",
+      "href": "https://www.facebook.com/rainbowmediahousefb/"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/channel/UCI_s9nVSNqRMxpY7TpAuLBw"
+    }
+  ],
+  "footer": {
+    "heading": "Have something good in mind?",
+    "intro": "Request a personalized strategy, or write to",
+    "button": "Start a project",
+    "links": [
+      {
+        "label": "Work",
+        "href": "/work/"
+      },
+      {
+        "label": "Services",
+        "href": "/services/"
+      },
+      {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
+        "label": "Clients",
+        "href": "/clients/"
+      },
+      {
+        "label": "Blog",
+        "href": "/blog/"
+      },
+      {
+        "label": "FAQs",
+        "href": "/faqs/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ],
+    "credit": {
+      "before": "Designed by",
+      "name": "Digtize",
+      "href": "https://digtize.com/"
+    }
+  }
+}

@@ -15,6 +15,7 @@
 # END cPanel-generated php ini directives, do not edit
 
 Options -Indexes
+ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -22,6 +23,20 @@ Options -Indexes
   RewriteRule ^\.ftp-deploy-sync-state\.json$ - [F,L]
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Addresses of the WordPress site. Keep these for the production launch.
+  RewriteRule ^about-us/?$ /about/ [L,R=301]
+  RewriteRule ^(contact-us|free-discovery-call)/?$ /contact/ [L,R=301]
+  RewriteRule ^portfolio(-category/.*)?/?$ /work/ [L,R=301]
+  RewriteRule ^project/website-development/?$ /work/website-design-development/ [L,R=301]
+  RewriteRule ^project/krishnadairy/?$ /work/krishna-dairy/ [L,R=301]
+  RewriteRule ^project/justbeanify/?$ /work/just-beanify/ [L,R=301]
+  RewriteRule ^project/bareminimum/?$ /work/bare-minimum/ [L,R=301]
+  RewriteRule ^project/madhusudangroup/?$ /work/madhusudan-group/ [L,R=301]
+  RewriteRule ^project/onlyplant/?$ /work/onlyplant-nutrition/ [L,R=301]
+  RewriteRule ^project/socialmedia/?$ /work/social-media/ [L,R=301]
+  RewriteRule ^project/([\w-]+)/?$ /work/$1/ [L,R=301]
+  RewriteRule ^(human-centric-marketing-in-a-digital-age-putting-people-first|the-role-of-ai-in-marketing-when-algorithms-make-the-decisions|the-power-of-social-media-advertising-for-brand-awareness|digital-marketing-vs-traditional-marketing-which-is-right-for-your-business)/?$ /blog/$1/ [L,R=301]
 </IfModule>
 
 <IfModule mod_headers.c>

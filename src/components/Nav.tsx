@@ -1,15 +1,15 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react'
-import { navLinks, SITE_NAME, type CaseProject } from '../content/site'
+import { useEffect, useRef, useState } from 'react'
+import type { Content } from '../content/schema'
 import { useNavMode } from '../hooks/useNavMode'
-import { useReducedMotion } from '../hooks/useReducedMotion'
-import { RainbowMark } from './icons'
+import { isDark, type Ground } from '../site/view'
 
-/** `project`: the project page on screen, if any. Its text colour is used while the nav sits on its cover. */
-export function Nav({ project }: { project: CaseProject | undefined }) {
+type Props = { site: Content['site']; path: string; ground: Ground }
+
+/** While the nav sits on the top of a page it takes that page's text colour and the matching logo. */
+export function Nav({ site, path, ground }: Props) {
   const [open, setOpen] = useState(false)
   const menuRef = useRef<HTMLButtonElement>(null)
-  const mode = useNavMode(!!project)
-  const still = useReducedMotion()
+  const mode = useNavMode()
 
   useEffect(() => {
     if (!open) return
@@ -22,33 +22,29 @@ export function Nav({ project }: { project: CaseProject | undefined }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  const toTop = (e: MouseEvent) => {
-    e.preventDefault()
-    if (project) window.location.hash = 'home'
-    else window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' })
-  }
-
-  const className = ['nav', !(open && mode === 'away') && mode, open && 'open'].filter(Boolean).join(' ')
-  const close = () => setOpen(false)
+  const onGround = !mode && !open
+  const className = ['nav', !(open && mode === 'away') && mode, open && 'open', onGround && !isDark(ground.fg) && 'on-dark']
+    .filter(Boolean)
+    .join(' ')
 
   return (
-    <header className={className} style={project && !mode && !open ? { color: project.fg } : undefined}>
-      <a className="logo" href="#home" aria-label={`${SITE_NAME}, home`} onClick={toTop}>
-        <RainbowMark />
-        <span>
-          rainbow
-          <br />
-          media house
-        </span>
+    <header className={className} style={onGround ? { color: ground.fg } : undefined}>
+      <a className="logo" href="/" aria-label={`${site.name}, home`}>
+        <img className="logo-ink" src={site.logo.src} alt="" width="358" height="480" />
+        <img className="logo-light" src={site.logoLight.src} alt="" width="358" height="480" />
       </a>
       <nav id="links" className={open ? 'open' : undefined} aria-label="Main">
-        {navLinks.map((l) => (
-          <a key={l.href} href={l.href} onClick={close}>
+        {site.nav.map((l) => (
+          <a
+            key={l.href}
+            href={l.href}
+            aria-current={path === l.href ? 'page' : l.href !== '/' && path.startsWith(l.href) ? 'true' : undefined}
+          >
             {l.label}
           </a>
         ))}
-        <a className="btn" href="#contact" onClick={close}>
-          Start a project
+        <a className="btn" href={site.cta.href}>
+          {site.cta.label}
         </a>
       </nav>
       <button

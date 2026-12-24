@@ -1,7 +1,8 @@
 /* Layers, back to front: photographed sky, rainbow light, the film, glass reflection, television and grass.
    The picture box (.cam) keeps the shape of the artwork; useHeroCamera scales it about the picture tube on scroll. */
 .hero{height:340vh;height:340svh;background:var(--sky)}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;color:#fff}
+/* First paint, before useHeroCamera has measured: the same box in CSS. */
+.stage{--cw:max(100vw,200svh);--ch:calc(var(--cw)/2);--cl:calc((100vw - var(--cw))/2);position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;color:#fff}
 .cam{position:absolute;bottom:0;width:var(--cw);height:var(--ch);left:var(--cl);transform-origin:var(--ox) var(--oy);will-change:transform}
 .cam img{position:absolute;width:100%;height:100%}
 .sky{position:absolute;inset:-6%;animation:drift 80s ease-in-out infinite alternate}
@@ -11,7 +12,7 @@
 /* the foreground pictures are laid out larger than shown, so they stay sharp while the camera moves in */
 .fg{position:absolute;left:0;top:44%;width:200%;height:112%;transform:scale(.5);transform-origin:0 0}
 .detail{left:38.5%;top:45%;width:66%!important;height:102%!important;transform:scale(.33334);transform-origin:0 0}
-.film{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;overflow:hidden;background:#111;will-change:transform}
+.film{visibility:hidden;position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;overflow:hidden;background:#111;will-change:transform}
 .film-in{position:absolute;inset:0;will-change:transform}
 .film::after{content:"";position:absolute;inset:0;opacity:var(--glass,1);background:url(../assets/hero/glass.webp) 0 0/100% 100%;mix-blend-mode:screen;pointer-events:none}
 .film video{width:100%;height:100%;object-fit:fill}
@@ -28,6 +29,7 @@ h1 span{display:block}h1 i{font-style:normal}
 .hero.still{height:100vh;height:100svh}.hero.still .hint{display:none}.hero.full .copy,.hero.full .hint{visibility:hidden}
 
 @media (max-aspect-ratio:9/10){
+  .stage{--cw:max(100vw,50svh);--ch:calc(var(--cw)*2)}
   .fg{top:54%;height:92%}.detail{display:none}
   .copy{top:clamp(78px,11svh,140px);height:auto}h1{font-size:clamp(40px,min(14vw,8.4svh),112px)}h1 .br{display:block}
   .shade{background:linear-gradient(180deg,rgba(14,58,112,.46) 0%,rgba(14,58,112,.34) 40%,rgba(14,58,112,0) 64%)}

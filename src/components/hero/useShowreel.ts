@@ -12,13 +12,15 @@ export function useShowreel(
   const [paused, setPaused] = useState(true)
   const [muted, setMuted] = useState(true)
   /** The visitor (or reduced motion) wants the film paused. */
-  const held = useRef(still)
+  const held = useRef(false)
 
   // Browsers may refuse to start a video (low-power mode); the poster stays up and Play is offered.
   const play = () => void reelRef.current!.play().catch(() => {})
 
   useEffect(() => {
     const reel = reelRef.current!
+    held.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    reel.muted = true // React leaves the attribute out of server HTML
     let visible = false
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting

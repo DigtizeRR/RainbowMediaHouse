@@ -1,0 +1,38 @@
+{
+  "seo": {
+    "title": "About — Rainbow Media House",
+    "description": "A team of creative wizards, tech-savvy enthusiasts and branding gurus. Meet Rainbow Media House and its founder, Pooja Jain."
+  },
+  "top": {
+    "title": "Like a box of crayons.",
+    "lead": "We bring our own unique color and blend it to create a masterpiece."
+  },
+  "why": {
+    "heading": "Why we are the best fit for you",
+    "points": [
+      "We are more than just a marketing agency. We’re a team of mindful creators who believe that our work can make a positive impact on the world.",
+      "We hold ourselves to high standards of integrity, creativity, and collaboration, because we know that the sum of our parts creates a greater good for everyone.",
+      "Choose us because we’re not just here to get the job done. We’re here to make a difference."
+    ]
+  },
+  "believe": "A team of creative wizards, tech-savvy enthusiasts, and branding gurus who love to play with ideas and create magic.",
+  "mission": {
+    "label": "Our mission",
+    "text": "To transform brands through meaningful storytelling and strategic marketing that inspires connection and drives growth."
+  },
+  "founder": {
+    "heading": "A message from our founder",
+    "name": "Pooja Jain",
+    "photo": {
+      "src": "/uploads/team/pooja-jain.webp",
+      "alt": "Pooja Jain, founder of Rainbow Media House, smiling on a garden path"
+    },
+    "message": [
+      "Hello, and welcome to Rainbow Media House! I’m Pooja Jain, and I started this journey with a simple yet powerful idea: to help brands tell their stories in a way that’s both authentic and impactful.",
+      "At Rainbow Media House, we believe in the power of creativity combined with purpose. Our team is driven by a passion for storytelling, innovation, and, most importantly, making a difference.",
+      "Whether you’re a startup with a big dream or a well-established brand looking to make a deeper impact, we’re here to bring your vision to life with care, integrity, and a touch of color.",
+      "Let’s create something amazing together!"
+    ]
+  },
+  "testimonialsHeading": "See what our clients have to say"
+}
