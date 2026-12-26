@@ -6,7 +6,8 @@
 type Base = { label: string; hint?: string }
 export type Picture = { src: string; alt: string }
 
-export type TextField = Base & { kind: 'text'; long?: boolean; required?: boolean }
+/** `start`: the text for content that was saved before this field existed. An editor who empties the field keeps it empty. */
+export type TextField = Base & { kind: 'text'; long?: boolean; required?: boolean; start?: string }
 export type MarkdownField = Base & { kind: 'markdown' }
 export type NumberField = Base & { kind: 'number' }
 export type ToggleField = Base & { kind: 'toggle' }
@@ -48,9 +49,9 @@ export type Value<F> = F extends { kind: 'group'; fields: infer G }
 
 /* Builders */
 type Hint = { hint?: string }
-export const text = (label: string, o: Hint & { long?: boolean; required?: boolean } = {}) =>
+export const text = (label: string, o: Hint & { long?: boolean; required?: boolean; start?: string } = {}) =>
   ({ kind: 'text', label, ...o }) satisfies TextField
-export const title = (label: string, o: Hint = {}) => text(label, { required: true, ...o })
+export const title = (label: string, o: Hint & { start?: string } = {}) => text(label, { required: true, ...o })
 export const para = (label: string, o: Hint = {}) => text(label, { long: true, ...o })
 export const markdown = (label: string, o: Hint = {}) => ({ kind: 'markdown', label, ...o }) satisfies MarkdownField
 export const number = (label: string, o: Hint = {}) => ({ kind: 'number', label, ...o }) satisfies NumberField
@@ -116,7 +117,7 @@ export const isRecord = (v: unknown): v is Record<string, unknown> => typeof v =
 export function check(field: Field, value: unknown, problems: Problem[], path = ''): unknown {
   const bad = (message: string) => problems.push({ path, message: `${field.label}: ${message}` })
   const at = (key: string | number) => (path ? `${path}.${key}` : `${key}`)
-  if (value === undefined) value = blank(field)
+  if (value === undefined) value = (field.kind === 'text' && field.start) || blank(field)
 
   switch (field.kind) {
     case 'group': {

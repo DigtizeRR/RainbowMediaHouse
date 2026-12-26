@@ -1,6 +1,7 @@
 /* Logo in the middle, links on both sides. */
 .nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;min-height:100px;padding:10px var(--gut);color:var(--white);transition:transform .45s var(--ease),background .3s,color .3s,min-height .3s}
-.nav.cloud{color:var(--ink)}
+/* frosted glass: white cloud and blue sky both pass behind it */
+.nav.cloud{color:var(--ink);background:color-mix(in srgb,var(--paper) 46%,transparent);backdrop-filter:blur(20px) saturate(1.4)}
 /* frosted glass over the page */
 .nav.bar{min-height:76px;background:color-mix(in srgb,var(--paper) 80%,transparent);backdrop-filter:blur(20px) saturate(1.5);color:var(--ink);box-shadow:0 1px color-mix(in srgb,var(--ink) 8%,transparent)}
 /* hidden while the film plays, unless keyboard focus is inside */

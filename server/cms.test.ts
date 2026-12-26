@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, before, test } from 'node:test'
 import type * as Renderer from '../src/site/render.tsx'
+import { check, text } from '../src/content/fields.ts'
 import { notFoundView, resolve } from '../src/site/view.ts'
 import { createApp } from './app.ts'
 import { compose, type Mail } from './mail.ts'
@@ -195,4 +196,10 @@ test('a company name cannot add mail headers', () => {
   const words = [.../^Subject: ([^]*?)\n(?! )/m.exec(head)![1].matchAll(/=\?UTF-8\?B\?(.*?)\?=/g)]
   assert.equal(words.map((w) => Buffer.from(w[1], 'base64').toString()).join(''), subject)
   assert.ok(words.every((w) => w[0].length <= 75))
+})
+
+test('a field added later starts with its text, but an emptied field stays empty', () => {
+  const field = text('Line', { start: 'Hello' })
+  assert.equal(check(field, undefined, []), 'Hello')
+  assert.equal(check(field, '', []), '')
 })

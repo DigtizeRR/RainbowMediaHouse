@@ -36,6 +36,7 @@ export function Hero({ hero }: { hero: Content['home']['hero'] }) {
           <Layer name="sky" tall={mobSky} wide={deskSky} />
           <Layer name="bow" tall={mobBow} wide={deskBow} />
         </div>
+        <i className="spark" aria-hidden="true" />
         <div className="shade" aria-hidden="true" />
         <div className="film">
           <div className="film-in">
@@ -60,6 +61,10 @@ export function Hero({ hero }: { hero: Content['home']['hero'] }) {
         <div className="clouds" aria-hidden="true">
           <img className="left" src={cloudLeft} alt="" fetchPriority="high" />
           <img className="right" src={cloudRight} alt="" fetchPriority="high" />
+        </div>
+        <div className="opening">
+          <p className="line">{hero.opening}</p>
+          <p className="invite">{hero.invite}</p>
         </div>
         <div className="copy">
           <h1 id="h1">

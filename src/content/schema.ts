@@ -44,6 +44,8 @@ export const schema = {
   home: group('Home', {
     seo,
     hero: group('Opening', {
+      opening: title('Text in the clouds', { start: 'Adding colours to your brand’s story' }),
+      invite: text('Line under it', { start: 'Sweep across the sky to draw the rainbow', hint: 'Tells visitors that they can draw the rainbow. Goes away once they have.' }),
       first: title('Heading, line 1'),
       second: title('Heading, line 2'),
       last: title('Heading, last word', { hint: 'Gets its own line on phones.' }),

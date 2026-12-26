@@ -8,19 +8,23 @@
 .cam img{position:absolute;width:100%;height:100%}
 .sky{position:absolute;inset:-6%;animation:drift 80s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate3d(-2.6%,0,0) scale(1.005)}to{transform:translate3d(2.6%,-.6%,0) scale(1.03)}}
-.bow{position:absolute;inset:0;opacity:0;mix-blend-mode:screen}
+.bow{--drawn:0deg;--small:1;position:absolute;inset:0;mix-blend-mode:screen}
+/* drawn from the left foot: the first mask turns about the centre of the arc; the second hides the sides of the picture while it is small */
+.bow:not(.whole){mask:conic-gradient(from 258deg at 50% var(--bow-y,93%),#000 calc(var(--drawn) - 16deg),transparent var(--drawn)),linear-gradient(90deg,transparent,#000 calc(var(--small)*9%) calc(100% - var(--small)*9%),transparent);mask-composite:intersect}
+.spark{position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;opacity:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(closest-side,rgb(255 255 255/.95),rgb(255 255 255/.4) 16%,rgb(255 255 255/.12) 45%,transparent);animation:glow 2.4s ease-in-out infinite alternate}
+@keyframes glow{from{scale:.75}to{scale:1.15}}
 .front{pointer-events:none;transform:translateY(62svh)}
-/* One photograph in two overlapping halves; --p runs 0..1 as they part. */
-.clouds{--p:0;position:absolute;inset:0;pointer-events:none}
+/* One photograph in two overlapping halves; --p runs to 1 as they part, --lean is the pointer, -1..1. */
+.clouds{--p:.3;--lean:0;position:absolute;inset:0;pointer-events:none}
 /* never cropped by its own box, or the cut would show while it moves; 2.29 is the picture's shape */
 .clouds{--w:max(108vw,250svh)}
 .clouds img{position:absolute;top:50%;left:50%;width:var(--w);height:calc(var(--w)/2.29);max-width:none;margin:calc(var(--w)/-4.58) 0 0 calc(var(--w)/-2);will-change:transform;animation:sway 18s ease-in-out infinite alternate}
 @keyframes sway{from{translate:-.8% .6%}to{translate:.8% -.8%}}
 /* each half reaches at most a quarter of the picture past the middle */
-.clouds .left{transform:translateX(calc(var(--p)*(-28% - 50vw))) scale(calc(1 + var(--p)*.45));transform-origin:75% 50%}
-.clouds .right{transform:translateX(calc(var(--p)*(28% + 50vw))) scale(calc(1 + var(--p)*.45));transform-origin:25% 50%}
-.hero.still .clouds{display:none}.cloudy .hint{color:var(--ink);text-shadow:none}
-@media (scripting:none){.clouds{display:none}.front{transform:none}.bow,.hero .copy{opacity:1}}
+.clouds .left{transform:translateX(calc(var(--p)*(-28% - 50vw) - var(--lean)*1.1vw)) scale(calc(1 + var(--p)*.45));transform-origin:75% 50%}
+.clouds .right{transform:translateX(calc(var(--p)*(28% + 50vw) - var(--lean)*1.8vw)) scale(calc(1 + var(--p)*.45));transform-origin:25% 50%}
+.hero.still :is(.clouds,.opening,.spark){display:none}.hero:not(.still) .stage{touch-action:pan-y pinch-zoom}.cloudy .hint{color:var(--ink);text-shadow:none}
+@media (scripting:none){.clouds,.opening{display:none}.front{transform:none}.bow:not(.whole){mask:none}.hero .copy{opacity:1}}
 /* glass buttons over the picture */
 .stage .btn:not(.solid){background:rgb(255 255 255/.16);border-color:rgb(255 255 255/.55);backdrop-filter:blur(14px)}.stage .btn:not(.solid):hover{background:var(--paper);border-color:var(--paper)}
 /* the foreground pictures are laid out larger than shown, so they stay sharp while the camera moves in */
@@ -35,6 +39,10 @@
 .copy{position:absolute;left:var(--gut);right:var(--gut);top:clamp(100px,13svh,136px);height:calc(47.5svh - clamp(100px,13svh,136px));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0}
 h1{font:400 clamp(40px,min(8vw,9svh),130px)/.98 var(--poster);text-transform:uppercase;letter-spacing:-.005em;text-shadow:0 2px 30px rgba(18,38,74,.28)}
 h1 span{display:block}h1 i{font-style:normal}
+/* inside the rainbow */
+.opening{position:absolute;left:var(--gut);right:var(--gut);top:51svh;translate:0 -50%;text-align:center;pointer-events:none}
+.line{max-width:9.5em;margin:auto;font:400 clamp(38px,min(5.6vw,10svh),104px)/1 var(--poster);text-transform:uppercase;text-wrap:balance;text-shadow:0 2px 34px rgba(18,38,74,.45)}
+.invite{margin-top:clamp(12px,2.4svh,24px);font:500 clamp(16px,1.4vw,21px)/1.3 var(--disp);text-wrap:balance;text-shadow:0 1px 14px rgba(18,38,74,.7);transition:opacity .8s}.drawn .invite{opacity:0}
 .copy p{margin-top:clamp(8px,1.6svh,18px);font:500 clamp(17px,1.6vw,23px)/1.3 var(--disp);text-wrap:balance;text-shadow:0 1px 14px rgba(18,38,74,.5)}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(12px,2.4svh,26px)}
 .hint{position:absolute;left:0;right:0;text-align:center;bottom:22px;font-weight:600;text-shadow:0 1px 8px rgba(0,20,0,.8)}
@@ -45,6 +53,7 @@ h1 span{display:block}h1 i{font-style:normal}
 @media (max-aspect-ratio:9/10){
   .stage{--cw:max(100vw,50svh);--ch:calc(var(--cw)*2)}
   .fg{top:54%;height:92%}.detail{display:none}
+  .clouds{--p:.5}.opening{top:52svh}.line{max-width:6.7em;font-size:clamp(34px,min(11.4vw,6.6svh),84px)}
   .copy{top:clamp(78px,11svh,140px);height:auto}h1{font-size:clamp(40px,min(14vw,8.4svh),112px)}h1 .br{display:block}
   .shade{background:linear-gradient(180deg,rgba(14,58,112,.46) 0%,rgba(14,58,112,.34) 40%,rgba(14,58,112,0) 64%)}
   .hero:not(.cloudy) .hint{display:none}

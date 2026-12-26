@@ -16,6 +16,6 @@ main section:not(.hero){padding:clamp(72px,10vw,150px) var(--gut)}
 .cur{position:fixed;left:0;top:0;z-index:30;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:color-mix(in srgb,var(--paper) 62%,transparent);backdrop-filter:blur(12px);color:var(--ink);display:grid;place-items:center;font-weight:600;pointer-events:none;opacity:0;scale:.4;transition:opacity .25s,scale .35s var(--ease)}.cur.on{opacity:1;scale:1}
 
 /* loops stop while the browser tab is hidden */
-.is-paused .sky,.is-paused .clouds img,.is-paused #mq{animation-play-state:paused}
+.is-paused .sky,.is-paused .clouds img,.is-paused .spark,.is-paused #mq{animation-play-state:paused}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

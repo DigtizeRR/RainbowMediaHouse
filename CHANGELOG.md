@@ -25,7 +25,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Projects are large covers in two columns; under the pointer the pictures take turns, the name rolls and an arrow appears.
 - Blog posts are tall glass covers with a short title and a label, both editable in the CMS.
 - Questions are glass cards.
-- Home opens in the clouds. Scrolling parts them, shows the rainbow, then raises the hill with the television.
+- Home opens on half-parted clouds with a line of text. Moving the mouse or swiping draws a rainbow across the sky; scrolling grows it, then raises the hill with the television. Both texts are editable in the CMS (Home, Opening).
+- The sky picture no longer shows streaks at its lower edge, and the clouds have no visible cut line.
 - Header: logo in the middle, links on both sides, current page in red, frosted glass while scrolling.
 - Services are tall photo cards with frosted labels; on Home they drift in an endless row right after the film.
 - Calmer colours: glass cards for quotes and process, grey client logos, inner pages open on pale clouds.
