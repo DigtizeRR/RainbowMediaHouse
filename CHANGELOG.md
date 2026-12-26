@@ -15,6 +15,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - The CMS runs on staging: https://staging.rainbowmediahouse.com/admin/. Edits show on the site at once and are backed up daily.
 
 ### Changed
+- Footer heading is smaller and runs over two wide lines; the rainbow mark beside it is smaller too.
 - Half the empty space between sections, on every page.
 - More space between the client logos on the home page.
 - Home page no longer has the "We sprinkle creativity" statement, and its fields are gone from the CMS.
