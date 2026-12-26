@@ -1,17 +1,25 @@
+import { Logos } from '../components/Logos'
 import { Mast } from '../components/Mast'
 import { PaperWall } from '../components/PaperWall'
 import { Process } from '../components/Process'
 import { Say } from '../components/Say'
 import type { PropsOf } from '../site/view'
 
-/** A strip with fewer photos looks unfinished. */
-const TEAM_FROM = 3
+const LOGO_ROWS = 3
 
-export function About({ about, process, testimonials, clients }: PropsOf<'about'>) {
-  const { top, believe, founder, team } = about
+export function About({ about, photos, process, testimonials, clients }: PropsOf<'about'>) {
+  const { top, believe, founder } = about
+  const perRow = Math.ceil(clients.length / LOGO_ROWS)
   return (
     <>
       <Mast {...top} />
+      <ul className="collage">
+        {photos.map((p) => (
+          <li key={p.src}>
+            <img src={p.src} alt={p.alt} />
+          </li>
+        ))}
+      </ul>
       <Say text={believe} />
       <section id="founder" aria-labelledby="hd">
         <div className="photo">
@@ -27,25 +35,12 @@ export function About({ about, process, testimonials, clients }: PropsOf<'about'
       </section>
       <section id="partners" aria-labelledby="hc">
         <h2 id="hc">{about.clientsHeading}</h2>
-        <ul className="wall">
-          {clients.map((c) => (
-            <li key={c.name}>
-              <img src={c.logo.src} alt={c.logo.alt || c.name} loading="lazy" />
-            </li>
-          ))}
-        </ul>
+        {Array.from({ length: LOGO_ROWS }, (_, i) => (
+          <Logos key={i} clients={clients.slice(i * perRow, (i + 1) * perRow)} label={`Client logos, row ${i + 1}`} back={i % 2 === 1} />
+        ))}
       </section>
       <PaperWall heading={about.testimonialsHeading} screenshots={about.screenshots} testimonials={testimonials} />
       <Process process={process} />
-      {team.length >= TEAM_FROM && (
-        <ul className="team" tabIndex={0} aria-label="Team photos">
-          {team.map((p) => (
-            <li key={p.src}>
-              <img src={p.src} alt={p.alt} loading="lazy" />
-            </li>
-          ))}
-        </ul>
-      )}
     </>
   )
 }

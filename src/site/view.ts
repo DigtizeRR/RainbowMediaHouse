@@ -1,3 +1,4 @@
+import type { Picture } from '../content/fields.ts'
 import type { Content, Post, Project, Service } from '../content/schema.ts'
 
 export type Seo = { title: string; description: string }
@@ -18,10 +19,10 @@ function pick<T extends { slug: string }>(from: T[], slugs: string[]) {
 
 type PageOf = {
   home: Pick<Content, 'home' | 'testimonials'> & { services: ServiceCard[]; work: WorkCard[]; posts: PostCard[]; read: string; clients: Content['clients'] }
-  about: Pick<Content, 'about' | 'process' | 'testimonials' | 'clients'>
+  about: Pick<Content, 'about' | 'process' | 'testimonials' | 'clients'> & { photos: Picture[] }
   services: Pick<Content, 'servicesPage' | 'process'> & { services: ServiceCard[] }
   service: { service: Service; detail: Content['servicesPage']['detail']; work: WorkCard[]; more: ServiceCard[]; process: Content['process'] }
-  work: Pick<Content, 'workPage'> & { work: WorkCard[]; featured: WorkCard[] }
+  work: Pick<Content, 'workPage'> & { work: WorkCard[] }
   project: { project: Project; detail: Content['workPage']['detail']; next: WorkCard }
   blog: Pick<Content, 'blogPage'> & { posts: PostCard[] }
   post: Pick<Content, 'blogPage'> & { post: Post; more: PostCard[] }
@@ -43,6 +44,8 @@ export type View = {
 }
 
 const SUFFIX = ' — '
+/** Pictures in the collage on About. */
+const COLLAGE = 8
 
 /** Pages that were merged into another one, and where they went. */
 export const moved: Record<string, string> = { '/clients/': '/about/' }
@@ -74,20 +77,16 @@ export function resolve(content: Content, path: string, drafts = false): View | 
     }
     case '/about/': {
       const { about, process, testimonials, clients } = content
-      return view(about.seo, { kind: 'about', about, process, testimonials, clients })
+      const photos = about.team.length < COLLAGE ? projects.map((p) => p.cover) : about.team
+      return view(about.seo, { kind: 'about', about, process, testimonials, clients, photos: photos.slice(0, COLLAGE) })
     }
     case '/services/': {
       const { servicesPage, process } = content
       return view(servicesPage.seo, { kind: 'services', servicesPage, process, services: services.map(serviceCard) })
     }
     case '/work/': {
-      const featured = projects.filter((p) => p.featured)
-      return view(content.workPage.seo, {
-        kind: 'work',
-        workPage: content.workPage,
-        work: projects.map(workCard),
-        featured: (featured.length ? featured : projects.slice(0, 5)).map(workCard),
-      })
+      const featuredFirst = projects.toSorted((a, b) => Number(b.featured) - Number(a.featured))
+      return view(content.workPage.seo, { kind: 'work', workPage: content.workPage, work: featuredFirst.map(workCard) })
     }
     case '/blog/':
       return view(content.blogPage.seo, { kind: 'blog', blogPage: content.blogPage, posts: posts.map(postCard) })

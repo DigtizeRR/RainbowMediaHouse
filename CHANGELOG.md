@@ -16,17 +16,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ### Changed
 - Simpler, smaller look after the client meeting of 26 December: headings in Bricolage Grotesque (Anton is gone), small centred page tops without the large rainbow mark.
-- Home opens on clouds and text without the rainbow; scrolling brings up the hill and the television. Three projects, about eight client logos under a small "Trusted by", and four posts in a row.
-- Testimonials show the client's logo, and can show a photo, role, date and stars.
-- Work opens with featured projects clipped to a string, then all projects in three columns.
+- Home opens on clouds and text without the rainbow, with one word in the logo colours; scrolling brings up the hill and the television. Three projects, about eight client logos under a small "Trusted by", and four posts in a row.
+- Testimonials show the client's logo and the person, with a photo or initial, and can show a role, date and stars.
+- Work: all projects travel along a string on clips, and the filter changes which ones hang there. A three-column grid below can be switched on in the CMS.
 - Project pages: one column on light grey with a large top picture, overview, wide pictures and pairs.
-- Services: six main services as cards, the others as a list, room for "Explore other tools and services".
-- Header turns into a pane of frosted glass once the page scrolls.
+- Services: six main services as cards, then "Explore other tools and services" with hosting, e-commerce, SEO and the remaining services.
+- About opens with a collage of pictures, and the client logos run in three rows.
+- Header turns into a compact pane of frosted glass once the page scrolls; buttons on clouds are glass too.
 - Footer: a card in a flower meadow under the sky instead of black. The contact form is on white.
 - Titles no longer break after every word when reduced motion is on.
 
 ### Removed
-- Clients page. Its logos are on About, next to the quotes as paper cut-outs; the old address forwards there.
+- Clients page. Its logos are on About, above the quotes as paper cut-outs; the old address forwards there.
 
 ### Changed earlier
 - The logo keeps its colours on sky, photos and dark sections, with white lettering, instead of turning all white.

@@ -51,8 +51,6 @@
     /* pictures move slower than their frame */
     .photos img,#founder .photo img{height:110%;margin-top:-5%;animation:drift-y linear both;animation-timeline:view()}
 
-    .wall li{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
-
     .progress{display:block;position:fixed;z-index:21;inset:0 0 auto;height:3px;transform-origin:0 0;background:linear-gradient(90deg,var(--logo1) 0 33.4%,var(--logo2) 0 66.7%,var(--logo3) 0);animation:grow linear both;animation-timeline:scroll(root)}
   }
 }

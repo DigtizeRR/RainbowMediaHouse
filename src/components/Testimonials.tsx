@@ -31,7 +31,13 @@ export function Testimonials({ heading, testimonials }: { heading: string; testi
               {t.logo.src && <img className="brand" src={t.logo.src} alt="" width="180" height="135" loading="lazy" />}
               <blockquote>{t.quote}</blockquote>
               <figcaption>
-                {t.photo.src && <img src={t.photo.src} alt="" width="88" height="88" loading="lazy" />}
+                {t.photo.src ? (
+                  <img src={t.photo.src} alt="" width="88" height="88" loading="lazy" />
+                ) : (
+                  <span className="face" aria-hidden="true">
+                    {t.name[0]}
+                  </span>
+                )}
                 <span>
                   <b>{t.name}</b>
                   {[t.role, t.company].filter(Boolean).join(', ')}

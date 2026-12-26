@@ -20,6 +20,24 @@ function Layer({ name, tall, wide }: { name: string; tall: string; wide: string 
   )
 }
 
+/** The text in the clouds, with one word in the colours of the logo, letter by letter. */
+function Opening({ text, accent }: { text: string; accent: string }) {
+  const at = accent ? text.indexOf(accent) : -1
+  if (at < 0) return text
+  return (
+    <>
+      {text.slice(0, at)}
+      <span className="sr">{accent}</span>
+      <span className="accent" aria-hidden="true">
+        {[...accent].map((letter, i) => (
+          <i key={i}>{letter}</i>
+        ))}
+      </span>
+      {text.slice(at + accent.length)}
+    </>
+  )
+}
+
 export function Hero({ hero }: { hero: Content['home']['hero'] }) {
   const heroRef = useRef<HTMLElement>(null)
   const reelRef = useRef<HTMLVideoElement>(null)
@@ -58,7 +76,12 @@ export function Hero({ hero }: { hero: Content['home']['hero'] }) {
           <img className="left" src={cloudLeft} alt="" fetchPriority="high" />
           <img className="right" src={cloudRight} alt="" fetchPriority="high" />
         </div>
-        <p className="opening">{hero.opening}</p>
+        <div className="opening">
+          <p>
+            <Opening text={hero.opening} accent={hero.accent} />
+          </p>
+          {hero.openingLine && <p>{hero.openingLine}</p>}
+        </div>
         <div className="copy">
           <h1 id="h1">
             <span>{hero.first}</span>{' '}

@@ -12,5 +12,6 @@
     "delivered": "What we delivered",
     "next": "Next project",
     "overview": "Project overview"
-  }
+  },
+  "grid": false
 }

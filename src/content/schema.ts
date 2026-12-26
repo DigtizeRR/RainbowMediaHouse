@@ -45,6 +45,8 @@ export const schema = {
     seo,
     hero: group('Opening', {
       opening: title('Text in the clouds', { start: 'Adding colours to your brand’s story' }),
+      accent: title('Word in the logo colours', { start: 'colours', hint: 'One word from the text above. Empty: all white.' }),
+      openingLine: text('Line under the text in the clouds', { hint: 'Optional.' }),
       first: title('Heading, line 1'),
       second: title('Heading, line 2'),
       last: title('Heading, last word', { hint: 'Gets its own line on phones.' }),
@@ -79,7 +81,7 @@ export const schema = {
     screenshots: list('Paper wall: screenshots', 'screenshot', picture('Screenshot', { required: true }), {
       hint: 'LinkedIn or WhatsApp messages, at least 1000 pixels wide. Cover phone numbers first. Describe what it says for people who cannot see it. The quotes from Testimonials follow after these.',
     }),
-    team: list('Team photos', 'photo', picture('Photo', { required: true }), { hint: '1800 × 1200 pixels. Shown as a strip once there are three.' }),
+    team: list('Photos at the top', 'photo', picture('Photo', { required: true }), { hint: 'Team or studio photos, 1800 × 1200 pixels. Eight fill the space. Until there are eight, project covers are shown.' }),
   }),
 
   servicesPage: group('Services page', {
@@ -87,10 +89,9 @@ export const schema = {
     top: group('Top of page', top),
     taglines: group('Discipline lines', { Branding: title('Branding'), Designing: title('Designing'), Marketing: title('Marketing') }),
     ask: group('Discovery call card', { panel: title('Large text'), title: title('Heading'), text: para('Text') }),
-    others: title('Other services: heading', { start: 'More we can help with' }),
     tools: group('Explore other tools and services', {
       heading: title('Heading', { start: 'Explore other tools and services' }),
-      items: list('Cards', 'card', group('Card', { name: title('Name'), text: para('Text') }), { title: 'name', hint: 'The section appears with the first card.' }),
+      items: list('Cards', 'card', group('Card', { name: title('Name'), text: para('Text') }), { title: 'name', hint: 'The services that are not marked as main are listed below these.' }),
     }),
     detail: group('Text on every service page', {
       back: title('Link back to all services'),
@@ -108,6 +109,7 @@ export const schema = {
   workPage: group('Work page', {
     seo,
     top: group('Top of page', top),
+    grid: toggle('Also show the projects in a grid', { hint: 'On: three columns below the string.' }),
     detail: group('Text on every project page', {
       back: title('Link back to all work'),
       overview: title('First heading', { start: 'Project overview' }),
@@ -154,7 +156,7 @@ export const schema = {
       name: title('Name'),
       slug: slug({ hint: 'The page is /services/address/. Changing it breaks old links.' }),
       discipline: choice('Discipline', DISCIPLINES),
-      main: toggle('Main service', { hint: 'On: a photo card at the top of the Services page. Off: a line in the list below it.' }),
+      main: toggle('Main service', { hint: 'On: a photo card at the top of the Services page. Off: a line under “Explore other tools and services”.' }),
       text: para('Short text'),
       picture: picture('Photo on the service page', { hint: 'A square photo fits best. Shown next to the card photo below.' }),
       tall: picture('Photo for the card', { hint: 'Shown as a tall card with white text on it. Without it, the photo above is used.' }),
@@ -176,7 +178,7 @@ export const schema = {
       categories: choices('Categories', CATEGORIES),
       year: number('Year'),
       lead: para('Introduction'),
-      featured: toggle('Featured', { hint: 'On: hangs on the string at the top of the Work page. Five look best.' }),
+      featured: toggle('Featured', { hint: 'On: comes first on the string of the Work page. Five are in view on a computer.' }),
       cover: picture('Cover', { required: true, hint: '1600 × 1100 pixels.' }),
       banner: picture('Picture at the top of the project page', { hint: '2400 × 1400 pixels. Without it, the cover is used.' }),
       facts: list('Facts', 'fact', group('Fact', { term: title('Label'), detail: title('Text') }), { title: 'term' }),

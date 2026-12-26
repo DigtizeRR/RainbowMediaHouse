@@ -5,7 +5,7 @@
 .nav.cloud .btn:not(:hover){background:var(--paper);border-color:var(--paper);color:var(--ink);text-shadow:none}
 .nav.top:not(.on-dark){color:var(--ink)}
 /* a floating pane of frosted glass over the page */
-.nav.glass{top:10px;left:calc(var(--gut) - 14px);right:calc(var(--gut) - 14px);min-height:68px;padding:6px 14px;border-radius:22px;color:var(--ink);background:color-mix(in srgb,var(--white) 62%,transparent);backdrop-filter:blur(22px) saturate(1.6);border:1px solid color-mix(in srgb,var(--white) 75%,transparent);box-shadow:0 10px 34px -16px rgb(30 50 80/.35)}
+.nav.glass{top:12px;left:max(12px,(100vw - 1080px)/2);right:max(12px,(100vw - 1080px)/2);min-height:66px;padding:6px 10px 6px 24px;border-radius:34px;color:var(--ink);background:color-mix(in srgb,var(--white) 62%,transparent);backdrop-filter:blur(22px) saturate(1.6);border:1px solid color-mix(in srgb,var(--white) 75%,transparent);box-shadow:0 10px 34px -16px rgb(30 50 80/.35)}
 /* hidden while the film plays, unless keyboard focus is inside */
 .nav.away:not(:has(:focus-visible)){transform:translateY(-110%)}
 /* the real logo: colour on light grounds, white on dark ones */

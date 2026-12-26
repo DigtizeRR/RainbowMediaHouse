@@ -23,9 +23,21 @@
     "work": "Seen in our work",
     "more": "More from the studio"
   },
-  "others": "More we can help with",
   "tools": {
     "heading": "Explore other tools and services",
-    "items": []
+    "items": [
+      {
+        "name": "Hosting",
+        "text": ""
+      },
+      {
+        "name": "E-commerce",
+        "text": ""
+      },
+      {
+        "name": "SEO",
+        "text": ""
+      }
+    ]
   }
 }

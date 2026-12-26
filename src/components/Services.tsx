@@ -6,8 +6,8 @@ import { ServiceCard } from './ServiceCard'
 
 type Props = { services: Service[]; page: Content['servicesPage'] }
 
-/** The main services as photo cards, filtered by discipline; the others as links; then tools and the discovery call. */
-export function Services({ services, page: { taglines, others, tools, ask } }: Props) {
+/** The main services as photo cards, filtered by discipline; then tools with the other services, and the discovery call. */
+export function Services({ services, page: { taglines, tools, ask } }: Props) {
   const [discipline, setDiscipline] = useState<Discipline | 'All'>('All')
   // Until somebody marks the main services, every service is one.
   const main = services.some((s) => s.main) ? services.filter((s) => s.main) : services
@@ -26,9 +26,19 @@ export function Services({ services, page: { taglines, others, tools, ask } }: P
             ))}
         </div>
       </section>
-      {rest.length > 0 && (
-        <section id="others" aria-labelledby="ho">
-          <h2 id="ho">{others}</h2>
+      {tools.items.length + rest.length > 0 && (
+        <section id="tools" aria-labelledby="ht">
+          <h2 id="ht">{tools.heading}</h2>
+          <ul>
+            {tools.items.map((t) => (
+              <li key={t.name}>
+                <a href="/contact/">
+                  <h3>{t.name}</h3>
+                  {t.text && <p>{t.text}</p>}
+                </a>
+              </li>
+            ))}
+          </ul>
           <div>
             {DISCIPLINES.map((d) => {
               const items = rest.filter((s) => s.discipline === d)
@@ -50,19 +60,6 @@ export function Services({ services, page: { taglines, others, tools, ask } }: P
               )
             })}
           </div>
-        </section>
-      )}
-      {tools.items.length > 0 && (
-        <section id="tools" aria-labelledby="ht">
-          <h2 id="ht">{tools.heading}</h2>
-          <ul>
-            {tools.items.map((t) => (
-              <li key={t.name}>
-                <h3>{t.name}</h3>
-                <p>{t.text}</p>
-              </li>
-            ))}
-          </ul>
         </section>
       )}
       <section aria-labelledby="ha">

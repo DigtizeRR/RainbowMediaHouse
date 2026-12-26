@@ -35,6 +35,7 @@
 h1{font-size:clamp(34px,min(4.9vw,7.4svh),84px);line-height:1.04;text-transform:uppercase;text-shadow:0 2px 30px rgba(18,38,74,.28)}
 #h1>span{display:block}#h1 i{font-style:normal}
 /* between the clouds */
+.opening p+p{margin-top:.9em;font:500 clamp(17px,1.5vw,24px)/1.35 var(--disp);letter-spacing:0}.accent{white-space:nowrap}.accent i{font-style:normal;color:var(--logo1)}.accent i:nth-child(3n+2){color:var(--logo2)}.accent i:nth-child(3n){color:var(--logo3)}
 .opening{position:absolute;left:var(--gut);right:var(--gut);top:50svh;translate:0 -50%;max-width:11.5em;margin:auto;text-align:center;pointer-events:none;font:600 clamp(32px,min(4.7vw,8.6svh),84px)/1.06 var(--disp);letter-spacing:-.03em;text-wrap:balance;text-shadow:0 2px 34px rgba(18,38,74,.5)}
 .copy p{margin-top:clamp(8px,1.6svh,18px);font:500 clamp(17px,1.6vw,23px)/1.3 var(--disp);text-wrap:balance;text-shadow:0 1px 14px rgba(18,38,74,.5)}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(12px,2.4svh,26px)}
