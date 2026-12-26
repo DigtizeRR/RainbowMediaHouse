@@ -6,8 +6,8 @@ import { entryTitle, move, newEntry, Problems } from './entries'
 import { FieldEditor, GroupEditor } from './Fields'
 
 const PAGE_OF: Partial<Record<DocId, string>> = {
-  about: '/about/', servicesPage: '/services/', process: '/services/', workPage: '/work/', clientsPage: '/clients/',
-  clients: '/clients/', blogPage: '/blog/', faqPage: '/faqs/', faqs: '/faqs/', contactPage: '/contact/', notFound: '/404/',
+  about: '/about/', servicesPage: '/services/', process: '/services/', workPage: '/work/',
+  clients: '/about/', blogPage: '/blog/', faqPage: '/faqs/', faqs: '/faqs/', contactPage: '/contact/', notFound: '/404/',
 }
 const SECTION_OF: Partial<Record<DocId, string>> = { services: 'services', projects: 'work', posts: 'blog' }
 

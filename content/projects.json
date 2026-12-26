@@ -64,13 +64,16 @@
         "alt": "Black Hartvan drawstring bag held above a cobbled street"
       },
       {
-        "src": "/uploads/work/hartvan-clothing-5.webp",
-        "alt": "White cap with the Hartvan logo, seen from above by the water"
-      },
-      {
         "src": "/uploads/work/hartvan-clothing-6.webp",
         "alt": "White Hartvan pouch held next to a black hat"
-      },
+      }
+    ],
+    "featured": true,
+    "banner": {
+      "src": "/uploads/work/hartvan-clothing-5.webp",
+      "alt": "White cap with the Hartvan logo, seen from above by the water"
+    },
+    "wide": [
       {
         "src": "/uploads/work/hartvan-clothing-7.webp",
         "alt": "White Hartvan T-shirt with a back print, worn by a skateboarder"
@@ -146,16 +149,23 @@
         "alt": "ELL Diamonds poster in a shop window"
       },
       {
-        "src": "/uploads/work/ell-diamonds-5.webp",
-        "alt": "ELL Diamonds advert in an open magazine"
-      },
+        "src": "/uploads/work/ell-diamonds-7.webp",
+        "alt": "ELL Diamonds pavement sign on a sunny street"
+      }
+    ],
+    "featured": true,
+    "banner": {
+      "src": "",
+      "alt": ""
+    },
+    "wide": [
       {
         "src": "/uploads/work/ell-diamonds-6.webp",
         "alt": "Shoppers carrying ELL Diamonds bags"
       },
       {
-        "src": "/uploads/work/ell-diamonds-7.webp",
-        "alt": "ELL Diamonds pavement sign on a sunny street"
+        "src": "/uploads/work/ell-diamonds-5.webp",
+        "alt": "ELL Diamonds advert in an open magazine"
       }
     ]
   },
@@ -211,12 +221,19 @@
         "alt": "Jar of Panash face scrub among white petals and an oil lamp"
       },
       {
-        "src": "/uploads/work/panash-wellness-4.webp",
-        "alt": "Jars of Panash face scrub with saffron and rose petals"
-      },
-      {
         "src": "/uploads/work/panash-wellness-5.webp",
         "alt": "Panash dropper bottle on a wooden slice covered in saffron"
+      }
+    ],
+    "featured": true,
+    "banner": {
+      "src": "",
+      "alt": ""
+    },
+    "wide": [
+      {
+        "src": "/uploads/work/panash-wellness-4.webp",
+        "alt": "Jars of Panash face scrub with saffron and rose petals"
       }
     ]
   },
@@ -273,14 +290,6 @@
         "alt": "Krishna Full Cream Milk pouch with a pouring milk design"
       },
       {
-        "src": "/uploads/work/krishna-dairy-4.webp",
-        "alt": "Krishna Cooking Butter box, front"
-      },
-      {
-        "src": "/uploads/work/krishna-dairy-5.webp",
-        "alt": "Krishna Cooking Butter box, side"
-      },
-      {
         "src": "/uploads/work/krishna-dairy-6.webp",
         "alt": "Krishna Cooking Butter box, back"
       },
@@ -295,6 +304,17 @@
       {
         "src": "/uploads/work/krishna-dairy-9.webp",
         "alt": "Krishna Gold milk pouch with a milk-splash design"
+      }
+    ],
+    "featured": true,
+    "banner": {
+      "src": "/uploads/work/krishna-dairy-4.webp",
+      "alt": "Krishna Cooking Butter box, front"
+    },
+    "wide": [
+      {
+        "src": "/uploads/work/krishna-dairy-5.webp",
+        "alt": "Krishna Cooking Butter box, side"
       }
     ]
   },
@@ -349,10 +369,6 @@
         "alt": "Barista pouring milk into a Just Beanify cup"
       },
       {
-        "src": "/uploads/work/just-beanify-2.webp",
-        "alt": "Just Beanify mug on a kitchen counter with cookies"
-      },
-      {
         "src": "/uploads/work/just-beanify-3.webp",
         "alt": "Just Beanify mug in front of a Christmas tree"
       },
@@ -375,10 +391,21 @@
       {
         "src": "/uploads/work/just-beanify-8.webp",
         "alt": "Just Beanify takeaway cup held over a notebook in bed"
-      },
+      }
+    ],
+    "featured": true,
+    "banner": {
+      "src": "",
+      "alt": ""
+    },
+    "wide": [
       {
         "src": "/uploads/work/just-beanify-9.webp",
         "alt": "Just Beanify cup under a coffee machine"
+      },
+      {
+        "src": "/uploads/work/just-beanify-2.webp",
+        "alt": "Just Beanify mug on a kitchen counter with cookies"
       }
     ]
   },
@@ -433,10 +460,6 @@
         "alt": "Man in a maroon Muwin T-shirt"
       },
       {
-        "src": "/uploads/work/muwin-2.webp",
-        "alt": "Photographer in a grey and white Muwin T-shirt by a pool"
-      },
-      {
         "src": "/uploads/work/muwin-4.webp",
         "alt": "Muwin name printed at the hem of a red and white T-shirt"
       },
@@ -455,6 +478,17 @@
       {
         "src": "/uploads/work/muwin-8.webp",
         "alt": "Black T-shirt with the Muwin symbol in white"
+      }
+    ],
+    "featured": false,
+    "banner": {
+      "src": "",
+      "alt": ""
+    },
+    "wide": [
+      {
+        "src": "/uploads/work/muwin-2.webp",
+        "alt": "Photographer in a grey and white Muwin T-shirt by a pool"
       }
     ]
   },
@@ -508,10 +542,6 @@
         "alt": "Bare Minimum shaving cream on a stone in water"
       },
       {
-        "src": "/uploads/work/bare-minimum-2.webp",
-        "alt": "Bare Minimum conditioner and shampoo bottles in a bathroom"
-      },
-      {
         "src": "/uploads/work/bare-minimum-3.webp",
         "alt": "Hand using a Bare Minimum face moisturizer pump"
       },
@@ -534,6 +564,17 @@
       {
         "src": "/uploads/work/bare-minimum-9.webp",
         "alt": "Shaving cream being squeezed from a Bare Minimum tube"
+      }
+    ],
+    "featured": false,
+    "banner": {
+      "src": "",
+      "alt": ""
+    },
+    "wide": [
+      {
+        "src": "/uploads/work/bare-minimum-2.webp",
+        "alt": "Bare Minimum conditioner and shampoo bottles in a bathroom"
       }
     ]
   },
@@ -611,7 +652,14 @@
       {
         "src": "/uploads/work/madhusudan-group-7.webp",
         "alt": "Madhusudan Group identity card on a purple lanyard"
-      },
+      }
+    ],
+    "featured": false,
+    "banner": {
+      "src": "",
+      "alt": ""
+    },
+    "wide": [
       {
         "src": "/uploads/work/madhusudan-group-8.webp",
         "alt": "Pages from the Madhusudan Group company profile"
@@ -672,16 +720,8 @@
         "alt": "Onlyplant bar being unwrapped behind a box"
       },
       {
-        "src": "/uploads/work/onlyplant-nutrition-3.webp",
-        "alt": "Onlyplant birthday cake protein bars on pink"
-      },
-      {
         "src": "/uploads/work/onlyplant-nutrition-4.webp",
         "alt": "Onlyplant cookies and cream protein bars with cookies"
-      },
-      {
-        "src": "/uploads/work/onlyplant-nutrition-6.webp",
-        "alt": "Onlyplant peanut butter bars on a blue and yellow set"
       },
       {
         "src": "/uploads/work/onlyplant-nutrition-7.webp",
@@ -690,6 +730,21 @@
       {
         "src": "/uploads/work/onlyplant-nutrition-8.webp",
         "alt": "Onlyplant blueberry protein bars on purple"
+      }
+    ],
+    "featured": false,
+    "banner": {
+      "src": "",
+      "alt": ""
+    },
+    "wide": [
+      {
+        "src": "/uploads/work/onlyplant-nutrition-3.webp",
+        "alt": "Onlyplant birthday cake protein bars on pink"
+      },
+      {
+        "src": "/uploads/work/onlyplant-nutrition-6.webp",
+        "alt": "Onlyplant peanut butter bars on a blue and yellow set"
       }
     ]
   },
@@ -765,7 +820,13 @@
         "src": "/uploads/work/social-media-9.webp",
         "alt": "Madhusudan Group post for Dussehra"
       }
-    ]
+    ],
+    "featured": false,
+    "banner": {
+      "src": "",
+      "alt": ""
+    },
+    "wide": []
   },
   {
     "published": true,
@@ -827,7 +888,13 @@
         "src": "/uploads/work/logo-design-6.webp",
         "alt": "ELL Diamonds logo"
       }
-    ]
+    ],
+    "featured": false,
+    "banner": {
+      "src": "/uploads/work/ell-diamonds-4.webp",
+      "alt": "ELL Diamonds poster in a shop window"
+    },
+    "wide": []
   },
   {
     "published": true,
@@ -888,20 +955,23 @@
         "alt": "ELL Diamonds store on a tablet"
       },
       {
-        "src": "/uploads/work/website-design-development-7.webp",
-        "alt": "Nutrition By Yashika website on a laptop"
-      },
-      {
         "src": "/uploads/work/website-design-development-8.webp",
         "alt": "Nutrition By Yashika website on a tablet"
       },
       {
         "src": "/uploads/work/website-design-development-9.webp",
         "alt": "S.P. Textworld website on a tablet"
-      },
+      }
+    ],
+    "featured": false,
+    "banner": {
+      "src": "/uploads/work/website-design-development-10.webp",
+      "alt": "S.P. Textworld website on a laptop"
+    },
+    "wide": [
       {
-        "src": "/uploads/work/website-design-development-10.webp",
-        "alt": "S.P. Textworld website on a laptop"
+        "src": "/uploads/work/website-design-development-7.webp",
+        "alt": "Nutrition By Yashika website on a laptop"
       }
     ]
   }

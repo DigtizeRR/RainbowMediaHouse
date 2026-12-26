@@ -1,23 +1,17 @@
 /* Page-to-page and scroll motion. Everything sits behind `no-preference`; without support or with
    reduced motion the page is simply in its final state. */
 @keyframes up{from{transform:translateY(105%)}}
-@keyframes draw{from{stroke-dashoffset:1}}
-@keyframes pop{from{transform:scale(0)}}
 @keyframes appear{from{opacity:0;transform:translateY(18px)}}
 @keyframes rise{from{opacity:0;transform:translateY(90px)}}
 @keyframes tip{from{opacity:.3;transform:translateY(120px) rotateX(-28deg) rotateZ(var(--lean,2.5deg)) scale(.86)}}
 @keyframes flip{0%{opacity:1}25%,100%{opacity:0}}
 @keyframes light{from{opacity:.16}}
 @keyframes drift-y{from{translate:0 -5%}to{translate:0 5%}}
-@keyframes sink{to{transform:scale(.92)}}
-@keyframes slide{to{transform:translateX(calc(-1*max(0px,var(--n)*(var(--h) + var(--gap)) - var(--gap) + 2*var(--gut) - 100vw)))}}
 @keyframes grow{from{transform:scaleX(0)}}
-@keyframes grow-up{from{transform:translateY(60%)}}
+@keyframes hang{from{opacity:0;transform:translateY(-60px) rotate(9deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}}
+@keyframes swing{25%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}85%{transform:rotate(1deg)}}
 @keyframes page-out{to{clip-path:inset(0 0 100% 0)}}
 @keyframes page-in{from{clip-path:inset(100% 0 0 0)}}
-
-.arch path{stroke-dasharray:1}
-.arch circle{transform-box:fill-box;transform-origin:center}
 
 .progress{display:none}
 
@@ -25,19 +19,19 @@
   /* between pages: the old page lifts off and the new page follows.
      A cover with the same view-transition-name on both pages travels across. */
   @view-transition{navigation:auto}
-  ::view-transition{background:var(--sand)}
+  ::view-transition{background:var(--paper)}
   ::view-transition-old(root){animation:page-out .5s cubic-bezier(.7,0,.3,1) both;mix-blend-mode:normal}
   ::view-transition-new(root){animation:page-in .5s .14s cubic-bezier(.7,0,.3,1) both;mix-blend-mode:normal}
   ::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.7,0,.3,1)}
   .nav{view-transition-name:nav}
 
   /* on opening a page */
-  .mast h1 .w,#case h1 .w{display:inline-block;overflow:clip;overflow-clip-margin:0;padding-bottom:.08em;margin-bottom:-.08em}
-  .mast h1 .w>span,#case h1 .w>span{display:inline-block;animation:up .8s calc(.12s + var(--i)*.07s) var(--ease) both}
-  .mast .lead,#case .lead,.mast .btn,.mast time{animation:appear .7s .5s var(--ease) both}
-  .mast .arch path{animation:draw 1.2s .15s cubic-bezier(.6,0,.2,1) both}
-  .mast .arch path:nth-of-type(2){animation-delay:.27s}.mast .arch path:nth-of-type(3){animation-delay:.39s}
-  .mast .arch circle{animation:pop .6s 1.1s cubic-bezier(.3,1.6,.5,1) both}
+  .mast h1 .w,.banner h1 .w{display:inline-block;overflow:clip;overflow-clip-margin:0;padding-bottom:.08em;margin-bottom:-.08em}
+  .mast h1 .w>span,.banner h1 .w>span{display:inline-block;animation:up .8s calc(.12s + var(--i)*.07s) var(--ease) both}
+  .mast .lead,.mast .btn,.mast time{animation:appear .7s .5s var(--ease) both}
+  /* cards drop onto the string, then swing when touched */
+  .clips a{animation:hang 1s calc(.25s + var(--i)*.09s) var(--ease) both}
+  .clips li:hover a{animation:swing 1.1s ease-in-out}
 
   /* a project's pictures take turns under the pointer */
   .card:is(:hover,:focus-visible) .shot{animation:flip 3.2s calc(.25s + var(--i)*.8s) steps(1) infinite}
@@ -57,21 +51,8 @@
     /* pictures move slower than their frame */
     .photos img,#founder .photo img{height:110%;margin-top:-5%;animation:drift-y linear both;animation-timeline:view()}
 
-    /* cards pile up */
-    .stack li{animation:sink linear both;animation-timeline:view();animation-range:exit-crossing 0% exit-crossing 60%}
-
     .wall li{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
-    .cta-row .arch{animation:grow-up linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
 
     .progress{display:block;position:fixed;z-index:21;inset:0 0 auto;height:3px;transform-origin:0 0;background:linear-gradient(90deg,var(--logo1) 0 33.4%,var(--logo2) 0 66.7%,var(--logo3) 0);animation:grow linear both;animation-timeline:scroll(root)}
-  }
-
-  /* project pictures: the row is pinned and travels sideways as the page scrolls */
-  @supports (animation-timeline:view()){
-    @media (min-width:861px){
-      #case .reel{view-timeline:--reel;padding-block:0;height:calc(100svh + max(0px,var(--n)*(var(--h) + var(--gap)) - var(--gap) + 2*var(--gut) - 100vw))}
-      .reel .window{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:clip}
-      .reel ul{animation:slide linear both;animation-timeline:--reel;animation-range:contain 0% contain 100%}
-    }
   }
 }

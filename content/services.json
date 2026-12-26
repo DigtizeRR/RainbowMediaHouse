@@ -25,7 +25,8 @@
       "logo-design",
       "ell-diamonds",
       "hartvan-clothing"
-    ]
+    ],
+    "main": true
   },
   {
     "published": true,
@@ -51,7 +52,8 @@
     "projects": [
       "ell-diamonds",
       "social-media"
-    ]
+    ],
+    "main": true
   },
   {
     "published": true,
@@ -79,7 +81,8 @@
       "social-media",
       "onlyplant-nutrition",
       "muwin"
-    ]
+    ],
+    "main": true
   },
   {
     "published": true,
@@ -106,7 +109,8 @@
     "projects": [
       "krishna-dairy",
       "hartvan-clothing"
-    ]
+    ],
+    "main": true
   },
   {
     "published": true,
@@ -134,7 +138,8 @@
       "website-design-development",
       "hartvan-clothing",
       "ell-diamonds"
-    ]
+    ],
+    "main": true
   },
   {
     "published": true,
@@ -162,7 +167,8 @@
       "panash-wellness",
       "bare-minimum",
       "just-beanify"
-    ]
+    ],
+    "main": true
   },
   {
     "published": true,
@@ -189,7 +195,8 @@
       "hartvan-clothing",
       "krishna-dairy",
       "muwin"
-    ]
+    ],
+    "main": false
   },
   {
     "published": true,
@@ -214,7 +221,8 @@
     ],
     "projects": [
       "ell-diamonds"
-    ]
+    ],
+    "main": false
   },
   {
     "published": true,
@@ -239,7 +247,8 @@
     ],
     "projects": [
       "social-media"
-    ]
+    ],
+    "main": false
   },
   {
     "published": true,
@@ -265,7 +274,8 @@
     "projects": [
       "ell-diamonds",
       "madhusudan-group"
-    ]
+    ],
+    "main": false
   },
   {
     "published": true,
@@ -292,7 +302,8 @@
     "projects": [
       "madhusudan-group",
       "social-media"
-    ]
+    ],
+    "main": false
   },
   {
     "published": true,
@@ -318,7 +329,8 @@
     "projects": [
       "onlyplant-nutrition",
       "social-media"
-    ]
+    ],
+    "main": false
   },
   {
     "published": true,
@@ -341,7 +353,8 @@
       "Tone by situation",
       "Before and after examples"
     ],
-    "projects": []
+    "projects": [],
+    "main": false
   },
   {
     "published": true,
@@ -364,7 +377,8 @@
       "Category review",
       "Findings and direction"
     ],
-    "projects": []
+    "projects": [],
+    "main": false
   },
   {
     "published": true,
@@ -387,6 +401,7 @@
       "Press material",
       "Outreach planning"
     ],
-    "projects": []
+    "projects": [],
+    "main": false
   }
 ]

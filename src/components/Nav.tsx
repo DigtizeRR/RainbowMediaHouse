@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Content } from '../content/schema'
 import { useNavMode } from '../hooks/useNavMode'
-import { isDark, type Ground } from '../site/view'
 
-type Props = { site: Content['site']; path: string; ground: Ground }
+type Props = { site: Content['site']; path: string }
 
-/** The nav has no background: it takes the text colour and logo that suit the section behind it. */
-export function Nav({ site, path, ground }: Props) {
+/** Transparent on the top of a page, frosted glass once the page scrolls below it. */
+export function Nav({ site, path }: Props) {
   const [open, setOpen] = useState(false)
   const menuRef = useRef<HTMLButtonElement>(null)
   const [place, away] = useNavMode(path === '/').split(' ')
@@ -22,9 +21,9 @@ export function Nav({ site, path, ground }: Props) {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  const onGround = place === 'top' && !open
-  const onDark = place === 'cloud' || place === 'dark' || (onGround && !isDark(ground.fg))
-  const className = ['nav', open ? 'open' : place, !open && away, !open && onDark && 'on-dark'].filter(Boolean).join(' ')
+  // White over the sky that opens the home page, dark everywhere else.
+  const onDark = path === '/' && place !== 'glass' && !open
+  const className = ['nav', open ? 'open' : place, !open && away, onDark && 'on-dark'].filter(Boolean).join(' ')
 
   // Half of the links on each side of the logo.
   const half = Math.ceil(site.nav.length / 2)
@@ -39,7 +38,7 @@ export function Nav({ site, path, ground }: Props) {
   )
 
   return (
-    <header className={className} style={onGround ? { color: ground.fg } : undefined}>
+    <header className={className}>
       <a className="logo" href="/" aria-label={`${site.name}, home`}>
         <img className="logo-ink" src={site.logo.src} alt="" width="358" height="480" />
         <img className="logo-light" src={site.logoLight.src} alt="" width="358" height="480" />

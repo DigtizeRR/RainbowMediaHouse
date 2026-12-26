@@ -9,7 +9,7 @@ export function PostPage({ post, blogPage, more }: PropsOf<'post'>) {
     <>
       <div className="progress" aria-hidden="true" />
       <article>
-        <Mast title={post.title} back={{ href: '/blog/', label: blogPage.back }} long>
+        <Mast title={post.title} back={{ href: '/blog/', label: blogPage.back }}>
           <time dateTime={post.date}>{formatDate(post.date)}</time>
         </Mast>
         <div className="post">

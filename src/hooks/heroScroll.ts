@@ -1,8 +1,8 @@
 /** Screens of scrolling in which the clouds part, before the camera moves. */
-const INTRO_SCREENS = 1.5
+const INTRO_SCREENS = 1.1
 
 /**
- * Where the scroll is in the hero. `intro` 0..1: clouds part, rainbow, television. `camera` 0..1: into the film.
+ * Where the scroll is in the hero. `intro` 0..1: clouds part, hill and television rise. `camera` 0..1: into the film.
  * With reduced motion the hero is one screen high and rests on the television.
  */
 export function heroScroll(hero: HTMLElement) {

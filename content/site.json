@@ -29,16 +29,16 @@
       "href": "/services/"
     },
     {
-      "label": "Clients",
-      "href": "/clients/"
-    },
-    {
       "label": "Work",
       "href": "/work/"
     },
     {
       "label": "Blog",
       "href": "/blog/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
     }
   ],
   "cta": {
@@ -79,10 +79,6 @@
       {
         "label": "About",
         "href": "/about/"
-      },
-      {
-        "label": "Clients",
-        "href": "/clients/"
       },
       {
         "label": "Blog",

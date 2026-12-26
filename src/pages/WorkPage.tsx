@@ -1,11 +1,11 @@
 import { Work } from '../components/Work'
-import { WorkRing } from '../components/WorkRing'
+import { WorkClips } from '../components/WorkClips'
 import type { PropsOf } from '../site/view'
 
-export function WorkPage({ workPage, work }: PropsOf<'work'>) {
+export function WorkPage({ workPage, work, featured }: PropsOf<'work'>) {
   return (
     <>
-      <WorkRing {...workPage.top} work={work} />
+      <WorkClips {...workPage.top} work={featured} />
       <Work work={work} />
     </>
   )

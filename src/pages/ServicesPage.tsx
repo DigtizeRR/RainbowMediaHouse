@@ -7,7 +7,7 @@ export function ServicesPage({ servicesPage, services, process }: PropsOf<'servi
   return (
     <>
       <Mast {...servicesPage.top} />
-      <Services services={services} taglines={servicesPage.taglines} ask={servicesPage.ask} />
+      <Services services={services} page={servicesPage} />
       <Process process={process} />
     </>
   )

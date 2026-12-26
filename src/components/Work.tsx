@@ -11,12 +11,10 @@ export function Work({ work }: { work: Project[] }) {
 
   return (
     <section id="work" aria-labelledby="hk">
-      <div className="row">
-        <h2 id="hk" aria-live="polite">
-          {shown.length} {shown.length === 1 ? 'project' : 'projects'}
-        </h2>
-        <Filters label="Filter work" options={CATEGORIES} value={category} onChange={setCategory} />
-      </div>
+      <h2 id="hk" className="sr" aria-live="polite">
+        {shown.length} {shown.length === 1 ? 'project' : 'projects'}
+      </h2>
+      <Filters label="Filter work" options={CATEGORIES} value={category} onChange={setCategory} />
       <div className="grid">
         {shown.map((p) => (
           <WorkCard key={p.slug} work={p} />

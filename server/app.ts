@@ -242,6 +242,8 @@ export function createApp({ content: contentDir, uploads, secret, load, cache, m
     const { template, renderer } = await load(path)
     const view = renderer.resolve(content, path)
     if (!view) {
+      const target = renderer.moved[path.endsWith('/') ? path : `${path}/`]
+      if (target) return { status: 301, location: target }
       if (!path.endsWith('/') && renderer.resolve(content, `${path}/`)) return { status: 301, location: `${path}/` }
       return { status: 404, html: renderer.renderPage(template, renderer.notFoundView(content)) }
     }

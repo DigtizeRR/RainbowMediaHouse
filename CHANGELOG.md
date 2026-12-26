@@ -15,6 +15,20 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - The CMS runs on staging: https://staging.rainbowmediahouse.com/admin/. Edits show on the site at once and are backed up daily.
 
 ### Changed
+- Simpler, smaller look after the client meeting of 26 December: headings in Bricolage Grotesque (Anton is gone), small centred page tops without the large rainbow mark.
+- Home opens on clouds and text without the rainbow; scrolling brings up the hill and the television. Three projects, about eight client logos under a small "Trusted by", and four posts in a row.
+- Testimonials show the client's logo, and can show a photo, role, date and stars.
+- Work opens with featured projects clipped to a string, then all projects in three columns.
+- Project pages: one column on light grey with a large top picture, overview, wide pictures and pairs.
+- Services: six main services as cards, the others as a list, room for "Explore other tools and services".
+- Header turns into a pane of frosted glass once the page scrolls.
+- Footer: a card in a flower meadow under the sky instead of black. The contact form is on white.
+- Titles no longer break after every word when reduced motion is on.
+
+### Removed
+- Clients page. Its logos are on About, next to the quotes as paper cut-outs; the old address forwards there.
+
+### Changed earlier
 - The logo keeps its colours on sky, photos and dark sections, with white lettering, instead of turning all white.
 - Footer heading is smaller and runs over two wide lines; the rainbow mark beside it is smaller too.
 - Half the empty space between sections, on every page.

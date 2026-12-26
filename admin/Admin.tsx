@@ -7,7 +7,7 @@ import { MediaLibrary } from './Media'
 
 const GROUPS: { label: string; ids: DocId[] }[] = [
   { label: 'Content', ids: ['posts', 'projects', 'services', 'clients', 'testimonials', 'faqs', 'process'] },
-  { label: 'Pages', ids: ['home', 'about', 'servicesPage', 'workPage', 'clientsPage', 'blogPage', 'faqPage', 'contactPage', 'notFound'] },
+  { label: 'Pages', ids: ['home', 'about', 'servicesPage', 'workPage', 'blogPage', 'faqPage', 'contactPage', 'notFound'] },
 ]
 
 const subscribe = (onChange: () => void) => {

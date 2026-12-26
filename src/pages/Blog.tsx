@@ -5,7 +5,7 @@ import type { PropsOf } from '../site/view'
 export function Blog({ blogPage, posts }: PropsOf<'blog'>) {
   return (
     <>
-      <Mast {...blogPage.top} long />
+      <Mast {...blogPage.top} />
       <section id="journal" aria-label="Posts">
         <PostCards posts={posts} read={blogPage.read} level="h2" />
       </section>

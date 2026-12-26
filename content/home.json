@@ -5,7 +5,6 @@
   },
   "hero": {
     "opening": "Adding colours to your brand’s story",
-    "invite": "Sweep across the sky to draw the rainbow",
     "first": "A little colour.",
     "second": "A different",
     "last": "perspective.",
@@ -39,11 +38,10 @@
     "featured": [
       "hartvan-clothing",
       "ell-diamonds",
-      "panash-wellness",
-      "krishna-dairy"
+      "panash-wellness"
     ]
   },
-  "clientsHeading": "Some friends we’ve made while working together.",
+  "clientsHeading": "Trusted by",
   "testimonialsHeading": "Kind words, from the people we work with.",
   "journal": {
     "heading": "Notes on marketing, brands and people.",

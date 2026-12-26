@@ -34,7 +34,6 @@ The approved **Version 7** design from `Refrence/`, extended to separate pages a
 | `/about/` | Statement, why us, mission, founder, process, testimonials |
 | `/services/`, `/services/…/` | 15 services with filter; one page each: introduction, what it covers, related work, process, other services |
 | `/work/`, `/work/…/` | 12 projects with filter; one page each: facts, story, pictures, deliverables, next project |
-| `/clients/` | 46 logos, testimonials |
 | `/blog/`, `/blog/…/` | Posts |
 | `/faqs/` | 16 questions in 3 topics |
 | `/contact/` | Form → email to the site address; careers |

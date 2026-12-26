@@ -5,7 +5,6 @@ import { usePageHidden } from './hooks/usePageHidden'
 import { usePointerFx } from './hooks/usePointerFx'
 import { About } from './pages/About'
 import { Blog } from './pages/Blog'
-import { ClientsPage } from './pages/ClientsPage'
 import { Contact } from './pages/Contact'
 import { Faqs } from './pages/Faqs'
 import { Home } from './pages/Home'
@@ -31,8 +30,6 @@ function Page({ page, view }: { page: PageData; view: View }) {
       return <WorkPage {...page} />
     case 'project':
       return <ProjectPage {...page} />
-    case 'clients':
-      return <ClientsPage {...page} />
     case 'blog':
       return <Blog {...page} />
     case 'post':
@@ -51,15 +48,15 @@ export default function App({ view }: { view: View }) {
   const peekRef = useRef<HTMLImageElement>(null)
   const paused = usePageHidden()
   usePointerFx(labelRef, peekRef)
-  const { site, path, ground, page, year } = view
+  const { site, path, page, year } = view
 
   return (
     <div className={paused ? 'is-paused' : undefined}>
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <Nav site={site} path={path} ground={ground} />
-      <main id="main" tabIndex={-1} style={{ '--c': ground.bg, '--t': ground.fg }}>
+      <Nav site={site} path={path} />
+      <main id="main" tabIndex={-1}>
         <Page page={page} view={view} />
       </main>
       <Footer site={site} year={year} short={page.kind === 'contact'} />

@@ -1,20 +1,61 @@
 import { Words } from '../components/Words'
+import type { Picture } from '../content/fields'
 import type { PropsOf } from '../site/view'
 
+/** Two square pictures side by side, or three at the end of an odd number. */
+function Pair({ pictures }: { pictures: Picture[] }) {
+  if (!pictures.length) return null
+  return (
+    <div className="pair">
+      {pictures.map((g) => (
+        <div key={g.src} className="rise">
+          <img src={g.src} alt={g.alt} width="1080" height="1080" loading="lazy" />
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function Wide({ picture }: { picture: Picture }) {
+  return (
+    <div className="broad rise">
+      <img src={picture.src} alt={picture.alt} loading="lazy" />
+    </div>
+  )
+}
+
+/** Text and pictures take turns: overview, wide picture, story, pairs with wide pictures between them, what was delivered. */
 export function ProjectPage({ project, detail, next }: PropsOf<'project'>) {
-  const { name, slug, lead, cover, facts, parts, delivered, gallery } = project
+  const { name, slug, lead, cover, banner, facts, parts, delivered, wide, gallery } = project
+  const top = banner.src ? banner : cover
+  const [first, ...story] = parts
+  // The first wide picture follows the overview, the others go between the pairs.
+  const [opener, ...between] = wide
+  const pairs: Picture[][] = []
+  for (let i = 0; i < gallery.length; ) {
+    const left = gallery.length - i
+    pairs.push(gallery.slice(i, (i += left === 3 ? 3 : 2)))
+  }
+
   return (
     <article id="case">
-      <div className="top">
-        <a className="back" href="/work/">
-          {detail.back}
-        </a>
-        <h1>
-          <Words text={name} />
-        </h1>
-        <p className="lead">{lead}</p>
-        <div className="shot" style={{ viewTransitionName: `cover-${slug}` }}>
-          <img src={cover.src} alt={cover.alt} width="1080" height="1080" fetchPriority="high" />
+      <div className="banner" style={{ viewTransitionName: `cover-${slug}` }}>
+        <img src={top.src} alt={top.alt} width="1600" height="1000" fetchPriority="high" />
+        <div>
+          <h1>
+            <Words text={name} />
+          </h1>
+          <p>{lead}</p>
+        </div>
+      </div>
+      <a className="back" href="/work/">
+        {detail.back}
+      </a>
+      <section className="overview" aria-labelledby="ho">
+        <div>
+          <h2 id="ho">{detail.overview}</h2>
+          {first && <p className="large">{first.heading}</p>}
+          {first && <p>{first.text}</p>}
         </div>
         <dl>
           {facts.map((f) => (
@@ -24,34 +65,31 @@ export function ProjectPage({ project, detail, next }: PropsOf<'project'>) {
             </div>
           ))}
         </dl>
-      </div>
-      {parts.length > 0 && (
-        <section className="story">
-          {parts.map((p) => (
-            <div key={p.heading} className="rise">
-              <h2>{p.heading}</h2>
-              <p>{p.text}</p>
-            </div>
-          ))}
-        </section>
-      )}
-      {gallery.length > 0 && (
-        <section className="reel" style={{ '--n': gallery.length }} aria-label="Pictures">
-          <div className="window" tabIndex={0} role="group" aria-label="Project pictures">
-            <ul>
-              {gallery.map((g) => (
-                <li key={g.src}>
-                  <img src={g.src} alt={g.alt} width="1080" height="1080" loading="lazy" />
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
+      </section>
+      {opener && <Wide picture={opener} />}
+      {pairs.length > 0 && !opener && <Pair pictures={pairs.shift()!} />}
+      {story.map((p, i) => (
+        <div key={p.heading} className="chapter">
+          <section className="two">
+            <h2>{p.heading}</h2>
+            <p>{p.text}</p>
+          </section>
+          {i < story.length - 1 && <Pair pictures={pairs.shift() ?? []} />}
+        </div>
+      ))}
+      {pairs.map((pair, i) => (
+        <div key={pair[0].src} className="chapter">
+          <Pair pictures={pair} />
+          {between[i] && <Wide picture={between[i]} />}
+        </div>
+      ))}
+      {between.slice(pairs.length).map((p) => (
+        <Wide key={p.src} picture={p} />
+      ))}
       {delivered.length > 0 && (
         <section className="two">
           <h2>{detail.delivered}</h2>
-          <ul className="chips">
+          <ul>
             {delivered.map((d) => (
               <li key={d}>{d}</li>
             ))}
@@ -59,17 +97,15 @@ export function ProjectPage({ project, detail, next }: PropsOf<'project'>) {
         </section>
       )}
       {next.slug !== slug && (
-        <section className="onward">
-          <a className="next" href={`/work/${next.slug}/`} data-cur="Next">
-            <span>
-              {detail.next}
-              <b>{next.name}</b>
-            </span>
-            <span className="thumb" style={{ viewTransitionName: `cover-${next.slug}` }}>
-              <img src={next.cover.src} alt="" width="1080" height="1080" loading="lazy" />
-            </span>
-          </a>
-        </section>
+        <a className="next" href={`/work/${next.slug}/`} data-cur="Next">
+          <span>
+            {detail.next}
+            <b>{next.name}</b>
+          </span>
+          <span className="thumb" style={{ viewTransitionName: `cover-${next.slug}` }}>
+            <img src={next.cover.src} alt="" width="1080" height="1080" loading="lazy" />
+          </span>
+        </a>
       )}
     </article>
   )

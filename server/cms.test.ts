@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { after, before, test } from 'node:test'
 import type * as Renderer from '../src/site/render.tsx'
 import { check, text } from '../src/content/fields.ts'
-import { notFoundView, resolve } from '../src/site/view.ts'
+import { moved, notFoundView, resolve } from '../src/site/view.ts'
 import { createApp } from './app.ts'
 import { compose, type Mail } from './mail.ts'
 
@@ -24,6 +24,7 @@ let mailWorks = true
 const renderer = {
   resolve,
   notFoundView,
+  moved,
   renderPage: (_: string, view: unknown) => JSON.stringify(view),
 } as unknown as typeof Renderer
 
@@ -150,6 +151,8 @@ test('video ranges, as Safari asks for them', async () => {
 test('addresses: missing slash redirects, unknown pages are 404', async () => {
   const res = await call('GET', '/about')
   assert.deepEqual([res.status, res.headers.get('location')], [301, '/about/'])
+  const gone = await call('GET', '/clients/')
+  assert.deepEqual([gone.status, gone.headers.get('location')], [301, '/about/'])
   for (const path of ['/nope/', '/work/constructor/', '/work/hartvan-clothing/extra/', '/%E0%A4%A']) {
     assert.ok([404, 400].includes((await call('GET', path)).status), path)
   }

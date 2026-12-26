@@ -60,7 +60,7 @@ export function Contact({ contactPage, site }: PropsOf<'contact'> & { site: Cont
             Homepage
             <input name="homepage" tabIndex={-1} autoComplete="off" />
           </label>
-          <button className="btn solid" type="submit" aria-disabled={state === 'sending'}>
+          <button className="btn" type="submit" aria-disabled={state === 'sending'}>
             {form.button}
           </button>
           <p id="sent" role="status">

@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import type { Testimonial } from '../content/schema'
+import { Stars } from './Stars'
 
 /** A swipe rail of quotes. The buttons move it by one card. */
 export function Testimonials({ heading, testimonials }: { heading: string; testimonials: Testimonial[] }) {
@@ -27,10 +28,18 @@ export function Testimonials({ heading, testimonials }: { heading: string; testi
         {testimonials.map((t) => (
           <li key={t.name}>
             <figure>
+              {t.logo.src && <img className="brand" src={t.logo.src} alt="" width="180" height="135" loading="lazy" />}
               <blockquote>{t.quote}</blockquote>
               <figcaption>
-                <b>{t.name}</b>
-                {t.company}
+                {t.photo.src && <img src={t.photo.src} alt="" width="88" height="88" loading="lazy" />}
+                <span>
+                  <b>{t.name}</b>
+                  {[t.role, t.company].filter(Boolean).join(', ')}
+                </span>
+                <span>
+                  <Stars count={t.stars} />
+                  {t.when}
+                </span>
               </figcaption>
             </figure>
           </li>

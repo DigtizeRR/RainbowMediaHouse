@@ -2,36 +2,113 @@
   {
     "quote": "We’ve been working with Pooja at RMH closely for the last 2 years and are very happy with her & her team. Being in B2B businesses, she has given us a good platform and visibility. Her knack for different types of marketing campaigns are at point and so is her resilience in dealing with multiple stakeholders.",
     "name": "Saulabhya Mundra",
-    "company": "Madhusudan Group"
+    "company": "Madhusudan Group",
+    "role": "",
+    "photo": {
+      "src": "",
+      "alt": ""
+    },
+    "logo": {
+      "src": "/uploads/clients/madhusudan-group.webp",
+      "alt": "Madhusudan Group"
+    },
+    "when": "",
+    "stars": 0
   },
   {
     "quote": "Happy to recommend Rainbow Media House and Pooja for their great video work for our product explainer video. They delivered exactly what we needed, and right on time. What I really liked was how easy they were to work with - they listened to our ideas and were quick to make any changes we asked for. The whole process was smooth, and the end result was just what we had envisioned.",
     "name": "Sahid Vaidya",
-    "company": "Wizikey"
+    "company": "Wizikey",
+    "role": "",
+    "photo": {
+      "src": "",
+      "alt": ""
+    },
+    "logo": {
+      "src": "/uploads/clients/wizikey.webp",
+      "alt": "Wizikey"
+    },
+    "when": "",
+    "stars": 0
   },
   {
     "quote": "I have worked with Rainbow Media House team for the last 8 months and found them to be excellent value for money. Pooja is consultative, understands your requirements and creates solutions to fit your needs!",
     "name": "Anil Panda",
-    "company": "Just Beanify"
+    "company": "Just Beanify",
+    "role": "",
+    "photo": {
+      "src": "",
+      "alt": ""
+    },
+    "logo": {
+      "src": "/uploads/clients/just-beanify.webp",
+      "alt": "Just Beanify"
+    },
+    "when": "",
+    "stars": 0
   },
   {
     "quote": "If you’re looking for someone who can elevate your social media presence and drive meaningful engagement, I highly recommend Pooja and Rainbow Media. Her professionalism and strategic insights make her a valuable asset to any business looking to grow on any social media platform.",
     "name": "Barindar Singh Basan",
-    "company": "Texport Syndicate"
+    "company": "Texport Syndicate",
+    "role": "",
+    "photo": {
+      "src": "",
+      "alt": ""
+    },
+    "logo": {
+      "src": "/uploads/clients/texport-syndicate.webp",
+      "alt": "Texport Syndicate"
+    },
+    "when": "",
+    "stars": 0
   },
   {
     "quote": "Rainbow Media House was an amazing company to work with! Their team was extremely creative and detail-oriented. Pooja was a pleasure to work with and always had great ideas. I highly recommend them to anyone looking for outstanding branding and packaging design.",
     "name": "Aravind",
-    "company": "Krishna Dairy"
+    "company": "Krishna Dairy",
+    "role": "",
+    "photo": {
+      "src": "",
+      "alt": ""
+    },
+    "logo": {
+      "src": "/uploads/clients/krishna.webp",
+      "alt": "Krishna"
+    },
+    "when": "",
+    "stars": 0
   },
   {
     "quote": "Pooja has exceeded all expectations in branding my company. She went beyond our initial agreement, offering valuable insights and ideas that significantly enhanced our brand identity. For anyone seeking a talented branding expert who invests themselves fully in your project, I highly recommend Pooja for the job.",
     "name": "Tushar Chachra",
-    "company": "The Trippy Tribe"
+    "company": "The Trippy Tribe",
+    "role": "",
+    "photo": {
+      "src": "",
+      "alt": ""
+    },
+    "logo": {
+      "src": "/uploads/clients/the-trippy-tribe.webp",
+      "alt": "The Trippy Tribe"
+    },
+    "when": "",
+    "stars": 0
   },
   {
     "quote": "I have had the pleasure of working with Pooja, and I can confidently say she is an exceptional talent in the fields of branding and social media marketing. Her creativity and strategic thinking have significantly elevated our brand presence and engagement across various platforms.",
     "name": "Aksshit Wadhwa",
-    "company": "Digtize"
+    "company": "Digtize",
+    "role": "",
+    "photo": {
+      "src": "",
+      "alt": ""
+    },
+    "logo": {
+      "src": "",
+      "alt": ""
+    },
+    "when": "",
+    "stars": 0
   }
 ]

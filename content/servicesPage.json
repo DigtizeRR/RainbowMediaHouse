@@ -22,5 +22,10 @@
     "includes": "What it covers",
     "work": "Seen in our work",
     "more": "More from the studio"
+  },
+  "others": "More we can help with",
+  "tools": {
+    "heading": "Explore other tools and services",
+    "items": []
   }
 }

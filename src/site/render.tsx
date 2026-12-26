@@ -1,7 +1,7 @@
 import { renderToString } from 'react-dom/server'
 import App from '../App.tsx'
 import type { Content } from '../content/schema.ts'
-import { listPaths, notFoundView, resolve, type View } from './view.ts'
+import { listPaths, moved, notFoundView, resolve, type View } from './view.ts'
 
 const escape = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`)
 /** JSON that is safe inside a <script>. */
@@ -76,4 +76,4 @@ export function sitemap(content: Content) {
 
 export const robots = (content: Content) => `User-agent: *\nDisallow: /admin/\nDisallow: /api/\nSitemap: ${content.site.url}/sitemap.xml\n`
 
-export { listPaths, notFoundView, resolve }
+export { listPaths, moved, notFoundView, resolve }

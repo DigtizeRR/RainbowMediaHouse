@@ -7,19 +7,7 @@
     "title": "Like a box of crayons.",
     "lead": "We bring our own unique color and blend it to create a masterpiece."
   },
-  "why": {
-    "heading": "Why we are the best fit for you",
-    "points": [
-      "We are more than just a marketing agency. We’re a team of mindful creators who believe that our work can make a positive impact on the world.",
-      "We hold ourselves to high standards of integrity, creativity, and collaboration, because we know that the sum of our parts creates a greater good for everyone.",
-      "Choose us because we’re not just here to get the job done. We’re here to make a difference."
-    ]
-  },
   "believe": "A team of creative wizards, tech-savvy enthusiasts, and branding gurus who love to play with ideas and create magic.",
-  "mission": {
-    "label": "Our mission",
-    "text": "To transform brands through meaningful storytelling and strategic marketing that inspires connection and drives growth."
-  },
   "founder": {
     "heading": "A message from our founder",
     "name": "Pooja Jain",
@@ -34,5 +22,8 @@
       "Let’s create something amazing together!"
     ]
   },
-  "testimonialsHeading": "See what our clients have to say"
+  "testimonialsHeading": "See what our clients have to say",
+  "clientsHeading": "Partners in creativity",
+  "screenshots": [],
+  "team": []
 }

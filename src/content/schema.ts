@@ -45,7 +45,6 @@ export const schema = {
     seo,
     hero: group('Opening', {
       opening: title('Text in the clouds', { start: 'Adding colours to your brand’s story' }),
-      invite: text('Line under it', { start: 'Sweep across the sky to draw the rainbow', hint: 'Tells visitors that they can draw the rainbow. Goes away once they have.' }),
       first: title('Heading, line 1'),
       second: title('Heading, line 2'),
       last: title('Heading, last word', { hint: 'Gets its own line on phones.' }),
@@ -68,16 +67,19 @@ export const schema = {
   about: group('About page', {
     seo,
     top: group('Top of page', top),
-    why: group('Why us', { heading: heading('Why us'), points: list('Cards', 'card', para('Text')) }),
     believe: para('Statement'),
-    mission: group('Mission', { label: title('Label'), text: para('Text') }),
     founder: group('Founder', {
       heading: heading('Founder'),
       name: title('Name'),
       photo: picture('Photo', { required: true }),
       message: list('Message', 'paragraph', para('Paragraph')),
     }),
-    testimonialsHeading: heading('Testimonials'),
+    clientsHeading: title('Clients: heading', { start: 'Partners in creativity' }),
+    testimonialsHeading: heading('Paper wall'),
+    screenshots: list('Paper wall: screenshots', 'screenshot', picture('Screenshot', { required: true }), {
+      hint: 'LinkedIn or WhatsApp messages, at least 1000 pixels wide. Cover phone numbers first. Describe what it says for people who cannot see it. The quotes from Testimonials follow after these.',
+    }),
+    team: list('Team photos', 'photo', picture('Photo', { required: true }), { hint: '1800 × 1200 pixels. Shown as a strip once there are three.' }),
   }),
 
   servicesPage: group('Services page', {
@@ -85,6 +87,11 @@ export const schema = {
     top: group('Top of page', top),
     taglines: group('Discipline lines', { Branding: title('Branding'), Designing: title('Designing'), Marketing: title('Marketing') }),
     ask: group('Discovery call card', { panel: title('Large text'), title: title('Heading'), text: para('Text') }),
+    others: title('Other services: heading', { start: 'More we can help with' }),
+    tools: group('Explore other tools and services', {
+      heading: title('Heading', { start: 'Explore other tools and services' }),
+      items: list('Cards', 'card', group('Card', { name: title('Name'), text: para('Text') }), { title: 'name', hint: 'The section appears with the first card.' }),
+    }),
     detail: group('Text on every service page', {
       back: title('Link back to all services'),
       includes: title('List heading'),
@@ -103,12 +110,11 @@ export const schema = {
     top: group('Top of page', top),
     detail: group('Text on every project page', {
       back: title('Link back to all work'),
+      overview: title('First heading', { start: 'Project overview' }),
       delivered: title('List heading'),
       next: title('Text above the next project'),
     }),
   }),
-
-  clientsPage: group('Clients page', { seo, top: group('Top of page', top), testimonialsHeading: heading('Testimonials') }),
 
   blogPage: group('Blog page', {
     seo,
@@ -148,6 +154,7 @@ export const schema = {
       name: title('Name'),
       slug: slug({ hint: 'The page is /services/address/. Changing it breaks old links.' }),
       discipline: choice('Discipline', DISCIPLINES),
+      main: toggle('Main service', { hint: 'On: a photo card at the top of the Services page. Off: a line in the list below it.' }),
       text: para('Short text'),
       picture: picture('Photo on the service page', { hint: 'A square photo fits best. Shown next to the card photo below.' }),
       tall: picture('Photo for the card', { hint: 'Shown as a tall card with white text on it. Without it, the photo above is used.' }),
@@ -169,11 +176,14 @@ export const schema = {
       categories: choices('Categories', CATEGORIES),
       year: number('Year'),
       lead: para('Introduction'),
-      cover: picture('Cover', { required: true }),
+      featured: toggle('Featured', { hint: 'On: hangs on the string at the top of the Work page. Five look best.' }),
+      cover: picture('Cover', { required: true, hint: '1600 × 1100 pixels.' }),
+      banner: picture('Picture at the top of the project page', { hint: '2400 × 1400 pixels. Without it, the cover is used.' }),
       facts: list('Facts', 'fact', group('Fact', { term: title('Label'), detail: title('Text') }), { title: 'term' }),
       parts: list('Story', 'part', group('Part', { heading: title('Heading'), text: para('Text') }), { title: 'heading' }),
       delivered: list('What we delivered', 'item', title('Item')),
-      gallery: list('Gallery', 'picture', picture('Picture', { required: true })),
+      wide: list('Wide pictures', 'picture', picture('Picture', { required: true }), { hint: '2400 × 1120 pixels. Each fills the width of the page.' }),
+      gallery: list('Pictures in pairs', 'picture', picture('Picture', { required: true }), { hint: 'Square, 1200 × 1200 pixels. Shown two by two.' }),
     }),
     { title: 'name', hint: 'The order here is the order on the site.' },
   ),
@@ -200,7 +210,16 @@ export const schema = {
   testimonials: list(
     'Testimonials',
     'testimonial',
-    group('Testimonial', { quote: para('Quote'), name: title('Name'), company: text('Company') }),
+    group('Testimonial', {
+      quote: para('Quote'),
+      name: title('Name'),
+      role: text('Role'),
+      company: text('Company'),
+      photo: picture('Photo of the person', { hint: 'Square, 400 × 400 pixels.' }),
+      logo: picture('Logo of the company'),
+      when: text('When', { hint: 'For example: March 2024' }),
+      stars: number('Stars', { hint: '1 to 5, only if the client gave this rating. 0 shows no stars.' }),
+    }),
     { title: 'name' },
   ),
 

@@ -1,25 +1,22 @@
 import { useLayoutEffect, type RefObject } from 'react'
-import { atPointer, maskAngle, onArc, TEASER } from './bow'
 import { CLOUDY_UNTIL, heroScroll } from './heroScroll'
 
 type Point = [x: number, y: number]
 type Quad = [topLeft: Point, topRight: Point, bottomRight: Point, bottomLeft: Point]
 
 /**
- * For each picture: its shape, where the four corners of the picture tube fall in it (0..1),
- * and the rainbow: height of its centre (0..1) and radius (in picture widths).
+ * For each picture: its shape and where the four corners of the picture tube fall in it (0..1).
  */
-const ART: Record<'wide' | 'tall', { ratio: number; bow: { y: number; r: number }; quad: Quad }> = {
-  wide: { ratio: 2, bow: { y: 0.93, r: 0.411 }, quad: [[0.41016, 0.52979], [0.52142, 0.52723], [0.52142, 0.70892], [0.41016, 0.70343]] },
-  tall: { ratio: 0.5, bow: { y: 0.8, r: 0.484 }, quad: [[0.25886, 0.61796], [0.55797, 0.61593], [0.55797, 0.73882], [0.25886, 0.73446]] },
+const ART: Record<'wide' | 'tall', { ratio: number; quad: Quad }> = {
+  wide: { ratio: 2, quad: [[0.41016, 0.52979], [0.52142, 0.52723], [0.52142, 0.70892], [0.41016, 0.70343]] },
+  tall: { ratio: 0.5, quad: [[0.25886, 0.61796], [0.55797, 0.61593], [0.55797, 0.73882], [0.25886, 0.73446]] },
 }
 const FILM_RATIO = 16 / 9
 /** The film sits just behind the set, a little larger than the tube. */
 const FILM_GROW = 1.05
-/** How far the clouds are parted before scrolling, and how much further drawing the whole rainbow parts them. Same start in hero.css. */
+/** How far the clouds are parted before scrolling. Same start in hero.css. */
 const PARTED = { wide: 0.3, tall: 0.5 }
-const PARTED_BY_DRAWING = 0.08
-/** Milliseconds in which the rainbow covers most of the way to the pointer. */
+/** Milliseconds in which the clouds cover most of the way to where the pointer sends them. */
 const FOLLOW = 260
 
 /** Smoothstep of `t` between `a` and `b`. */
@@ -45,8 +42,8 @@ function lay(w: number, h: number, [a, b, c, d]: Quad) {
 }
 
 /**
- * The hero opens on half-parted clouds with a small rainbow that the pointer or a swipe draws across the sky.
- * Scrolling parts the clouds, completes and grows the rainbow and raises the hill; then it moves the camera into the television until the film fills the screen.
+ * The hero opens on half-parted clouds. Scrolling clears them and raises the hill; then it moves the camera
+ * into the television until the film fills the screen.
  * Writes styles directly so scrolling never re-renders React. `still` (reduced motion) is a one-screen hero.
  */
 export function useHeroCamera(ref: RefObject<HTMLElement | null>, still: boolean) {
@@ -56,18 +53,13 @@ export function useHeroCamera(ref: RefObject<HTMLElement | null>, still: boolean
     const stage = find('.stage'), back = find('.back'), front = find('.front')
     const film = find('.film'), inner = find('.film-in'), bar = find('.filmbar')
     const copy = find('.copy'), hint = find('.hint'), shade = find('.shade')
-    const clouds = find('.clouds'), bow = find('.bow'), arc = find('.arc'), spark = find('.spark')
-    const opening = find('.opening')
+    const clouds = find('.clouds'), opening = find('.opening')
     // Same query as the <source> and CSS switch, so geometry and picture always agree.
     const tall = window.matchMedia('(max-aspect-ratio: 9/10)')
 
     let vw = 0, vh = 0
     let quad: Quad, cx = 0, cy = 0, end = 1
     let last = ''
-    /** Rainbow in the opening: centre and radius on the screen; and the same for the photographed one it grows into. */
-    let bowX = 0, bowY = 0, bowR = 1, photoY = 0, photoR = 1
-    /** The spark at the pointer, 0..1 along the arc, where it is heading, and the furthest it has been. */
-    let at = 0, goal = TEASER, drawn = 0
     /** Pointer from the middle of the screen, -1..1, and its goal: the clouds lean away from it. */
     let lean = 0, leanGoal = 0
 
@@ -85,12 +77,6 @@ export function useHeroCamera(ref: RefObject<HTMLElement | null>, still: boolean
       cx = (a[0] + b[0] + c[0] + d[0]) / 4
       cy = (a[1] + b[1] + c[1] + d[1]) / 4
       end = Math.max(vw / Math.min(b[0] - a[0], c[0] - d[0]), vh / Math.min(d[1] - a[1], c[1] - b[1])) * 1.16
-      photoR = art.bow.r * w
-      photoY = top + art.bow.y * h
-      bowX = vw / 2
-      bowR = tall.matches ? Math.min(vw * 0.455, vh * 0.3) : Math.min(vw * 0.29, vh * 0.5)
-      bowY = tall.matches ? vh * 0.29 + bowR : Math.max(112, vh * 0.17) + bowR
-      arc.style.width = arc.style.height = `${bowR * 2.2}px`
       const vars = { '--cw': w, '--ch': h, '--cl': left, '--ox': cx - left, '--oy': cy - top }
       for (const [name, value] of Object.entries(vars)) stage.style.setProperty(name, `${value}px`)
       last = ''
@@ -99,35 +85,21 @@ export function useHeroCamera(ref: RefObject<HTMLElement | null>, still: boolean
     const draw = () => {
       if (!vw || !vh) return
       const { still, intro, camera: t } = heroScroll(hero)
-      const now = `${intro} ${t} ${at} ${lean}`
+      const now = `${intro} ${t} ${lean}`
       if (now === last) return
       last = now
 
-      const rest = (tall.matches ? PARTED.tall : PARTED.wide) + PARTED_BY_DRAWING * drawn
-      const parted = rest + (1 - rest) * ramp(intro, 0, 0.62)
+      const rest = tall.matches ? PARTED.tall : PARTED.wide
+      const parted = rest + (1 - rest) * ramp(intro, 0, 0.7)
       clouds.style.setProperty('--p', parted.toFixed(4))
       clouds.style.visibility = parted < 1 ? 'visible' : 'hidden'
       clouds.style.setProperty('--lean', lean.toFixed(4))
-      const shown = Math.max(drawn, ramp(intro, 0.04, 0.45))
-      const grown = ramp(intro, 0.08, 0.5)
-      arc.style.setProperty('--drawn', `${(maskAngle(shown) + (shown > 0.999 ? 16 : 0)).toFixed(2)}deg`)
-      arc.style.transform = `translate3d(${bowX - bowR * 1.1}px,${bowY + (photoY - bowY) * grown - bowR * 1.1}px,0) scale(${1 + (photoR / bowR - 1) * grown})`
-      // Hands over to the photographed rainbow, which stays behind the hill.
-      const photo = ramp(intro, 0.48, 0.62)
-      bow.style.opacity = `${photo}`
-      arc.style.opacity = `${1 - photo}`
-      arc.style.visibility = photo < 1 ? 'visible' : 'hidden'
-      const [sx, sy] = onArc(at)
-      spark.style.transform = `translate3d(${bowX + sx * bowR}px,${bowY + sy * bowR}px,0)`
-      // Fades towards the feet of the arc, where there is nothing left to draw.
-      spark.style.opacity = `${(1 - ramp(intro, 0, 0.08)) * ramp(at, 0.04, 0.12) * (1 - ramp(at, 0.86, 0.96))}`
-      const open = 1 - ramp(intro, 0.06, 0.34)
+      const open = 1 - ramp(intro, 0.06, 0.4)
       opening.style.opacity = `${open}`
       opening.style.transform = `translate3d(0,${(1 - open) * -48}px,0)`
       opening.style.visibility = open ? 'visible' : 'hidden'
-      hero.classList.toggle('drawn', drawn > 0.999)
       /** How far the hill still is below its place. */
-      const below = (1 - ramp(intro, 0.5, 1)) * vh * 0.62
+      const below = (1 - ramp(intro, 0.3, 1)) * vh * 0.62
       const arrived = ramp(intro, 0.78, 1)
 
       const z = ramp(t, 0.06, 0.74)
@@ -180,37 +152,26 @@ export function useHeroCamera(ref: RefObject<HTMLElement | null>, still: boolean
       })
     }
 
-    // The rainbow follows the pointer. The loop runs only until it has caught up.
+    // The clouds lean away from the pointer. The loop runs only until they have caught up.
     let following = 0, before = 0
     const follow = (time: number) => {
       const k = 1 - Math.exp(-Math.min(64, time - before) / FOLLOW)
       before = time
-      at += (goal - at) * k
       lean += (leanGoal - lean) * k
-      const there = Math.abs(goal - at) < 0.0006 && Math.abs(leanGoal - lean) < 0.002
-      if (there) at = goal
-      drawn = Math.max(drawn, at)
+      const there = Math.abs(leanGoal - lean) < 0.002
       draw()
       following = there ? 0 : requestAnimationFrame(follow)
     }
-    const start = () => {
+    const onPointer = (e: PointerEvent) => {
+      if (heroScroll(hero).intro > 0.3) return
+      leanGoal = (e.clientX / vw) * 2 - 1
       if (following) return
       before = performance.now()
       following = requestAnimationFrame(follow)
     }
-    const onPointer = (e: PointerEvent) => {
-      if (heroScroll(hero).intro > 0.3) return
-      goal = atPointer((e.clientX - bowX) / bowR)
-      leanGoal = (e.clientX / vw) * 2 - 1
-      start()
-    }
 
     refresh()
-    if (!still) {
-      start()
-      hero.addEventListener('pointermove', onPointer)
-      hero.addEventListener('pointerdown', onPointer)
-    }
+    if (!still) hero.addEventListener('pointermove', onPointer)
     film.style.visibility = 'visible'
     const resize = new ResizeObserver(refresh)
     resize.observe(stage)
@@ -226,7 +187,6 @@ export function useHeroCamera(ref: RefObject<HTMLElement | null>, still: boolean
       window.removeEventListener('scroll', onScroll)
       copy.removeEventListener('focusin', onFocus)
       hero.removeEventListener('pointermove', onPointer)
-      hero.removeEventListener('pointerdown', onPointer)
       cancelAnimationFrame(frame)
       cancelAnimationFrame(following)
     }
