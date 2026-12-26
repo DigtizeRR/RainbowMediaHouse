@@ -1,14 +1,16 @@
 *{box-sizing:border-box;min-width:0;margin:0}
 html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
 body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
-h1,h2,h3{font-weight:400;text-wrap:balance}
-h2{font:500 clamp(34px,5.2vw,76px)/1.02 var(--disp);letter-spacing:-.03em;max-width:16ch}
+h1,h2,h3{text-wrap:balance}
+/* every heading is the poster face, everything else is the body face */
+h1,h2,h3{font-family:var(--poster);font-weight:400;text-transform:uppercase;letter-spacing:-.005em}
+h2{font-size:clamp(42px,5.8vw,94px);line-height:1;max-width:18ch}
 a{color:inherit}ul,ol{list-style:none;padding:0}img,video{display:block}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 #main:focus{outline:0}
 main section:not(.hero){padding:clamp(72px,10vw,150px) var(--gut)}
 .skip{position:fixed;left:16px;top:-60px;z-index:50;background:var(--ink);color:var(--paper);padding:12px 18px}.skip:focus{top:16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1.5px solid currentColor;border-radius:99px;background:none;color:inherit;font:600 15px/1 Inter,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1.5px solid currentColor;border-radius:99px;background:none;color:inherit;font:600 15px/1 var(--body);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
 .btn.solid{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}.btn.solid:hover,footer .btn:hover,.cols .btn:hover{background:var(--white);border-color:var(--white);color:var(--ink)}
 

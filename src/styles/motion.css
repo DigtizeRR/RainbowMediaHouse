@@ -63,7 +63,7 @@
     .wall li{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
     .cta-row .arch{animation:grow-up linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
 
-    .progress{display:block;position:fixed;z-index:21;inset:0 0 auto;height:3px;transform-origin:0 0;background:linear-gradient(90deg,var(--red) 0 33.4%,var(--sun) 0 66.7%,var(--blue) 0);animation:grow linear both;animation-timeline:scroll(root)}
+    .progress{display:block;position:fixed;z-index:21;inset:0 0 auto;height:3px;transform-origin:0 0;background:linear-gradient(90deg,var(--logo1) 0 33.4%,var(--logo2) 0 66.7%,var(--logo3) 0);animation:grow linear both;animation-timeline:scroll(root)}
   }
 
   /* project pictures: the row is pinned and travels sideways as the page scrolls */

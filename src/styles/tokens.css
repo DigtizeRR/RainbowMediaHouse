@@ -4,14 +4,18 @@
 
   --ink:#16130F;
   --ink2:#5A5347;
-  --paper:#FBF8F2;
+  --paper:#fff;
   --white:#fff;
-  --sand:#EFE7D8;
+  --sand:#EEF1F5;
   --red:#C93C1E;
   --sun:#F2B11F;
   --blue:#2B47D0;
   --green:#1C7A52;
   --sky:#6C93C0;
+  /* the three stripes of the logo, sampled from it; every rainbow mark uses these */
+  --logo1:#EE3B5B;
+  --logo2:#F3A51D;
+  --logo3:#65C9FA;
   /* light of the drawn rainbow in the hero, outside to inside */
   --bow1:#FF2D55;
   --bow2:#FF8A1F;
@@ -21,8 +25,8 @@
   --bow6:#7A5CFF;
 
   /* hairlines on paper */
-  --line:#D9CFBD;
-  --line2:#CBBFA8;
+  --line:#DADEE5;
+  --line2:#C3C9D3;
   /* on ink (footer) */
   --night-text:#CFC6B4;
   --night-field:#8D8676;
@@ -30,7 +34,6 @@
 
   --gut:clamp(16px,4.4vw,64px);
   --poster:Anton,Impact,"Arial Narrow",sans-serif;
-  --disp:"Bricolage Grotesque",system-ui,sans-serif;
   --body:Inter,system-ui,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
 }

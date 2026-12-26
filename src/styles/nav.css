@@ -1,25 +1,26 @@
 /* Logo in the middle, links on both sides. */
-.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;min-height:100px;padding:10px var(--gut);color:var(--white);transition:transform .45s var(--ease),background .3s,color .3s,min-height .3s}
-/* frosted glass: white cloud and blue sky both pass behind it */
-.nav.cloud{color:var(--ink);background:color-mix(in srgb,var(--paper) 46%,transparent);backdrop-filter:blur(20px) saturate(1.4)}
-/* frosted glass over the page */
-.nav.bar{min-height:76px;background:color-mix(in srgb,var(--paper) 80%,transparent);backdrop-filter:blur(20px) saturate(1.5);color:var(--ink);box-shadow:0 1px color-mix(in srgb,var(--ink) 8%,transparent)}
-/* hidden while the film plays, unless keyboard focus is inside */
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;min-height:100px;padding:10px var(--gut);color:var(--white);transition:transform .45s var(--ease),color .3s,min-height .3s}
+/* no background: a soft glow keeps the links readable over whatever scrolls behind */
+.nav:is(.light,.dark){min-height:76px}
+.nav.light{color:var(--ink);text-shadow:0 0 3px var(--paper),0 0 14px var(--paper)}
+.nav:is(.cloud,.dark){text-shadow:0 0 3px color-mix(in srgb,var(--ink) 60%,transparent),0 1px 14px color-mix(in srgb,var(--ink) 80%,transparent)}.nav:is(.cloud,.dark) .logo-light{filter:drop-shadow(0 1px 6px color-mix(in srgb,var(--ink) 60%,transparent))}
+.nav:is(.cloud,.light,.dark) .btn:not(:hover){background:var(--paper);border-color:var(--paper);color:var(--ink);text-shadow:none}.nav.light .btn:not(:hover){border-color:var(--ink)}
+/* hidden while scrolling down and while the film plays, unless keyboard focus is inside */
 .nav.away:not(:has(:focus-visible)){transform:translateY(-110%)}
 /* the real logo: colour on light grounds, white on dark ones */
-.logo{position:absolute;left:50%;top:50%;translate:-50% -50%;display:grid}.logo img{grid-area:1/1;width:auto;height:76px;transition:height .3s,opacity .3s}.nav.bar .logo img{height:58px}
+.logo{position:absolute;left:50%;top:50%;translate:-50% -50%;display:grid}.logo img{grid-area:1/1;width:auto;height:76px;transition:height .3s,opacity .3s}.nav:is(.light,.dark) .logo img{height:58px}
 .logo-light,.on-dark .logo-ink{opacity:0}.on-dark .logo-light{opacity:1}
 #links{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:150px}#links div{display:flex;align-items:center;gap:34px}#links div:first-child{justify-content:end}#links .btn{margin-left:auto}
 #links a:not(.btn){text-decoration:none;font-weight:500;padding:12px 0;border-bottom:2px solid transparent}#links a:not(.btn):hover,#links [aria-current]{border-color:currentColor}
 /* a darker red over the clouds, where the plain one is too faint */
-.nav:not(.on-dark) #links [aria-current]{color:color-mix(in srgb,var(--red) 54%,var(--ink))}.nav:is(.bar,.open) #links [aria-current]{color:var(--red)}
+.nav:not(.on-dark) #links [aria-current]{color:color-mix(in srgb,var(--red) 54%,var(--ink))}.nav:is(.light,.open) #links [aria-current]{color:var(--red)}
 #menu{display:none}
 
 @media (max-width:980px){
-  .nav{min-height:78px}.nav.bar,.nav.open{min-height:70px}
-  .logo{position:static;translate:none}.nav .logo img,.nav.bar .logo img{height:58px}
+  .nav{min-height:78px}.nav:is(.light,.dark,.open){min-height:70px}
+  .logo{position:static;translate:none}.nav .logo img,.nav:is(.light,.dark) .logo img{height:58px}
   #menu{display:inline-flex;min-height:44px;margin-left:auto}
   #links{position:absolute;inset:100% 0 auto;display:none;background:var(--paper);color:var(--ink);padding:8px var(--gut) 24px}#links.open{display:block}#links div{flex-direction:column;align-items:stretch;gap:0}
-  #links a:not(.btn){font:500 28px/1.2 var(--disp);padding:14px 0;border-bottom:1px solid var(--line)}#links .btn{margin:20px 0 0}
-  .nav.open{background:var(--paper);backdrop-filter:none;color:var(--ink)}
+  #links a:not(.btn){font:500 28px/1.2 var(--body);padding:14px 0;border-bottom:1px solid var(--line)}#links .btn{margin:20px 0 0}
+  .nav.open{background:var(--paper);color:var(--ink)}
 }

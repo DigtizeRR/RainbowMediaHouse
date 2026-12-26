@@ -1,14 +1,13 @@
-/* The logo mark as a drawing. Each ground picks stripes that stand out on it. */
-.arch{--a1:var(--red);--a2:var(--sun);--a3:var(--sky);--a4:var(--sky);display:block;overflow:visible}
-.arch path:nth-of-type(1){stroke:var(--a1)}.arch path:nth-of-type(2){stroke:var(--a2)}.arch path:nth-of-type(3){stroke:var(--a3)}.arch circle{fill:var(--a4)}
-main[style*="--c:var(--sand)"] .arch{--a3:var(--blue);--a4:var(--blue)}
+/* The logo mark as a drawing, always in the colours of the logo. */
+.arch{display:block;overflow:visible}
+.arch path:nth-of-type(1){stroke:var(--logo1)}.arch path:nth-of-type(2){stroke:var(--logo2)}.arch path:nth-of-type(3){stroke:var(--logo3)}.arch circle{fill:var(--logo3)}
 
 /* top of an inner page */
 .mast{position:relative;isolation:isolate;overflow:clip;min-height:min(86svh,820px);padding:150px var(--gut) clamp(36px,4.4vw,64px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;background:var(--c);color:var(--t)}
 main[style*="--c:var(--sand)"] .mast,#case .top{background:linear-gradient(color-mix(in srgb,var(--paper) 52%,transparent) 55%,var(--paper)),url(../assets/hero/desk-sky.webp) 50% 0/cover}
 .mast>div{margin-top:auto}
 .mast h1{font-size:clamp(56px,11.4vw,200px);line-height:.96;max-width:9.5ch;text-shadow:none}
-.mast .lead,#case .lead{font:500 clamp(22px,2.5vw,38px)/1.18 var(--disp);max-width:26ch;margin-top:clamp(18px,2vw,30px);text-wrap:balance}
+.mast .lead,#case .lead{font:500 clamp(22px,2.5vw,38px)/1.18 var(--body);max-width:26ch;margin-top:clamp(18px,2vw,30px);text-wrap:balance}
 .mast .arch{position:absolute;z-index:-1;right:var(--gut);bottom:-2px;height:min(84%,700px)}
 .mast .btn{margin-top:32px}
 .mast time{display:block;margin-top:24px;font-weight:600}
@@ -35,7 +34,7 @@ main[style*="--c:var(--sand)"] .mast,#case .top{background:linear-gradient(color
 .stack li{position:sticky;top:calc(96px + var(--i)*20px);min-height:min(56svh,460px);padding:clamp(24px,4vw,60px);border-radius:clamp(14px,1.5vw,22px);display:flex;align-items:end}
 /* more solid than other glass: the cards lie on top of each other */
 #why .stack li{background:color-mix(in srgb,var(--white) 90%,var(--sky))}
-.stack p{font:500 clamp(24px,3.4vw,52px)/1.12 var(--disp);letter-spacing:-.02em;max-width:24ch}
+.stack p{font:500 clamp(24px,3.4vw,52px)/1.12 var(--body);letter-spacing:-.02em;max-width:24ch}
 #founder{display:grid;grid-template-columns:.85fr 1fr;gap:clamp(32px,6vw,100px);align-items:center}
 #founder h2{margin-bottom:32px}#founder p{font-size:19px;max-width:56ch}#founder p+p{margin-top:18px}#founder .sign{font:400 clamp(34px,3.4vw,52px)/1 var(--poster);text-transform:uppercase;margin-top:32px;color:var(--red)}
 .photo{overflow:hidden;border-radius:clamp(14px,1.5vw,22px);background:var(--sand)}.photo img{width:100%;height:100%;object-fit:cover}
@@ -43,7 +42,7 @@ main[style*="--c:var(--sand)"] .mast,#case .top{background:linear-gradient(color
 
 /* one service */
 .intro{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(40px,6vw,100px)}.intro h2{font-size:clamp(26px,2.4vw,36px);margin-bottom:20px}
-.large{font:500 clamp(24px,2.7vw,42px)/1.22 var(--disp);letter-spacing:-.02em}
+.large{font:500 clamp(24px,2.7vw,42px)/1.22 var(--body);letter-spacing:-.02em}
 .lines li{padding:14px 0;border-top:1px solid var(--line2);font-size:19px}
 .photos{margin:0 var(--gut);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(12px,1.5vw,22px)}.photos div{aspect-ratio:1;overflow:hidden;border-radius:clamp(14px,1.5vw,22px);background:var(--sand)}.photos div:only-child{aspect-ratio:16/9}.photos img{width:100%;height:100%;object-fit:cover}
 .index{margin-top:48px;border-bottom:1.5px solid var(--ink)}
@@ -81,11 +80,11 @@ main[style*="--c:var(--sand)"] .mast,#case .top{background:linear-gradient(color
 /* blog */
 .post{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,680px) minmax(0,1fr);padding:0 var(--gut) clamp(72px,10vw,150px)}
 .post>*{grid-column:2}.post-cover{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:clamp(14px,1.5vw,22px);margin-top:clamp(32px,4vw,64px)}
-.prose{margin-top:clamp(32px,4vw,56px);font-size:19px;line-height:1.65}.prose>*+*{margin-top:1.1em}.prose>p:first-child{font:500 clamp(21px,1.8vw,26px)/1.45 var(--disp)}
-.prose h2{font-size:clamp(28px,2.8vw,42px);line-height:1.1;margin-top:1.6em;max-width:none}.prose h3{font:500 24px/1.2 var(--disp);margin-top:1.5em}.prose h3+p{margin-top:.5em}
-.prose li{position:relative;padding-left:26px}.prose li+li{margin-top:.7em}.prose ul li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:50%;background:var(--sun)}.prose li:nth-child(3n+2)::before{background:var(--red)}.prose li:nth-child(3n)::before{background:var(--blue)}
+.prose{margin-top:clamp(32px,4vw,56px);font-size:19px;line-height:1.65}.prose>*+*{margin-top:1.1em}.prose>p:first-child{font:500 clamp(21px,1.8vw,26px)/1.45 var(--body)}
+.prose h2{font-size:clamp(28px,2.8vw,42px);line-height:1.1;margin-top:1.6em;max-width:none}.prose h3{font-size:26px;line-height:1.15;margin-top:1.5em}.prose h3+p{margin-top:.5em}
+.prose li{position:relative;padding-left:26px}.prose li+li{margin-top:.7em}.prose ul li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:50%;background:var(--logo2)}.prose li:nth-child(3n+2)::before{background:var(--logo1)}.prose li:nth-child(3n)::before{background:var(--logo3)}
 .prose ol{counter-reset:n}.prose ol li::before{counter-increment:n;content:counter(n) ".";position:absolute;left:0;font-weight:600}
-.prose blockquote{margin-inline:0;padding-left:24px;border-left:4px solid var(--red);font:500 24px/1.35 var(--disp)}.prose img{width:100%;height:auto;border-radius:14px}
+.prose blockquote{margin-inline:0;padding-left:24px;border-left:4px solid var(--red);font:500 24px/1.35 var(--body)}.prose img{width:100%;height:auto;border-radius:14px}
 
 /* picture that follows the pointer over a list */
 .peek{position:fixed;left:0;top:0;z-index:25;width:280px;height:210px;margin:-230px 0 0 24px;object-fit:cover;border-radius:14px;pointer-events:none;opacity:0;scale:.7;transform-origin:0 100%;transition:opacity .25s,scale .4s var(--ease),transform .18s ease-out}.peek.on{opacity:1;scale:1}

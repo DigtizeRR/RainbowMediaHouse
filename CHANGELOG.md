@@ -15,6 +15,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - The CMS runs on staging: https://staging.rainbowmediahouse.com/admin/. Edits show on the site at once and are backed up daily.
 
 ### Changed
+- Two font families on every page: Anton for headings and names, Inter for everything else. Bricolage Grotesque is gone.
+- The rainbow mark on inner pages and in the footer, the reading bar and the bullets in posts use the exact colours of the logo.
+- Page background is pure white instead of cream, with neutral grey lines.
+- Header is transparent everywhere, changes between white and dark text to suit the page behind it, and hides while scrolling down.
 - Faster, steadier loading: fonts load first, so titles no longer jump, and the film waits until the page is ready.
 - Current page is easier to read in the header over clouds, and a project or service page marks its section.
 - Service pages have their own search titles and shorter descriptions; post titles are no longer cut short by the site name.
@@ -27,7 +31,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Questions are glass cards.
 - Home opens on half-parted clouds with a line of text. Moving the mouse or swiping draws a rainbow across the sky; it is bright and passes in front of the clouds; scrolling grows it, then raises the hill with the television. Both texts are editable in the CMS (Home, Opening).
 - The sky picture no longer shows streaks at its lower edge, and the clouds have no visible cut line.
-- Header: logo in the middle, links on both sides, current page in red, frosted glass while scrolling.
+- Header: logo in the middle, links on both sides, current page in red.
 - Services are tall photo cards with frosted labels; on Home they drift in an endless row right after the film.
 - Calmer colours: glass cards for quotes and process, grey client logos, inner pages open on pale clouds.
 - The contact form sends its message directly instead of opening the visitor's mail app.

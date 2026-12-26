@@ -44,8 +44,8 @@ h1 span{display:block}h1 i{font-style:normal}
 /* inside the rainbow */
 .opening{position:absolute;left:var(--gut);right:var(--gut);top:51svh;translate:0 -50%;text-align:center;pointer-events:none}
 .line{max-width:9.5em;margin:auto;font:400 clamp(38px,min(5.6vw,10svh),104px)/1 var(--poster);text-transform:uppercase;text-wrap:balance;text-shadow:0 2px 34px rgba(18,38,74,.45)}
-.invite{margin-top:clamp(12px,2.4svh,24px);font:500 clamp(16px,1.4vw,21px)/1.3 var(--disp);text-wrap:balance;text-shadow:0 1px 14px rgba(18,38,74,.7);transition:opacity .8s}.drawn .invite{opacity:0}
-.copy p{margin-top:clamp(8px,1.6svh,18px);font:500 clamp(17px,1.6vw,23px)/1.3 var(--disp);text-wrap:balance;text-shadow:0 1px 14px rgba(18,38,74,.5)}
+.invite{margin-top:clamp(12px,2.4svh,24px);font:500 clamp(16px,1.4vw,21px)/1.3 var(--body);text-wrap:balance;text-shadow:0 1px 14px rgba(18,38,74,.7);transition:opacity .8s}.drawn .invite{opacity:0}
+.copy p{margin-top:clamp(8px,1.6svh,18px);font:500 clamp(17px,1.6vw,23px)/1.3 var(--body);text-wrap:balance;text-shadow:0 1px 14px rgba(18,38,74,.5)}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(12px,2.4svh,26px)}
 .hint{position:absolute;left:0;right:0;text-align:center;bottom:22px;font-weight:600;text-shadow:0 1px 8px rgba(0,20,0,.8)}
 .filmbar{position:absolute;right:var(--gut);bottom:28px;display:flex;gap:10px;opacity:0;visibility:hidden}

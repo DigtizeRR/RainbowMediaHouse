@@ -5,11 +5,11 @@ import { isDark, type Ground } from '../site/view'
 
 type Props = { site: Content['site']; path: string; ground: Ground }
 
-/** While the nav sits on the top of a page it takes that page's text colour and the matching logo. */
+/** The nav has no background: it takes the text colour and logo that suit the section behind it. */
 export function Nav({ site, path, ground }: Props) {
   const [open, setOpen] = useState(false)
   const menuRef = useRef<HTMLButtonElement>(null)
-  const mode = useNavMode(path === '/')
+  const [place, away] = useNavMode(path === '/').split(' ')
 
   useEffect(() => {
     if (!open) return
@@ -22,10 +22,9 @@ export function Nav({ site, path, ground }: Props) {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  const onGround = !mode && !open
-  const className = ['nav', !(open && mode === 'away') && mode, open && 'open', onGround && !isDark(ground.fg) && 'on-dark']
-    .filter(Boolean)
-    .join(' ')
+  const onGround = place === 'top' && !open
+  const onDark = place === 'cloud' || place === 'dark' || (onGround && !isDark(ground.fg))
+  const className = ['nav', open ? 'open' : place, !open && away, !open && onDark && 'on-dark'].filter(Boolean).join(' ')
 
   // Half of the links on each side of the logo.
   const half = Math.ceil(site.nav.length / 2)
