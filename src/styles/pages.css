@@ -2,7 +2,8 @@
 .mast,.hang{background:linear-gradient(color-mix(in srgb,var(--paper) 48%,transparent) 45%,var(--paper)),url(../assets/hero/desk-sky.webp) 50% 0/cover}
 .mast{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(120px,11.5vw,168px) var(--gut) clamp(28px,3.4vw,52px)}
 .mast h1{font-size:clamp(30px,3.8vw,76px);line-height:1.08;text-transform:uppercase;text-shadow:none;max-width:26ch}
-.mast .lead{font:500 clamp(17px,1.5vw,22px)/1.35 var(--disp);max-width:46ch;margin-top:14px;text-wrap:balance}
+article .mast h1{font-size:clamp(28px,2.9vw,52px);max-width:30ch}
+.mast .lead{font:500 clamp(17px,1.9vw,36px)/1.3 var(--disp);max-width:46ch;margin-top:14px;text-wrap:balance}
 .mast .btn{margin-top:28px}.mast time{margin-top:16px;font-weight:600;font-size:15px}
 .back{font-weight:600;font-size:15px;padding:10px 0}.mast .back{margin-bottom:10px}
 
@@ -85,7 +86,7 @@
 /* blog */
 .post{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,680px) minmax(0,1fr);padding:0 var(--gut) var(--pad)}
 .post>*{grid-column:2}.post-cover{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:clamp(14px,1.5vw,22px);margin-top:clamp(16px,2vw,32px)}
-.prose{margin-top:clamp(32px,4vw,56px);font-size:18px;line-height:1.65}.prose>*+*{margin-top:1.1em}.prose>p:first-child{font:500 clamp(21px,1.8vw,26px)/1.45 var(--disp)}
+.prose{margin-top:clamp(32px,4vw,56px);font-size:18px;line-height:1.65}.prose>*+*{margin-top:1.1em}.prose>p:first-child{font-size:20px}
 .prose h2{font-size:clamp(24px,2.2vw,32px);line-height:1.1;margin-top:1.6em;max-width:none}.prose h3{font:500 24px/1.2 var(--disp);margin-top:1.5em}.prose h3+p{margin-top:.5em}
 .prose li{position:relative;padding-left:26px}.prose li+li{margin-top:.7em}.prose ul li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:50%;background:var(--logo2)}.prose li:nth-child(3n+2)::before{background:var(--logo1)}.prose li:nth-child(3n)::before{background:var(--logo3)}
 .prose ol{counter-reset:n}.prose ol li::before{counter-increment:n;content:counter(n) ".";position:absolute;left:0;font-weight:600}

@@ -24,6 +24,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - About opens with a collage of pictures, and the client logos run in three rows.
 - Header turns into a compact pane of frosted glass once the page scrolls; buttons on clouds are glass too.
 - Footer: a card in a flower meadow under the sky instead of black. The contact form is on white.
+- The line under a page title is larger, as approved in the meeting. Blog posts have a smaller title and a lighter first paragraph.
 - Titles no longer break after every word when reduced motion is on.
 
 ### Removed
