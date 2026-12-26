@@ -6,24 +6,23 @@ import { ServiceCard } from './ServiceCard'
 
 type Props = { services: Service[]; page: Content['servicesPage'] }
 
-/** The main services as photo cards, filtered by discipline; then tools with the other services, and the discovery call. */
+/** The main services as photo cards, or every service of one discipline; then tools with the other services, and the discovery call. */
 export function Services({ services, page: { taglines, tools, ask } }: Props) {
   const [discipline, setDiscipline] = useState<Discipline | 'All'>('All')
   // Until somebody marks the main services, every service is one.
   const main = services.some((s) => s.main) ? services.filter((s) => s.main) : services
   const rest = services.filter((s) => !main.includes(s))
+  const shown = discipline === 'All' ? main : [...main, ...rest].filter((s) => s.discipline === discipline)
 
   return (
     <>
-      <section id="services" aria-label="Main services">
+      <section id="services" aria-label="Services">
         <Filters label="Filter services" options={DISCIPLINES} value={discipline} onChange={setDiscipline} />
         {discipline !== 'All' && <p className="tagline">{taglines[discipline]}</p>}
         <div className="sgrid" aria-live="polite">
-          {main
-            .filter((s) => discipline === 'All' || s.discipline === discipline)
-            .map((s) => (
-              <ServiceCard key={s.slug} service={s} />
-            ))}
+          {shown.map((s) => (
+            <ServiceCard key={s.slug} service={s} />
+          ))}
         </div>
       </section>
       {tools.items.length + rest.length > 0 && (

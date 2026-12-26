@@ -20,7 +20,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Testimonials show the client's logo and the person, with a photo or initial, and can show a role, date and stars.
 - Work: all projects travel along a string on clips, and the filter changes which ones hang there. A three-column grid below can be switched on in the CMS.
 - Project pages: one column on light grey with a large top picture, overview, wide pictures and pairs.
-- Services: six main services as cards, then "Explore other tools and services" with hosting, e-commerce, SEO and the remaining services.
+- Services: six main services as smaller cards that fit one screen, all services of a discipline when filtered, then "Explore other tools and services" with hosting, e-commerce, SEO and the remaining services.
 - About opens with a collage of pictures, and the client logos run in three rows.
 - Header turns into a compact pane of frosted glass once the page scrolls; buttons on clouds are glass too.
 - Footer: a card in a flower meadow under the sky instead of black. The contact form is on white.

@@ -156,7 +156,7 @@ export const schema = {
       name: title('Name'),
       slug: slug({ hint: 'The page is /services/address/. Changing it breaks old links.' }),
       discipline: choice('Discipline', DISCIPLINES),
-      main: toggle('Main service', { hint: 'On: a photo card at the top of the Services page. Off: a line under “Explore other tools and services”.' }),
+      main: toggle('Main service', { hint: 'On: a photo card at the top of the Services page. Off: a line under “Explore other tools and services”, and a card when visitors filter by its discipline.' }),
       text: para('Short text'),
       picture: picture('Photo on the service page', { hint: 'A square photo fits best. Shown next to the card photo below.' }),
       tall: picture('Photo for the card', { hint: 'Shown as a tall card with white text on it. Without it, the photo above is used.' }),
