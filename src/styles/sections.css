@@ -17,11 +17,9 @@
 
 /* the same cards as an endless row */
 #services{overflow:clip}.drift{margin:0 calc(var(--gut)*-1)}
-.drift ul:first-child{display:flex;overflow-x:auto;scrollbar-width:none}.drift ul::-webkit-scrollbar{display:none}
-.drift ul:first-child>li{flex:none;width:clamp(258px,24vw,360px);padding:4px 16px 4px 0}
-.drift>.btn{display:flex;margin:20px var(--gut) 0 auto;min-height:44px}
-/* drifting is off, so there is nothing to pause */
-@media (prefers-reduced-motion:reduce){.drift>.btn{display:none}}
+.drift>ul{display:flex;overflow-x:auto;scrollbar-width:none}.drift ul::-webkit-scrollbar{display:none}
+.drift>ul>li{flex:none;width:clamp(258px,24vw,360px);padding:4px 16px 4px 0}
+@media (hover:hover) and (pointer:fine){.drift ul,.drift a{cursor:grab;user-select:none}.drift .held,.drift .held a{cursor:grabbing}}
 
 /* work */
 .row{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:end;margin-bottom:44px}
