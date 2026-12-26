@@ -56,7 +56,7 @@ export function useHeroCamera(ref: RefObject<HTMLElement | null>, still: boolean
     const stage = find('.stage'), back = find('.back'), front = find('.front')
     const film = find('.film'), inner = find('.film-in'), bar = find('.filmbar')
     const copy = find('.copy'), hint = find('.hint'), shade = find('.shade')
-    const clouds = find('.clouds'), bow = find('.bow'), spark = find('.spark')
+    const clouds = find('.clouds'), bow = find('.bow'), arc = find('.arc'), spark = find('.spark')
     const opening = find('.opening')
     // Same query as the <source> and CSS switch, so geometry and picture always agree.
     const tall = window.matchMedia('(max-aspect-ratio: 9/10)')
@@ -64,8 +64,8 @@ export function useHeroCamera(ref: RefObject<HTMLElement | null>, still: boolean
     let vw = 0, vh = 0
     let quad: Quad, cx = 0, cy = 0, end = 1
     let last = ''
-    /** Rainbow in the opening: centre and radius on the screen, size and shift against its place in the picture. */
-    let bowX = 0, bowY = 0, bowR = 1, bowScale = 1, bowShift = 0
+    /** Rainbow in the opening: centre and radius on the screen; and the same for the photographed one it grows into. */
+    let bowX = 0, bowY = 0, bowR = 1, photoY = 0, photoR = 1
     /** The spark at the pointer, 0..1 along the arc, where it is heading, and the furthest it has been. */
     let at = 0, goal = TEASER, drawn = 0
     /** Pointer from the middle of the screen, -1..1, and its goal: the clouds lean away from it. */
@@ -85,14 +85,12 @@ export function useHeroCamera(ref: RefObject<HTMLElement | null>, still: boolean
       cx = (a[0] + b[0] + c[0] + d[0]) / 4
       cy = (a[1] + b[1] + c[1] + d[1]) / 4
       end = Math.max(vw / Math.min(b[0] - a[0], c[0] - d[0]), vh / Math.min(d[1] - a[1], c[1] - b[1])) * 1.16
-      const r = art.bow.r * w
+      photoR = art.bow.r * w
+      photoY = top + art.bow.y * h
       bowX = vw / 2
-      bowR = tall.matches ? Math.min(vw * 0.42, vh * 0.3) : Math.min(vw * 0.29, vh * 0.5)
+      bowR = tall.matches ? Math.min(vw * 0.455, vh * 0.3) : Math.min(vw * 0.29, vh * 0.5)
       bowY = tall.matches ? vh * 0.29 + bowR : Math.max(112, vh * 0.17) + bowR
-      bowScale = bowR / r
-      bowShift = bowY - (top + art.bow.y * h)
-      bow.style.transformOrigin = `50% ${art.bow.y * 100}%`
-      stage.style.setProperty('--bow-y', `${art.bow.y * 100}%`)
+      arc.style.width = arc.style.height = `${bowR * 2.2}px`
       const vars = { '--cw': w, '--ch': h, '--cl': left, '--ox': cx - left, '--oy': cy - top }
       for (const [name, value] of Object.entries(vars)) stage.style.setProperty(name, `${value}px`)
       last = ''
@@ -111,13 +109,14 @@ export function useHeroCamera(ref: RefObject<HTMLElement | null>, still: boolean
       clouds.style.visibility = parted < 1 ? 'visible' : 'hidden'
       clouds.style.setProperty('--lean', lean.toFixed(4))
       const shown = Math.max(drawn, ramp(intro, 0.04, 0.45))
-      const small = 1 - ramp(intro, 0.08, 0.6)
-      bow.classList.toggle('whole', shown > 0.999 && !small)
-      bow.style.setProperty('--small', small.toFixed(4))
-      bow.style.setProperty('--drawn', `${(maskAngle(shown) + (shown > 0.999 ? 16 : 0)).toFixed(2)}deg`)
-      // Stronger colour while it is small; the photograph's own light once it is behind the hill.
-      bow.style.filter = small ? `brightness(${1 + 1.1 * small}) saturate(${1 + 0.9 * small})` : ''
-      bow.style.transform = small ? `translate3d(0,${bowShift * small}px,0) scale(${1 + (bowScale - 1) * small})` : ''
+      const grown = ramp(intro, 0.08, 0.5)
+      arc.style.setProperty('--drawn', `${(maskAngle(shown) + (shown > 0.999 ? 16 : 0)).toFixed(2)}deg`)
+      arc.style.transform = `translate3d(${bowX - bowR * 1.1}px,${bowY + (photoY - bowY) * grown - bowR * 1.1}px,0) scale(${1 + (photoR / bowR - 1) * grown})`
+      // Hands over to the photographed rainbow, which stays behind the hill.
+      const photo = ramp(intro, 0.48, 0.62)
+      bow.style.opacity = `${photo}`
+      arc.style.opacity = `${1 - photo}`
+      arc.style.visibility = photo < 1 ? 'visible' : 'hidden'
       const [sx, sy] = onArc(at)
       spark.style.transform = `translate3d(${bowX + sx * bowR}px,${bowY + sy * bowR}px,0)`
       // Fades towards the feet of the arc, where there is nothing left to draw.

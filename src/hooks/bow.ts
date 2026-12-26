@@ -16,7 +16,7 @@ export function onArc(at: number): [x: number, y: number] {
 
 /** The part of the arc above a horizontal position `x`, in radii from the centre. Past the right end is all of it. */
 export function atPointer(x: number) {
-  if (x >= 0.96) return 1
+  if (x >= 0.9) return 1
   const angle = (Math.acos(-Math.max(-1, x)) * 180) / Math.PI
   return (angle - FROM) / SPAN
 }

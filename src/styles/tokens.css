@@ -12,6 +12,13 @@
   --blue:#2B47D0;
   --green:#1C7A52;
   --sky:#6C93C0;
+  /* light of the drawn rainbow in the hero, outside to inside */
+  --bow1:#FF2D55;
+  --bow2:#FF8A1F;
+  --bow3:#FFE03A;
+  --bow4:#3DDC84;
+  --bow5:#38BDFF;
+  --bow6:#7A5CFF;
 
   /* hairlines on paper */
   --line:#D9CFBD;

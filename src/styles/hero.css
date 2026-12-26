@@ -1,4 +1,4 @@
-/* Layers, back to front: photographed sky, rainbow light, the film, glass reflection, television and grass, clouds.
+/* Layers, back to front: photographed sky, rainbow light, the film, glass reflection, television and grass, clouds, drawn rainbow.
    Scrolling first parts the clouds (1.5 screens), then moves into the film. Values below are the start; useHeroCamera takes over.
    The picture box (.cam) keeps the shape of the artwork; useHeroCamera scales it about the picture tube on scroll. */
 .hero{height:490vh;height:490svh;background:var(--sky)}
@@ -8,9 +8,11 @@
 .cam img{position:absolute;width:100%;height:100%}
 .sky{position:absolute;inset:-6%;animation:drift 80s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate3d(-2.6%,0,0) scale(1.005)}to{transform:translate3d(2.6%,-.6%,0) scale(1.03)}}
-.bow{--drawn:0deg;--small:1;position:absolute;inset:0;mix-blend-mode:screen}
-/* drawn from the left foot: the first mask turns about the centre of the arc; the second hides the sides of the picture while it is small */
-.bow:not(.whole){mask:conic-gradient(from 258deg at 50% var(--bow-y,93%),#000 calc(var(--drawn) - 16deg),transparent var(--drawn)),linear-gradient(90deg,transparent,#000 calc(var(--small)*9%) calc(100% - var(--small)*9%),transparent);mask-composite:intersect}
+.bow{position:absolute;inset:0;mix-blend-mode:screen}
+.cloudy .bow{opacity:0}
+/* The rainbow the visitor draws, in front of the clouds. Solid colour: added light would vanish on white.
+   Edges and colours let a little sky through, so it reads as light. The box is 2.2 radii wide, so the middle of the band is at 90.9%. Drawn from the left foot; the second mask softens the feet. */
+.arc{--drawn:0deg;position:absolute;left:0;top:0;pointer-events:none;background:radial-gradient(closest-side,transparent 68%,rgb(255 255 255/.28) 84%,color-mix(in srgb,var(--bow6) 70%,transparent) 86.6%,color-mix(in srgb,var(--bow5) 84%,transparent) 88.6%,color-mix(in srgb,var(--bow4) 84%,transparent) 90.2%,color-mix(in srgb,var(--bow3) 90%,transparent) 91.8%,color-mix(in srgb,var(--bow2) 88%,transparent) 93.4%,color-mix(in srgb,var(--bow1) 80%,transparent) 95%,transparent 98.5%);mask:conic-gradient(from 258deg,#000 calc(var(--drawn) - 16deg),transparent var(--drawn)),linear-gradient(#000 48%,transparent 60%);mask-composite:intersect}
 .spark{position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;opacity:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(closest-side,rgb(255 255 255/.95),rgb(255 255 255/.4) 16%,rgb(255 255 255/.12) 45%,transparent);animation:glow 2.4s ease-in-out infinite alternate}
 @keyframes glow{from{scale:.75}to{scale:1.15}}
 .front{pointer-events:none;transform:translateY(62svh)}
@@ -23,8 +25,8 @@
 /* each half reaches at most a quarter of the picture past the middle */
 .clouds .left{transform:translateX(calc(var(--p)*(-28% - 50vw) - var(--lean)*1.1vw)) scale(calc(1 + var(--p)*.45));transform-origin:75% 50%}
 .clouds .right{transform:translateX(calc(var(--p)*(28% + 50vw) - var(--lean)*1.8vw)) scale(calc(1 + var(--p)*.45));transform-origin:25% 50%}
-.hero.still :is(.clouds,.opening,.spark){display:none}.hero:not(.still) .stage{touch-action:pan-y pinch-zoom}.cloudy .hint{color:var(--ink);text-shadow:none}
-@media (scripting:none){.clouds,.opening{display:none}.front{transform:none}.bow:not(.whole){mask:none}.hero .copy{opacity:1}}
+.hero.still :is(.clouds,.arc,.opening,.spark){display:none}.hero:not(.still) .stage{touch-action:pan-y pinch-zoom}.cloudy .hint{color:var(--ink);text-shadow:none}
+@media (scripting:none){.clouds,.arc,.opening{display:none}.front{transform:none}.cloudy .bow{opacity:1}.hero .copy{opacity:1}}
 /* glass buttons over the picture */
 .stage .btn:not(.solid){background:rgb(255 255 255/.16);border-color:rgb(255 255 255/.55);backdrop-filter:blur(14px)}.stage .btn:not(.solid):hover{background:var(--paper);border-color:var(--paper)}
 /* the foreground pictures are laid out larger than shown, so they stay sharp while the camera moves in */
