@@ -36,6 +36,7 @@
   --pad:clamp(36px,4.6vw,70px);
   --gut:clamp(16px,4.4vw,64px);
   --poster:Anton,Impact,"Arial Narrow",sans-serif;
+  --disp:"Bricolage Grotesque",system-ui,sans-serif;
   --body:Inter,system-ui,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
