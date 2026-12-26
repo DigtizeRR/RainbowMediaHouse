@@ -21,14 +21,6 @@
     "filmLabel": "Rainbow Media House showreel",
     "sceneLabel": "A vintage television playing our showreel, on top of a grassy hill covered in pink, blue and orange wildflowers, framed by a rainbow and white clouds"
   },
-  "studio": {
-    "statement": "We sprinkle creativity and magic in your brand’s journey through branding, design, content, and strategy.",
-    "small": "We’re not afraid to push boundaries and take risks. Let’s create some magic together!",
-    "button": {
-      "label": "About the studio",
-      "href": "/about/"
-    }
-  },
   "services": {
     "heading": "Three colours. One brand.",
     "button": "See all services",

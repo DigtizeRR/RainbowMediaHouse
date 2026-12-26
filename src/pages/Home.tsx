@@ -1,17 +1,15 @@
 import { Clients } from '../components/Clients'
 import { Hero } from '../components/hero/Hero'
 import { PostCards } from '../components/PostCards'
-import { Say } from '../components/Say'
 import { ServiceRail } from '../components/ServiceRail'
 import { Testimonials } from '../components/Testimonials'
 import { WorkCard } from '../components/WorkCard'
 import type { PropsOf } from '../site/view'
 
 export function Home({ home, services, work, posts, read, clients, testimonials }: PropsOf<'home'>) {
-  const { hero, studio } = home
   return (
     <>
-      <Hero hero={hero} />
+      <Hero hero={home.hero} />
       <section id="services" aria-labelledby="hs">
         <div className="row">
           <h2 id="hs">{home.services.heading}</h2>
@@ -21,14 +19,6 @@ export function Home({ home, services, work, posts, read, clients, testimonials 
         </div>
         <ServiceRail services={services} />
       </section>
-      <Say text={studio.statement}>
-        <div className="aside">
-          <p>{studio.small}</p>
-          <a className="btn" href={studio.button.href}>
-            {studio.button.label}
-          </a>
-        </div>
-      </Say>
       <section id="work" aria-labelledby="hk">
         <div className="row">
           <h2 id="hk">{home.work.heading}</h2>

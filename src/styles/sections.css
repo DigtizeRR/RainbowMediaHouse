@@ -1,7 +1,6 @@
 /* statement */
 .lit{text-transform:none;font:500 clamp(30px,4.9vw,74px)/1.08 var(--body);letter-spacing:-.03em;max-width:20ch}
 .label{text-transform:none;font:600 16px/1.4 var(--body);letter-spacing:0;margin-bottom:24px}
-.aside{max-width:42ch;margin:32px 0 0 auto;font-size:18px}.aside .btn{margin-top:24px}
 .night{background:var(--ink);color:var(--paper)}
 
 /* tall photo card: name on top, frosted glass with pills below */

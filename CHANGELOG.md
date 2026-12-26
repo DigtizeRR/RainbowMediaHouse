@@ -15,6 +15,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - The CMS runs on staging: https://staging.rainbowmediahouse.com/admin/. Edits show on the site at once and are backed up daily.
 
 ### Changed
+- Home page no longer has the "We sprinkle creativity" statement, and its fields are gone from the CMS.
 - Services row on the home page can be dragged with the mouse, in both directions. Its Pause button is gone; the row stops while the pointer is on it.
 - Two font families on every page: Anton for headings and names, Inter for everything else. Bricolage Grotesque is gone.
 - The rainbow mark on inner pages and in the footer, the reading bar and the bullets in posts use the exact colours of the logo.

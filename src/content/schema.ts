@@ -58,7 +58,6 @@ export const schema = {
       filmLabel: title('Film description for screen readers'),
       sceneLabel: title('Picture description for screen readers'),
     }),
-    studio: group('Statement', { statement: para('Statement'), small: para('Small text'), button: button('Button') }),
     services: group('Services', { heading: heading('Services'), button: title('Button text'), featured: refs('Shown on Home', 'services') }),
     work: group('Work', { heading: heading('Work'), button: title('Button text'), featured: refs('Shown on Home', 'projects') }),
     clientsHeading: heading('Clients'),
