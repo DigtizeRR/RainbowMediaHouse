@@ -61,7 +61,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Mobile AI Lab: tiles are a swipe rail instead of three stacked cards.
 
 ### Changed
-- Half the empty space between sections, on every page.
 - Studio section: top rule with label and `04` index, disciplines underlined in rainbow colours, five-band arc drawn on scroll (desktop), ink pill CTA. Label no longer floats mid-height.
 
 ### Fixed
