@@ -32,6 +32,8 @@
   --night-field:#8D8676;
   --night-line:#4A4438;
 
+  /* space above and below a section; two neighbours add up */
+  --pad:clamp(36px,4.6vw,70px);
   --gut:clamp(16px,4.4vw,64px);
   --poster:Anton,Impact,"Arial Narrow",sans-serif;
   --body:Inter,system-ui,sans-serif;

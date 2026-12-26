@@ -15,6 +15,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - The CMS runs on staging: https://staging.rainbowmediahouse.com/admin/. Edits show on the site at once and are backed up daily.
 
 ### Changed
+- Half the empty space between sections, on every page.
 - More space between the client logos on the home page.
 - Home page no longer has the "We sprinkle creativity" statement, and its fields are gone from the CMS.
 - Services row on the home page can be dragged with the mouse, in both directions. Its Pause button is gone; the row stops while the pointer is on it.
@@ -60,6 +61,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Mobile AI Lab: tiles are a swipe rail instead of three stacked cards.
 
 ### Changed
+- Half the empty space between sections, on every page.
 - Studio section: top rule with label and `04` index, disciplines underlined in rainbow colours, five-band arc drawn on scroll (desktop), ink pill CTA. Label no longer floats mid-height.
 
 ### Fixed
