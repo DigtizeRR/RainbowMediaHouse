@@ -65,7 +65,7 @@ article .mast h1{font-size:clamp(28px,2.9vw,52px);max-width:30ch}
 
 /* one project: one column on light grey */
 #case{--in:max(var(--gut),(100vw - 1180px)/2);background:var(--mist);padding:92px 0 clamp(40px,5vw,72px)}
-#case>*{margin-inline:var(--in)}
+#case>*{margin-inline:calc(var(--in) + clamp(0px,(100vw - 860px)*.12,50px))}#case>.banner{margin-inline:var(--in)}
 .banner{position:relative;isolation:isolate;overflow:hidden;height:min(84svh,58vw,700px);min-height:400px;border-radius:clamp(16px,1.7vw,26px);color:var(--white);display:flex;align-items:end}
 .banner img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
 .banner::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 40%,rgb(22 19 15/.72))}
@@ -79,7 +79,7 @@ article .mast h1{font-size:clamp(28px,2.9vw,52px);max-width:30ch}
 .two p,.two ul{font-size:17px;max-width:58ch}.two li{padding:10px 0;border-top:1px solid var(--line2)}.two li:first-child{border:0;padding-top:0}
 .broad,.pair>div{overflow:hidden;border-radius:clamp(14px,1.5vw,22px);background:var(--white)}.broad{aspect-ratio:15/8}.broad img,.pair img{width:100%;height:100%;object-fit:cover}
 .pair{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(10px,1.2vw,18px)}.pair>div{aspect-ratio:1}.pair>div:only-child{grid-column:1/-1;aspect-ratio:15/8}
-.pair+.broad,.broad+.pair,.chapter+.chapter,.broad+.chapter,.pair+.chapter,.chapter .broad{margin-top:clamp(10px,1.2vw,18px)}
+.pair+.broad,.broad+.pair,.chapter+.chapter,.broad+.chapter,.pair+.chapter,.chapter .broad{margin-top:clamp(10px,1.2vw,18px)}:is(.chapter,.broad,.pair)+.next{margin-top:clamp(36px,4.4vw,64px)}
 .next{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 14px 14px clamp(20px,2.4vw,34px);border-radius:22px;background:var(--white);text-decoration:none;font-size:14px;color:var(--ink2)}.next b{display:block;margin-top:4px;font:600 clamp(22px,2.6vw,38px)/1.1 var(--disp);letter-spacing:-.025em;color:var(--ink)}
 .thumb{flex:none;width:clamp(88px,13vw,180px);aspect-ratio:4/3;overflow:hidden;border-radius:12px}.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}.next:hover .thumb img{transform:scale(1.06)}
 

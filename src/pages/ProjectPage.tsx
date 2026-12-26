@@ -24,7 +24,10 @@ function Wide({ picture }: { picture: Picture }) {
   )
 }
 
-/** Text and pictures take turns: overview, wide picture, story, pairs with wide pictures between them, what was delivered. */
+/**
+ * Text and pictures take turns: overview, wide picture, story, pairs with wide pictures between them, what was delivered.
+ * Without a story, what was delivered takes its place, so that the pictures do not follow each other without a break.
+ */
 export function ProjectPage({ project, detail, next }: PropsOf<'project'>) {
   const { name, slug, lead, cover, banner, facts, parts, delivered, wide, gallery } = project
   const top = banner.src ? banner : cover
@@ -36,6 +39,17 @@ export function ProjectPage({ project, detail, next }: PropsOf<'project'>) {
     const left = gallery.length - i
     pairs.push(gallery.slice(i, (i += left === 3 ? 3 : 2)))
   }
+
+  const done = delivered.length > 0 && (
+    <section className="two">
+      <h2>{detail.delivered}</h2>
+      <ul>
+        {delivered.map((d) => (
+          <li key={d}>{d}</li>
+        ))}
+      </ul>
+    </section>
+  )
 
   return (
     <article id="case">
@@ -68,6 +82,7 @@ export function ProjectPage({ project, detail, next }: PropsOf<'project'>) {
       </section>
       {opener && <Wide picture={opener} />}
       {pairs.length > 0 && !opener && <Pair pictures={pairs.shift()!} />}
+      {!story.length && done}
       {story.map((p, i) => (
         <div key={p.heading} className="chapter">
           <section className="two">
@@ -86,16 +101,7 @@ export function ProjectPage({ project, detail, next }: PropsOf<'project'>) {
       {between.slice(pairs.length).map((p) => (
         <Wide key={p.src} picture={p} />
       ))}
-      {delivered.length > 0 && (
-        <section className="two">
-          <h2>{detail.delivered}</h2>
-          <ul>
-            {delivered.map((d) => (
-              <li key={d}>{d}</li>
-            ))}
-          </ul>
-        </section>
-      )}
+      {story.length > 0 && done}
       {next.slug !== slug && (
         <a className="next" href={`/work/${next.slug}/`} data-cur="Next">
           <span>
