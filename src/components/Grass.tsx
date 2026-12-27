@@ -16,27 +16,13 @@ uniform float shift;    // sideways shift of the picture
 uniform float time;
 out vec4 color;
 
-float hash(vec2 p) {
-  p = fract(p * vec2(.1031, .1030));
-  p += dot(p, p.yx + 33.33);
-  return fract((p.x + p.y) * p.x);
-}
-float noise(vec2 p) {
-  vec2 i = floor(p), f = fract(p);
-  f = f * f * (3. - 2. * f);
-  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y);
-}
-
-/** How far the plants at p lean, and how strong the gust there is. */
-vec2 wind(vec2 p) {
-  // Nearer plants are larger, so the same gust looks wider lower down.
-  float gust = smoothstep(.3, .8, noise(vec2(p.x * 1.1 - time * .62, p.y * .7 + time * .05) + 50.));
-  float ripple = noise(vec2(p.x * 4.5 - time * 1.7, p.y * 1.6) + 90.) - .5;
-  // Stems: narrow across, long upwards. Each has its own rhythm.
-  vec2 stem = vec2(p.x * 26., p.y * 2.6) + 200.;
-  float own = noise(stem);
-  float sway = sin(time * (1.7 + 1.1 * own) + own * 12.);
-  return vec2(gust * .75 + ripple * (.25 + .5 * gust) + sway * (.1 + .22 * gust), gust);
+/** How far the plants at p lean. Only smooth waves of one fixed speed each: plants side by side never drift apart, however long the page is open. */
+float wind(vec2 p) {
+  float gust = .5 + .5 * sin(p.x * 1.4 - time * .7 + .9 * sin(p.x * .6 - time * .19 + p.y * 1.8));
+  float ripple = sin(p.x * 3.7 - time * 1.25 + p.y * 2.2 + .8 * sin(p.x * 1.9 + p.y * 3.));
+  // Neighbouring stems follow one another a moment later.
+  float sway = sin(time * 1.8 - p.x * 3. + 2.2 * sin(p.x * 7.3 + p.y * 2.4) + 1.2 * sin(p.x * 12.1 - p.y * 3.1));
+  return gust * .8 + ripple * (.12 + .16 * gust) + sway * (.1 + .16 * gust);
 }
 
 void main() {
@@ -44,13 +30,13 @@ void main() {
   p.x -= shift;
   // Free tips at the top move most; lower down the plants hold each other.
   float free = mix(.3, 1., pow(clamp(1. - p.y, 0., 1.), 1.6));
-  vec2 w = wind(p);
-  float lean = w.x * free;
-  vec2 from = p - vec2(lean * .03, abs(lean) * lean * .007);
+  float w = wind(p);
+  float lean = w * free;
+  vec2 from = p - vec2(lean * .038, abs(lean) * lean * .007);
   float ratio = float(textureSize(meadow, 0).x) / float(textureSize(meadow, 0).y);
   vec4 c = texture(meadow, vec2(from.x / ratio + .5, from.y));
   // Bent leaves catch the light.
-  c.rgb *= 1. + (w.x - .3) * .13;
+  c.rgb *= 1. + (w - .4) * .1;
   // The top of the picture is empty sky; blurred copies of the picture are not.
   color = c * smoothstep(.03, .06, from.y);
 }`
@@ -94,7 +80,7 @@ function createWind(host: HTMLElement, picture: HTMLImageElement, near: boolean)
   const time = at('time')
 
   const resize = () => {
-    const density = Math.min(2, window.devicePixelRatio)
+    const density = Math.min(1.5, window.devicePixelRatio)
     const row = host.clientHeight
     canvas.width = Math.round(host.clientWidth * density)
     canvas.height = Math.round(canvas.clientHeight * density)
@@ -139,9 +125,14 @@ export function Grass({ near = false }: { near?: boolean }) {
     let visible = false
     let wind: Wind | null = null
     let picture: HTMLImageElement | null = null
+    let clock = 0
+    let before = 0
     const step = (now: number) => {
       frame = requestAnimationFrame(step)
-      wind!.draw(now)
+      // After a late frame or a pause the grass goes on from where it was, without a jump.
+      clock += Math.min(now - before, 34)
+      before = now
+      wind!.draw(clock)
     }
     const run = () => {
       cancelAnimationFrame(frame)
