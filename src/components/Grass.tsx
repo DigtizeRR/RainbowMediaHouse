@@ -6,38 +6,53 @@ const VERTEX = `#version 300 es
 in vec2 corner;
 void main() { gl_Position = vec4(corner, 0, 1); }`
 
-/** Lengths are in heights of one row of grass. Roots stay, tips bend, and gusts travel from left to right. */
+/** Lengths are in heights of the picture. The photograph stays whole; each stem in it sways on its own, and gusts travel from left to right. */
 const FRAGMENT = `#version 300 es
 precision highp float;
 uniform sampler2D meadow;
 uniform vec2 size;      // canvas, in pixels
-uniform float row;      // height of one row, in pixels
-uniform vec2 shift;     // sideways shift of the first and second row
-uniform float second;   // top of the second row, 0 for none
+uniform float row;      // height of the picture, in pixels
+uniform float shift;    // sideways shift of the picture
 uniform float time;
 out vec4 color;
 
-float wind(float x) {
-  float gust = .6 + .4 * sin(x * .45 - time * .5);
-  return gust * (.35 + .65 * sin(x * .9 - time * 1.25) + .3 * sin(x * 2.3 - time * 2.1)) + .1 * sin(x * 13. - time * 4.2);
+float hash(vec2 p) {
+  p = fract(p * vec2(.1031, .1030));
+  p += dot(p, p.yx + 33.33);
+  return fract((p.x + p.y) * p.x);
+}
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y);
 }
 
-vec4 grass(vec2 p, float shiftX) {
-  float up = clamp(1. - p.y, 0., 1.);
-  float bend = wind(p.x + shiftX) * pow(up, 1.5);
-  float ratio = float(textureSize(meadow, 0).x) / float(textureSize(meadow, 0).y);
-  vec4 c = texture(meadow, vec2((p.x - bend * .085 - shiftX) / ratio + .5, p.y));
-  c.rgb *= 1. + bend * .1;
-  return p.y < 0. || p.y > 1. ? vec4(0) : c;
+/** How far the plants at p lean, and how strong the gust there is. */
+vec2 wind(vec2 p) {
+  // Nearer plants are larger, so the same gust looks wider lower down.
+  float gust = smoothstep(.3, .8, noise(vec2(p.x * 1.1 - time * .62, p.y * .7 + time * .05) + 50.));
+  float ripple = noise(vec2(p.x * 4.5 - time * 1.7, p.y * 1.6) + 90.) - .5;
+  // Stems: narrow across, long upwards. Each has its own rhythm.
+  vec2 stem = vec2(p.x * 26., p.y * 2.6) + 200.;
+  float own = noise(stem);
+  float sway = sin(time * (1.7 + 1.1 * own) + own * 12.);
+  return vec2(gust * .75 + ripple * (.25 + .5 * gust) + sway * (.1 + .22 * gust), gust);
 }
 
 void main() {
   vec2 p = vec2(gl_FragCoord.x - size.x * .5, size.y - gl_FragCoord.y) / row;
-  color = grass(p, shift.x);
-  if (second > 0.) {
-    vec4 front = grass(p - vec2(0, second), shift.y);
-    color = front + color * (1. - front.a);
-  }
+  p.x -= shift;
+  // Free tips at the top move most; lower down the plants hold each other.
+  float free = mix(.3, 1., pow(clamp(1. - p.y, 0., 1.), 1.6));
+  vec2 w = wind(p);
+  float lean = w.x * free;
+  vec2 from = p - vec2(lean * .03, abs(lean) * lean * .007);
+  float ratio = float(textureSize(meadow, 0).x) / float(textureSize(meadow, 0).y);
+  vec4 c = texture(meadow, vec2(from.x / ratio + .5, from.y));
+  // Bent leaves catch the light.
+  c.rgb *= 1. + (w.x - .3) * .13;
+  // The top of the picture is empty sky; blurred copies of the picture are not.
+  color = c * smoothstep(.03, .06, from.y);
 }`
 
 type Wind = { draw: (now: number) => void; remove: () => void }
@@ -77,7 +92,6 @@ function createWind(host: HTMLElement, picture: HTMLImageElement, near: boolean)
 
   const at = (name: string) => gl.getUniformLocation(program, name)
   const time = at('time')
-  gl.uniform1f(at('second'), near ? 0 : 0.62)
 
   const resize = () => {
     const density = Math.min(2, window.devicePixelRatio)
@@ -88,7 +102,7 @@ function createWind(host: HTMLElement, picture: HTMLImageElement, near: boolean)
     gl.uniform2f(at('size'), canvas.width, canvas.height)
     gl.uniform1f(at('row'), row * density)
     // The same places as in the still picture (sections.css).
-    gl.uniform2f(at('shift'), (near ? 420 : 0) / row, 760 / row)
+    gl.uniform1f(at('shift'), near ? 520 / row : 0)
   }
   const still = () => host.classList.remove('windy')
   canvas.addEventListener('webglcontextlost', still)
