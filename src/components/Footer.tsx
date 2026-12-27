@@ -1,12 +1,13 @@
 import type { Content } from '../content/schema'
 import { external } from '../content/link'
+import { Grass } from './Grass'
 
 /** The page ends where it began: sky, with a card standing in the grass. `short`: without the call to action, for the page that is the call to action. */
 export function Footer({ site, year, short }: { site: Content['site']; year: number; short: boolean }) {
   const { heading, intro, button, links, credit } = site.footer
   return (
     <footer>
-      <div className="grass" aria-hidden="true" />
+      <Grass />
       <div className="foot">
         {!short && (
           <div className="cta-row">
@@ -58,7 +59,7 @@ export function Footer({ site, year, short }: { site: Content['site']; year: num
           </p>
         </div>
       </div>
-      <div className="grass near" aria-hidden="true" />
+      <Grass near />
     </footer>
   )
 }
