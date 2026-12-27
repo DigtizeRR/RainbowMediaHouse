@@ -28,7 +28,6 @@ export function Testimonials({ heading, testimonials }: { heading: string; testi
         {testimonials.map((t) => (
           <li key={t.name}>
             <figure>
-              {t.logo.src && <img className="brand" src={t.logo.src} alt="" width="180" height="135" loading="lazy" />}
               <blockquote>{t.quote}</blockquote>
               <figcaption>
                 {t.photo.src ? (
@@ -40,12 +39,14 @@ export function Testimonials({ heading, testimonials }: { heading: string; testi
                 )}
                 <span>
                   <b>{t.name}</b>
-                  {[t.role, t.company].filter(Boolean).join(', ')}
-                </span>
-                <span>
+                  {[t.role, t.when].filter(Boolean).join(', ')}
                   <Stars count={t.stars} />
-                  {t.when}
                 </span>
+                {t.logo.src ? (
+                  <img className="brand" src={t.logo.src} alt={t.company} width="180" height="135" loading="lazy" />
+                ) : (
+                  <span className="firm">{t.company}</span>
+                )}
               </figcaption>
             </figure>
           </li>
