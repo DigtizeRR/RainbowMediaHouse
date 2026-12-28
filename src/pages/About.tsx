@@ -1,13 +1,12 @@
 import { Logos } from '../components/Logos'
 import { Mast } from '../components/Mast'
 import { PaperWall } from '../components/PaperWall'
-import { Process } from '../components/Process'
 import { Say } from '../components/Say'
 import type { PropsOf } from '../site/view'
 
 const LOGO_ROWS = 3
 
-export function About({ about, photos, process, testimonials, clients }: PropsOf<'about'>) {
+export function About({ about, photos, testimonials, clients }: PropsOf<'about'>) {
   const { top, believe, founder } = about
   const perRow = Math.ceil(clients.length / LOGO_ROWS)
   return (
@@ -40,7 +39,6 @@ export function About({ about, photos, process, testimonials, clients }: PropsOf
         ))}
       </section>
       <PaperWall heading={about.testimonialsHeading} screenshots={about.screenshots} testimonials={testimonials} />
-      <Process process={process} />
     </>
   )
 }

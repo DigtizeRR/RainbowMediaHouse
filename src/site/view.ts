@@ -19,7 +19,7 @@ function pick<T extends { slug: string }>(from: T[], slugs: string[]) {
 
 type PageOf = {
   home: Pick<Content, 'home' | 'testimonials'> & { services: ServiceCard[]; work: WorkCard[]; posts: PostCard[]; read: string; clients: Content['clients'] }
-  about: Pick<Content, 'about' | 'process' | 'testimonials' | 'clients'> & { photos: Picture[] }
+  about: Pick<Content, 'about' | 'testimonials' | 'clients'> & { photos: Picture[] }
   services: Pick<Content, 'servicesPage'> & { services: ServiceCard[] }
   service: { service: Service; detail: Content['servicesPage']['detail']; work: WorkCard[]; more: ServiceCard[]; process: Content['process'] }
   work: Pick<Content, 'workPage'> & { work: WorkCard[] }
@@ -76,9 +76,9 @@ export function resolve(content: Content, path: string, drafts = false): View | 
       })
     }
     case '/about/': {
-      const { about, process, testimonials, clients } = content
+      const { about, testimonials, clients } = content
       const photos = about.team.length < COLLAGE ? projects.map((p) => p.cover) : about.team
-      return view(about.seo, { kind: 'about', about, process, testimonials, clients, photos: photos.slice(0, COLLAGE) })
+      return view(about.seo, { kind: 'about', about, testimonials, clients, photos: photos.slice(0, COLLAGE) })
     }
     case '/services/': {
       const { servicesPage } = content
