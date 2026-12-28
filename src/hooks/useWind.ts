@@ -50,6 +50,8 @@ export type Scene = {
   pictures: string[]
   /** Sets the uniforms that depend on the size of the host: scale and offset, and its own. */
   place: (set: Set, host: HTMLElement) => void
+  /** Milliseconds between pictures; without it every frame of the screen. */
+  every?: number
   /** 0..1, read every frame. At 0 the still picture shows. */
   strength?: (host: HTMLElement) => number
 }
@@ -147,13 +149,12 @@ export function useWind(ref: RefObject<HTMLElement | null>, scene: Scene) {
     let wind: Wind | null = null
     let clock = 0
     let before = 0
-    /** Milliseconds per frame, evened out. */
-    let pace = 16
     const step = (now: number) => {
       frame = requestAnimationFrame(step)
-      // Late frames change the pace slowly, and a pause does not count: the grass never jumps.
-      pace += (Math.min(now - before, 60) - pace) * 0.1
-      clock += pace
+      // A few milliseconds early still counts, or every other frame would be missed.
+      if (scene.every && now - before < scene.every - 4) return
+      // Real time, so the speed is even however late a frame is. A pause does not count.
+      clock += Math.min(now - before, 100)
       before = now
       wind!.draw(clock)
     }

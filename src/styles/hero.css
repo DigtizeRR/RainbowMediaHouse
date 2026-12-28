@@ -27,6 +27,8 @@
 .detail{left:38.5%;top:45%;width:66%!important;height:102%!important;transform:scale(.33334);transform-origin:0 0}
 /* the hill in the wind, over the still pictures in the same place */
 .front canvas{position:absolute;left:0;top:44%;width:100%;height:56%;visibility:hidden}.front.windy canvas{visibility:inherit}.front.windy img{visibility:hidden}
+/* The sky drifts a pixel a second. Behind the moving grass that costs a quarter of the frames, so it waits. */
+.stage:has(.windy) :is(.sky,.clouds img){animation-play-state:paused}
 .film{visibility:hidden;position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;overflow:hidden;background:#111;will-change:transform}
 .film-in{position:absolute;inset:0;will-change:transform}
 .film::after{content:"";position:absolute;inset:0;opacity:var(--glass,1);background:url(../assets/hero/glass.webp) 0 0/100% 100%;mix-blend-mode:screen;pointer-events:none}

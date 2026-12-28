@@ -37,6 +37,9 @@ const strength = (host: HTMLElement) => {
   return intro < 0.3 ? 0 : 1 - Math.min(1, Math.max(0, (camera - 0.1) / 0.16))
 }
 
+/** The grass moves less than a quarter of a pixel in this time. Half the work, and the rest of the hero keeps up. */
+const EVERY = 1000 / 30
+
 /** `set`: the television. */
 const place =
   (...set: number[]): Scene['place'] =>
@@ -52,6 +55,7 @@ export const HILL_WIDE: Scene = {
   pictures: [deskFg, deskTv],
   place: place(0.4, 0.09, 0.595, 0.54),
   strength,
+  every: EVERY,
 }
 export const HILL_TALL: Scene = {
   shader: shader(false),
@@ -59,4 +63,5 @@ export const HILL_TALL: Scene = {
   pictures: [mobFg],
   place: place(0.235, 0.11, 0.75, 0.485),
   strength,
+  every: EVERY,
 }
