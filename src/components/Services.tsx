@@ -2,11 +2,11 @@ import { useState } from 'react'
 import { DISCIPLINES, type Content, type Discipline } from '../content/schema'
 import type { ServiceCard as Service } from '../site/view'
 import { Filters } from './Filters'
-import { ServiceCard } from './ServiceCard'
+import { ServiceRail } from './ServiceRail'
 
 type Props = { services: Service[]; page: Content['servicesPage'] }
 
-/** The main services as photo cards, or every service of one discipline; then tools with the other services, and the discovery call. */
+/** The main services as a moving row of photo cards, or every service of one discipline; then tools with the other services, and the discovery call. */
 export function Services({ services, page: { taglines, tools, ask } }: Props) {
   const [discipline, setDiscipline] = useState<Discipline | 'All'>('All')
   // Until somebody marks the main services, every service is one.
@@ -19,11 +19,7 @@ export function Services({ services, page: { taglines, tools, ask } }: Props) {
       <section id="services" aria-label="Services">
         <Filters label="Filter services" options={DISCIPLINES} value={discipline} onChange={setDiscipline} />
         {discipline !== 'All' && <p className="tagline">{taglines[discipline]}</p>}
-        <div className="sgrid" aria-live="polite">
-          {shown.map((s) => (
-            <ServiceCard key={s.slug} service={s} />
-          ))}
-        </div>
+        <ServiceRail key={discipline} services={shown} />
       </section>
       {tools.items.length + rest.length > 0 && (
         <section id="tools" aria-labelledby="ht">

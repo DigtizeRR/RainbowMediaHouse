@@ -94,7 +94,7 @@ function createWind(host: HTMLElement, scene: Scene, pictures: HTMLImageElement[
   const strength = gl.getUniformLocation(program, 'strength')
 
   const resize = () => {
-    const density = Math.min(1.5, window.devicePixelRatio)
+    const density = Math.min(2, window.devicePixelRatio)
     canvas.width = Math.round(canvas.clientWidth * density)
     canvas.height = Math.round(canvas.clientHeight * density)
     gl.viewport(0, 0, canvas.width, canvas.height)

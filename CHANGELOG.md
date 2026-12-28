@@ -22,11 +22,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Testimonials show the person with a star rating (and a photo, if there is one) on the left, and the client's logo on the right (above the name on phones). They can also show a role and date.
 - Work: all projects travel along a string on clips, and the filter changes which ones hang there. A three-column grid below can be switched on in the CMS.
 - Project pages: one column on light grey with a large top picture, overview, wide pictures and pairs. Text and pictures sit slightly inside the top picture, and projects with one text show what was delivered between their pictures.
-- Services, there and on the home page: the list on each photo card stands on a pane of glass. The card colour is gone from the CMS.
-- Services: six main services as smaller cards that fit one screen, all services of a discipline when filtered, then "Explore other tools and services" with hosting, e-commerce, SEO and the remaining services. The four process steps are gone from the site and the CMS.
+- Services, there and on the home page: tall photo cards in an endless moving row. The photo melts into a blur at the bottom, with the list on it. The card colour is gone from the CMS.
+- Services: six main services in the row, all services of a discipline when filtered, then "Explore other tools and services" with hosting, e-commerce, SEO and the remaining services. The four process steps are gone from the site and the CMS.
 - About opens with a collage of pictures, and the client logos run in three rows. Quotes stand on white cards in an endless row with arrows and dots that slides on by itself and pauses under the pointer; long ones open with “Read more”. A quote written on LinkedIn can link there.
 - Header slides away while scrolling down and returns on scrolling up, as a compact pane of frosted glass; buttons on clouds are glass too.
-- Footer: a card in a flower meadow under the sky instead of black. Each plant sways in the wind at its own moment, and all stand still when reduced motion is on. The contact form is on white.
+- Footer: a card as wide as the page content, in a flower meadow under the sky instead of black. The plants sway in the wind, each as a whole, and stand still when reduced motion is on. The contact form is on white.
 - The line under a page title is larger, as approved in the meeting. Blog posts have a smaller title and a lighter first paragraph.
 - Titles no longer break after every word when reduced motion is on.
 

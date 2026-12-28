@@ -13,8 +13,11 @@ void main() {
   float l = lean(at);
   // A plant that leans also comes down a little.
   vec2 from = at - vec2(l * .021 / ratio, l * l * .003);
-  vec4 c = texture(meadow, from);
-  c.rgb *= 1. + l * .07;
+  // Four places within the pixel, from the sharp picture: one from its smaller copies is soft and shimmers in motion.
+  vec2 right = vec2(dFdx(p.x) / ratio, 0), down = vec2(0, dFdy(p.y));
+  vec4 c = (texture(meadow, from + right * .125 + down * .375, -1.) + texture(meadow, from - right * .125 - down * .375, -1.)
+    + texture(meadow, from + right * .375 - down * .125, -1.) + texture(meadow, from - right * .375 + down * .125, -1.)) / 4.;
+  c.rgb *= 1. + l * .04;
   // The top of the picture is empty sky; blurred copies of the picture are not.
   color = c * smoothstep(.03, .06, from.y);
 }`

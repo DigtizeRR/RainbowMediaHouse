@@ -1,6 +1,6 @@
 import type { ServiceCard as Service } from '../site/view'
 
-/** A tall photo with the name on top and what the service covers on a pane of glass. */
+/** A tall photo with the name on top. Its lower end melts into a blur, and what the service covers stands on that. */
 export function ServiceCard({ service, dupe }: { service: Service; dupe?: boolean }) {
   const { name, slug, includes, tall, picture } = service
   const photo = tall.src ? tall : picture
