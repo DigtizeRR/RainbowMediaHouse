@@ -46,11 +46,11 @@ article .mast h1{font-size:clamp(28px,2.9vw,52px);max-width:30ch}
 .advice{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:3px 10px;border-radius:5px;background:color-mix(in srgb,var(--linkedin) 10%,var(--white));color:var(--linkedin);font-size:13px;font-weight:500}
 .deck blockquote{margin:12px 0 0;font-size:15.5px;line-height:1.55}.cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
 .deck figure>button{min-height:44px;margin-bottom:-12px;padding:0;border:0;background:none;color:var(--linkedin);font:500 15px var(--body);cursor:pointer}.deck figure>button:hover{text-decoration:underline}
-.turn{position:absolute;top:calc(50% - 33px);left:-24px;z-index:1;display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--white);color:var(--ink);box-shadow:0 6px 18px -6px rgb(30 50 80/.35);cursor:pointer;transition:opacity .3s,transform .3s var(--ease)}.turn:last-child{left:auto;right:-24px}.turn:disabled{opacity:0;visibility:hidden}.turn:not(:disabled):hover{transform:scale(1.08)}
+.turn{position:absolute;top:calc(50% - 33px);left:-24px;z-index:1;display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--white);color:var(--ink);box-shadow:0 6px 18px -6px rgb(30 50 80/.35);cursor:pointer;transition:transform .3s var(--ease)}.turn:last-child{left:auto;right:-24px}.turn:hover{transform:scale(1.08)}
 .dots{grid-column:2;display:flex}.dots button{width:26px;height:44px;padding:0;border:0;background:radial-gradient(circle,var(--line2) 4.5px,transparent 5.5px);cursor:pointer}.dots [aria-current]{background-image:radial-gradient(circle,var(--ink) 4.5px,transparent 5.5px)}
 @media (max-width:1100px){.deck{--n:2}}
 /* arrows beside the dots, where they do not cover the text */
-@media (max-width:760px){.deck{--n:1}.turn,.turn:last-child{position:static;box-shadow:none}.turn:first-of-type{justify-self:end}.turn:disabled{visibility:visible;opacity:.35}}
+@media (max-width:760px){.deck{--n:1}.turn,.turn:last-child{position:static;box-shadow:none}.turn:first-of-type{justify-self:end}}
 
 /* picture that follows the pointer over a list */
 .peek{position:fixed;left:0;top:0;z-index:25;width:280px;height:210px;margin:-230px 0 0 24px;object-fit:cover;border-radius:14px;pointer-events:none;opacity:0;scale:.7;transform-origin:0 100%;transition:opacity .25s,scale .4s var(--ease),transform .18s ease-out}.peek.on{opacity:1;scale:1}

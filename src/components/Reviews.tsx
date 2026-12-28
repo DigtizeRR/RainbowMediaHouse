@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Testimonial } from '../content/schema'
 
 /** One client's words. A long text is cut after a few lines until the visitor asks for the rest. */
-function Review({ t, label }: { t: Testimonial; label: string }) {
+function Review({ t, label, open, toggle, dupe }: { t: Testimonial; label: string; open: boolean; toggle: () => void; dupe: boolean }) {
   const textRef = useRef<HTMLQuoteElement>(null)
-  const [open, setOpen] = useState(false)
   const [long, setLong] = useState(false)
 
   useEffect(() => {
@@ -32,7 +31,7 @@ function Review({ t, label }: { t: Testimonial; label: string }) {
         <span>
           <b>
             {t.linkedin ? (
-              <a href={t.linkedin} target="_blank" rel="noopener" aria-label={`${t.name} on LinkedIn`}>
+              <a href={t.linkedin} target="_blank" rel="noopener" tabIndex={dupe ? -1 : undefined} aria-label={`${t.name} on LinkedIn`}>
                 {t.name}
               </a>
             ) : (
@@ -54,7 +53,7 @@ function Review({ t, label }: { t: Testimonial; label: string }) {
         {t.quote}
       </blockquote>
       {long && (
-        <button type="button" aria-expanded={open} aria-label={`${open ? 'Read less' : 'Read more'}: ${t.name}`} onClick={() => setOpen(!open)}>
+        <button type="button" tabIndex={dupe ? -1 : undefined} aria-expanded={open} aria-label={`${open ? 'Read less' : 'Read more'}: ${t.name}`} onClick={toggle}>
           {open ? 'Read less' : 'Read more'}
         </button>
       )}
@@ -64,35 +63,72 @@ function Review({ t, label }: { t: Testimonial; label: string }) {
 
 type Props = { heading: string; label: string; testimonials: Testimonial[] }
 
-/** Clients' words as a row of cards: three, two or one at a time, with arrows and a dot per page. */
+/** Repeats of the quotes, so that there is always one on both sides. */
+const SETS = 3
+
+/** Clients' words as an endless row of cards: three, two or one at a time, with arrows and a dot per quote. */
 export function Reviews({ heading, label, testimonials }: Props) {
   const railRef = useRef<HTMLUListElement>(null)
-  const [{ page, pages }, setAt] = useState({ page: 0, pages: 1 })
+  const count = testimonials.length
+  /** Cards that fit side by side. If all of them fit, nothing moves. */
+  const [fit, setFit] = useState(count)
+  const [at, setAt] = useState(0)
+  /** By name, so that a quote stays open when its repeat takes over. */
+  const [open, setOpen] = useState<string[]>([])
+  const sets = count > fit ? SETS : 1
+  /** The card a move is on its way to, so that quick clicks add up. */
+  const goal = useRef<number>(undefined)
+
+  const step = () => railRef.current!.scrollWidth / (count * sets)
+  /** Back to the middle repeat. It looks the same there, so nobody sees it. */
+  const centre = () => {
+    const rail = railRef.current!
+    const card = Math.round(rail.scrollLeft / step())
+    const by = card < count ? count : card >= 2 * count ? -count : 0
+    if (!by) return
+    rail.scrollLeft += by * step()
+    if (goal.current !== undefined) goal.current += by
+  }
 
   useEffect(() => {
     const rail = railRef.current
     if (!rail) return
-    // Only a new page renders, not every scroll position.
-    const read = () => {
-      const pages = Math.max(1, Math.ceil(rail.scrollWidth / rail.clientWidth - 0.05))
-      const end = rail.scrollWidth - rail.clientWidth
-      // The last page may be less than a full step away.
-      const page = rail.scrollLeft > end - 2 ? pages - 1 : Math.min(pages - 2, Math.round(rail.scrollLeft / rail.clientWidth))
-      setAt((at) => (at.page === page && at.pages === pages ? at : { page, pages }))
-    }
-    const resized = new ResizeObserver(read)
+    const resized = new ResizeObserver(() => setFit(Math.round(rail.clientWidth / rail.firstElementChild!.clientWidth)))
     resized.observe(rail)
-    rail.addEventListener('scroll', read, { passive: true })
-    return () => {
-      resized.disconnect()
-      rail.removeEventListener('scroll', read)
-    }
+    return () => resized.disconnect()
   }, [])
 
-  if (!testimonials.length) return null
-  const go = (to: number) => {
+  useLayoutEffect(() => {
+    const rail = railRef.current
+    if (!rail || sets === 1) return
+    centre()
+    let rest = 0
+    // Only a new card renders, not every scroll position.
+    const read = () => {
+      const card = rail.scrollLeft / step()
+      setAt(Math.round(card) % count)
+      window.clearTimeout(rest)
+      // Between two cards a finger may still hold the row.
+      rest = window.setTimeout(() => {
+        const now = rail.scrollLeft / step()
+        goal.current = undefined
+        if (Math.abs(now - Math.round(now)) < 0.02) centre()
+      }, 140)
+    }
+    rail.addEventListener('scroll', read, { passive: true })
+    return () => {
+      window.clearTimeout(rest)
+      rail.removeEventListener('scroll', read)
+    }
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- `step` and `centre` only read these two
+  }, [sets, count])
+
+  if (!count) return null
+  const move = (by: number) => {
+    centre()
     const rail = railRef.current!
-    rail.scrollTo({ left: to * rail.clientWidth, behavior: 'smooth' })
+    goal.current = Math.min(SETS * count - fit, Math.max(0, (goal.current ?? Math.round(rail.scrollLeft / step())) + by))
+    rail.scrollTo({ left: goal.current * step(), behavior: 'smooth' })
   }
 
   return (
@@ -100,25 +136,34 @@ export function Reviews({ heading, label, testimonials }: Props) {
       <h2 id="hw">{heading}</h2>
       <div className="deck">
         <ul ref={railRef} tabIndex={0} aria-label="Quotes">
-          {testimonials.map((t) => (
-            <li key={t.name}>
-              <Review t={t} label={label} />
-            </li>
-          ))}
+          {Array.from({ length: sets }, (_, set) =>
+            testimonials.map((t) => (
+              // The middle repeat is the real one.
+              <li key={`${t.name}${set}`} aria-hidden={(sets > 1 && set !== 1) || undefined}>
+                <Review
+                  t={t}
+                  label={label}
+                  dupe={sets > 1 && set !== 1}
+                  open={open.includes(t.name)}
+                  toggle={() => setOpen(open.includes(t.name) ? open.filter((n) => n !== t.name) : [...open, t.name])}
+                />
+              </li>
+            )),
+          )}
         </ul>
-        {pages > 1 && (
+        {sets > 1 && (
           <>
-            <button className="turn" type="button" aria-label="Previous quotes" disabled={page === 0} onClick={() => go(page - 1)}>
+            <button className="turn" type="button" aria-label="Previous quote" onClick={() => move(-1)}>
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true">
                 <path d="m15 5-7 7 7 7" />
               </svg>
             </button>
             <div className="dots">
-              {Array.from({ length: pages }, (_, i) => (
-                <button key={i} type="button" aria-label={`Quotes, page ${i + 1} of ${pages}`} aria-current={i === page || undefined} onClick={() => go(i)} />
+              {testimonials.map((t, i) => (
+                <button key={t.name} type="button" aria-label={`Quote ${i + 1} of ${count}: ${t.name}`} aria-current={i === at || undefined} onClick={() => move(i - at)} />
               ))}
             </div>
-            <button className="turn" type="button" aria-label="Next quotes" disabled={page === pages - 1} onClick={() => go(page + 1)}>
+            <button className="turn" type="button" aria-label="Next quote" onClick={() => move(1)}>
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true">
                 <path d="m9 5 7 7-7 7" />
               </svg>
