@@ -1,13 +1,13 @@
 /* Logo in the middle, links on both sides. */
-.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;min-height:100px;padding:10px var(--gut);color:var(--white);transition:transform .45s var(--ease),color .3s,min-height .3s}
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;min-height:100px;padding:10px var(--gut);color:var(--white);transition:transform .5s cubic-bezier(.45,.05,.2,1),color .3s,min-height .3s}
 /* over the sky */
 .nav.cloud{text-shadow:0 0 3px color-mix(in srgb,var(--ink) 50%,transparent),0 1px 14px color-mix(in srgb,var(--ink) 70%,transparent)}.nav.cloud .logo-light{filter:drop-shadow(0 1px 6px color-mix(in srgb,var(--ink) 60%,transparent))}
 .nav.cloud .btn:not(:hover){background:var(--paper);border-color:var(--paper);color:var(--ink);text-shadow:none}
 .nav.top:not(.on-dark){color:var(--ink)}
 /* a floating pane of frosted glass over the page */
 .nav.glass{top:12px;left:max(12px,(100vw - 1080px)/2);right:max(12px,(100vw - 1080px)/2);min-height:66px;padding:6px 10px 6px 24px;border-radius:34px;color:var(--ink);background:color-mix(in srgb,var(--white) 62%,transparent);backdrop-filter:blur(22px) saturate(1.6);border:1px solid color-mix(in srgb,var(--white) 75%,transparent);box-shadow:0 10px 34px -16px rgb(30 50 80/.35)}
-/* hidden while the film plays, unless keyboard focus is inside */
-.nav.away:not(:has(:focus-visible)){transform:translateY(-110%)}
+/* hidden while the page scrolls down */
+.nav.away{transform:translateY(calc(-100% - 40px))}
 /* the real logo: colour on light grounds, white on dark ones */
 .logo{position:absolute;left:50%;top:50%;translate:-50% -50%;display:grid}.logo img{grid-area:1/1;width:auto;height:76px;transition:height .3s,opacity .3s}.nav.glass .logo img{height:54px}
 .logo-light,.on-dark .logo-ink{opacity:0}.on-dark .logo-light{opacity:1}

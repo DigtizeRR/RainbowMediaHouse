@@ -24,7 +24,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Services, there and on the home page: the list on each photo card stands on a pane of glass. The card colour is gone from the CMS.
 - Services: six main services as smaller cards that fit one screen, all services of a discipline when filtered, then "Explore other tools and services" with hosting, e-commerce, SEO and the remaining services. The four steps are gone from this page; they stay on About and on each service.
 - About opens with a collage of pictures, and the client logos run in three rows.
-- Header turns into a compact pane of frosted glass once the page scrolls; buttons on clouds are glass too.
+- Header slides away while scrolling down and returns on scrolling up, as a compact pane of frosted glass; buttons on clouds are glass too.
 - Footer: a card in a flower meadow under the sky instead of black. Each plant sways in the wind at its own moment, and all stand still when reduced motion is on. The contact form is on white.
 - The line under a page title is larger, as approved in the meeting. Blog posts have a smaller title and a lighter first paragraph.
 - Titles no longer break after every word when reduced motion is on.

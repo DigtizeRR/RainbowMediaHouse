@@ -4,7 +4,7 @@ import { useNavMode } from '../hooks/useNavMode'
 
 type Props = { site: Content['site']; path: string }
 
-/** Transparent on the top of a page, frosted glass once the page scrolls below it. */
+/** Transparent on the top of a page, frosted glass below it. Leaves while the page scrolls down, returns when it scrolls up. */
 export function Nav({ site, path }: Props) {
   const [open, setOpen] = useState(false)
   const menuRef = useRef<HTMLButtonElement>(null)
