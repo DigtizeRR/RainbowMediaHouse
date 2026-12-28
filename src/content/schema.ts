@@ -77,10 +77,8 @@ export const schema = {
       message: list('Message', 'paragraph', para('Paragraph')),
     }),
     clientsHeading: title('Clients: heading', { start: 'Partners in creativity' }),
-    testimonialsHeading: heading('Paper wall'),
-    screenshots: list('Paper wall: screenshots', 'screenshot', picture('Screenshot', { required: true }), {
-      hint: 'LinkedIn or WhatsApp messages, at least 1000 pixels wide. Cover phone numbers first. Describe what it says for people who cannot see it. The quotes from Testimonials follow after these.',
-    }),
+    testimonialsHeading: heading('Testimonials'),
+    reviewLabel: text('Testimonials: small label on each card', { start: 'Recommended', hint: 'Empty: no label.' }),
     team: list('Photos at the top', 'photo', picture('Photo', { required: true }), { hint: 'Team or studio photos, 1800 × 1200 pixels. Eight fill the space. Until there are eight, project covers are shown.' }),
   }),
 
@@ -219,6 +217,7 @@ export const schema = {
       photo: picture('Photo of the person', { hint: 'Square, 400 × 400 pixels.' }),
       logo: picture('Logo of the company'),
       when: text('When', { hint: 'For example: March 2024' }),
+      linkedin: link('LinkedIn recommendation', { hint: 'Only if this person wrote it on LinkedIn: the address of their profile. The card on About then shows the LinkedIn mark and links there.' }),
       stars: number('Stars', { hint: '1 to 5, only if the client gave this rating. 0 shows no stars.' }),
     }),
     { title: 'name' },

@@ -14,6 +14,8 @@
   --blue:#2B47D0;
   --green:#1C7A52;
   --sky:#6C93C0;
+  /* LinkedIn's own blue: its mark, and the label and links on review cards */
+  --linkedin:#0A66C2;
   /* the three stripes of the logo, sampled from it; every rainbow mark uses these */
   --logo1:#EE3B5B;
   --logo2:#F3A51D;

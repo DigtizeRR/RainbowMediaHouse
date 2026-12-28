@@ -1,6 +1,6 @@
 import { Logos } from '../components/Logos'
 import { Mast } from '../components/Mast'
-import { PaperWall } from '../components/PaperWall'
+import { Reviews } from '../components/Reviews'
 import { Say } from '../components/Say'
 import type { PropsOf } from '../site/view'
 
@@ -38,7 +38,7 @@ export function About({ about, photos, testimonials, clients }: PropsOf<'about'>
           <Logos key={i} clients={clients.slice(i * perRow, (i + 1) * perRow)} label={`Client logos, row ${i + 1}`} back={i % 2 === 1} />
         ))}
       </section>
-      <PaperWall heading={about.testimonialsHeading} screenshots={about.screenshots} testimonials={testimonials} />
+      <Reviews heading={about.testimonialsHeading} label={about.reviewLabel} testimonials={testimonials} />
     </>
   )
 }
