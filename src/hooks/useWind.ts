@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from 'react'
+import { useEffect, useMemo, type RefObject } from 'react'
 import { useReducedMotion } from './useReducedMotion'
 
 /** One triangle that covers the canvas. */
@@ -52,10 +52,11 @@ export type Scene = {
   strength?: (host: HTMLElement) => number
 }
 
-type Wind = { draw: (clock: number) => void; remove: () => void }
+/** `draw`: at this moment, in milliseconds. */
+export type Drawing = { draw: (clock: number) => void; remove: () => void }
 
 /** Draws the scene in a canvas over the still picture in `host`. Returns null if the browser cannot. */
-function createWind(host: HTMLElement, scene: Scene, pictures: HTMLImageElement[]): Wind | null {
+function createWind(host: HTMLElement, scene: Scene, pictures: HTMLImageElement[]): Drawing | null {
   const canvas = document.createElement('canvas')
   const gl = canvas.getContext('webgl2', { antialias: false, depth: false })
   if (!gl) return null
@@ -131,18 +132,27 @@ const loaded = () =>
     ? Promise.resolve()
     : new Promise<void>((done) => window.addEventListener('load', () => done(), { once: true }))
 
-/** Moves the picture in `ref` in the wind while it is near the screen. `scene` must keep its identity between renders. */
-export function useWind(ref: RefObject<HTMLElement | null>, scene: Scene) {
+/** What a canvas over `host` shows. Must keep its identity between renders. */
+export type Source = {
+  /** Loaded when the host comes near the screen, then given to `create` in this order. */
+  pictures: string[]
+  create: (host: HTMLElement, pictures: HTMLImageElement[]) => Drawing | null
+  /** With reduced motion it is still made, but never runs. */
+  still?: boolean
+}
+
+/** Makes the drawing when `ref` comes near the screen, and runs it only while it is there. */
+export function useDrawing(ref: RefObject<HTMLElement | null>, source: Source) {
   const calm = useReducedMotion()
 
   useEffect(() => {
-    if (calm) return
+    if (calm && !source.still) return
     const host = ref.current!
     let frame = 0
     let visible = false
     let asked = false
     let gone = false
-    let wind: Wind | null = null
+    let drawing: Drawing | null = null
     let clock = 0
     let before = 0
     const step = (now: number) => {
@@ -152,18 +162,18 @@ export function useWind(ref: RefObject<HTMLElement | null>, scene: Scene) {
       // Real time, so the speed is even however late a frame is. A pause does not count.
       clock += Math.min(now - before, 100)
       before = now
-      wind!.draw(clock)
+      drawing!.draw(clock)
     }
     const run = () => {
       cancelAnimationFrame(frame)
-      if (visible && wind) frame = requestAnimationFrame(step)
+      if (visible && drawing && !calm) frame = requestAnimationFrame(step)
     }
     const prepare = async () => {
       await loaded()
-      const pictures = Object.values(scene.pictures).map((src) => Object.assign(new Image(), { src }))
+      const pictures = source.pictures.map((src) => Object.assign(new Image(), { src }))
       await Promise.all(pictures.map((picture) => picture.decode()))
       if (gone) return
-      wind = createWind(host, scene, pictures)
+      drawing = source.create(host, pictures)
       run()
     }
     const io = new IntersectionObserver(
@@ -184,7 +194,15 @@ export function useWind(ref: RefObject<HTMLElement | null>, scene: Scene) {
       gone = true
       io.disconnect()
       cancelAnimationFrame(frame)
-      wind?.remove()
+      drawing?.remove()
     }
-  }, [calm, ref, scene])
+  }, [calm, ref, source])
+}
+
+/** Moves the picture in `ref` in the wind while it is near the screen. `scene` must keep its identity between renders. */
+export function useWind(ref: RefObject<HTMLElement | null>, scene: Scene) {
+  useDrawing(
+    ref,
+    useMemo(() => ({ pictures: Object.values(scene.pictures), create: (host, pictures) => createWind(host, scene, pictures) }), [scene]),
+  )
 }
