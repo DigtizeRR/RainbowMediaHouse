@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Testimonial } from '../content/schema'
+import { useReducedMotion } from '../hooks/useReducedMotion'
 
 /** One client's words. A long text is cut after a few lines until the visitor asks for the rest. */
 function Review({ t, label, open, toggle, dupe }: { t: Testimonial; label: string; open: boolean; toggle: () => void; dupe: boolean }) {
@@ -65,10 +66,14 @@ type Props = { heading: string; label: string; testimonials: Testimonial[] }
 
 /** Repeats of the quotes, so that there is always one on both sides. */
 const SETS = 3
+/** Time to read a cut quote before the next one comes. */
+const READ_MS = 5000
 
 /** Clients' words as an endless row of cards: three, two or one at a time, with arrows and a dot per quote. */
 export function Reviews({ heading, label, testimonials }: Props) {
   const railRef = useRef<HTMLUListElement>(null)
+  const deckRef = useRef<HTMLDivElement>(null)
+  const calm = useReducedMotion()
   const count = testimonials.length
   /** Cards that fit side by side. If all of them fit, nothing moves. */
   const [fit, setFit] = useState(count)
@@ -123,7 +128,6 @@ export function Reviews({ heading, label, testimonials }: Props) {
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- `step` and `centre` only read these two
   }, [sets, count])
 
-  if (!count) return null
   const move = (by: number) => {
     centre()
     const rail = railRef.current!
@@ -131,10 +135,46 @@ export function Reviews({ heading, label, testimonials }: Props) {
     rail.scrollTo({ left: goal.current * step(), behavior: 'smooth' })
   }
 
+  const next = useRef(move)
+  useEffect(() => {
+    next.current = move
+  })
+  const reading = open.length > 0
+  // Slides on by itself, but not while somebody points at it, uses it, has a quote open, or cannot see it.
+  useEffect(() => {
+    if (calm || sets === 1 || reading) return
+    const deck = deckRef.current!
+    // On a touch screen :hover stays after a tap.
+    const mouse = window.matchMedia('(hover: hover)').matches
+    let timer = 0
+    let visible = false
+    const wait = () => {
+      window.clearInterval(timer)
+      if (!visible) return
+      timer = window.setInterval(() => {
+        if (!document.hidden && !(mouse && deck.matches(':hover')) && !deck.querySelector(':focus-visible')) next.current(1)
+      }, READ_MS)
+    }
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      wait()
+    }, { threshold: 0.4 })
+    io.observe(deck)
+    // After a click, a swipe or the pointer leaving, the full time starts again.
+    const events = ['pointerleave', 'click', 'touchstart', 'touchend'] as const
+    for (const type of events) deck.addEventListener(type, wait, { passive: true })
+    return () => {
+      io.disconnect()
+      window.clearInterval(timer)
+      for (const type of events) deck.removeEventListener(type, wait)
+    }
+  }, [calm, sets, reading])
+
+  if (!count) return null
   return (
     <section id="reviews" aria-labelledby="hw">
       <h2 id="hw">{heading}</h2>
-      <div className="deck">
+      <div className="deck" ref={deckRef}>
         <ul ref={railRef} tabIndex={0} aria-label="Quotes">
           {Array.from({ length: sets }, (_, set) =>
             testimonials.map((t) => (
