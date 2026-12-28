@@ -99,11 +99,6 @@ export const schema = {
     }),
   }),
 
-  process: group('Process', {
-    heading: title('Heading'),
-    steps: list('Steps', 'step', group('Step', { title: title('Name'), text: para('Text') }), { title: 'title' }),
-  }),
-
   workPage: group('Work page', {
     seo,
     top: group('Top of page', top),

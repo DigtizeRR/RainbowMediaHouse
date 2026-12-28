@@ -34,10 +34,6 @@
 .roll{position:relative;display:inline-block;overflow:clip;margin-right:.24em;vertical-align:top}.roll>span,.roll::after{display:block;transition:transform .5s calc(var(--i)*45ms) var(--ease)}.roll::after{content:attr(data-word);position:absolute;top:100%;left:0}
 .card:is(:hover,:focus-visible) i{width:1.12em;opacity:1;transform:none}.card:is(:hover,:focus-visible) .roll>span,.card:is(:hover,:focus-visible) .roll::after{transform:translateY(-100%)}
 
-/* process */
-#steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
-#steps li{display:flex;flex-direction:column;justify-content:space-between;gap:36px;padding:24px;border-radius:14px}#steps h3{font-size:clamp(20px,1.7vw,25px)}
-
 /* clients */
 #clients,#partners{overflow:hidden}#clients h2{margin:auto;text-align:center;font:600 13px/1.4 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}.mq{margin:22px calc(var(--gut)*-1) 0}.mq ul{display:flex;width:max-content;animation:mq calc(var(--n)*4.3s) linear infinite}.mq.back ul{animation-direction:reverse}.mq li{flex:none;box-sizing:content-box;width:clamp(84px,8.4vw,168px);padding:0 clamp(16px,2.25vw,45px)}
 /* quiet until pointed at; multiply drops the logos' white grounds */
@@ -67,8 +63,8 @@
 .stars{display:block;color:var(--logo2);letter-spacing:.06em}.stars i{opacity:.3}
 
 /* frosted glass on the pale cloud picture */
-#words,#process{background:linear-gradient(var(--paper),color-mix(in srgb,var(--paper) 40%,transparent) 30% 70%,var(--paper)),url(../assets/hero/desk-sky.webp) 50% 0/cover}
-.rail figure,#steps li{background:color-mix(in srgb,var(--white) 52%,transparent);border:1px solid color-mix(in srgb,var(--white) 80%,transparent);backdrop-filter:blur(22px) saturate(1.2);box-shadow:0 12px 36px -18px rgb(30 50 80/.28)}
+#words{background:linear-gradient(var(--paper),color-mix(in srgb,var(--paper) 40%,transparent) 30% 70%,var(--paper)),url(../assets/hero/desk-sky.webp) 50% 0/cover}
+.rail figure{background:color-mix(in srgb,var(--white) 52%,transparent);border:1px solid color-mix(in srgb,var(--white) 80%,transparent);backdrop-filter:blur(22px) saturate(1.2);box-shadow:0 12px 36px -18px rgb(30 50 80/.28)}
 
 /* buttons that lie on clouds or glass are glass too */
 :is(.nav:not(.cloud),#words,.ask,.hang) .btn:not(:hover,[aria-pressed=true]){background:color-mix(in srgb,var(--white) 42%,transparent);border-color:color-mix(in srgb,currentColor 24%,transparent);backdrop-filter:blur(14px) saturate(1.4)}
@@ -105,11 +101,11 @@ footer::after{content:"";position:absolute;inset:auto 0 0;height:calc(var(--h)*.
 
 @media (max-width:1020px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sgrid{--n:2}.covers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){
-  #steps{grid-template-columns:1fr 1fr}.faq,.cols{grid-template-columns:minmax(0,1fr)}.cols form{grid-area:auto}.faq{gap:22px}
+  .faq,.cols{grid-template-columns:minmax(0,1fr)}.cols form{grid-area:auto}.faq{gap:22px}
   .cta-row{grid-template-columns:minmax(0,1fr)}.cta-row .btn{justify-self:start}
   .foot-nav{grid-template-columns:1fr 1fr}.foot-nav>a{grid-column:1/-1}.foot-nav img{height:84px}.foot-nav nav ul{columns:1}
 }
 @media (max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.sgrid{--n:1}.front-page{padding:12px}.tag{left:9px;top:9px;padding:3px 10px;font-size:12px}}
-@media (max-width:520px){form,#steps{grid-template-columns:1fr}#steps li{gap:12px}}
+@media (max-width:520px){form{grid-template-columns:1fr}}
 /* the marquee stands still, so let it scroll sideways */
 @media (prefers-reduced-motion:reduce){.mq{overflow-x:auto}}

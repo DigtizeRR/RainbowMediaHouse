@@ -1,9 +1,8 @@
 import { Mast } from '../components/Mast'
-import { Process } from '../components/Process'
 import { WorkCard } from '../components/WorkCard'
 import type { PropsOf } from '../site/view'
 
-export function ServicePage({ service, detail, work, more, process }: PropsOf<'service'>) {
+export function ServicePage({ service, detail, work, more }: PropsOf<'service'>) {
   const photos = [service.picture, service.tall].filter((p) => p.src)
   return (
     <>
@@ -42,7 +41,6 @@ export function ServicePage({ service, detail, work, more, process }: PropsOf<'s
           </div>
         </section>
       )}
-      <Process process={process} />
       <section id="more" aria-labelledby="hm">
         <h2 id="hm">{detail.more}</h2>
         <ul className="index">

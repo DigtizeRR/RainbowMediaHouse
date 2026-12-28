@@ -21,7 +21,7 @@ type PageOf = {
   home: Pick<Content, 'home' | 'testimonials'> & { services: ServiceCard[]; work: WorkCard[]; posts: PostCard[]; read: string; clients: Content['clients'] }
   about: Pick<Content, 'about' | 'testimonials' | 'clients'> & { photos: Picture[] }
   services: Pick<Content, 'servicesPage'> & { services: ServiceCard[] }
-  service: { service: Service; detail: Content['servicesPage']['detail']; work: WorkCard[]; more: ServiceCard[]; process: Content['process'] }
+  service: { service: Service; detail: Content['servicesPage']['detail']; work: WorkCard[]; more: ServiceCard[] }
   work: Pick<Content, 'workPage'> & { work: WorkCard[] }
   project: { project: Project; detail: Content['workPage']['detail']; next: WorkCard }
   blog: Pick<Content, 'blogPage'> & { posts: PostCard[] }
@@ -108,7 +108,6 @@ export function resolve(content: Content, path: string, drafts = false): View | 
       kind: 'service',
       service,
       detail: content.servicesPage.detail,
-      process: content.process,
       work: pick(projects, service.projects).map(workCard),
       // The same discipline first, then the rest.
       more: [...others.filter((s) => s.discipline === service.discipline), ...others.filter((s) => s.discipline !== service.discipline)]
