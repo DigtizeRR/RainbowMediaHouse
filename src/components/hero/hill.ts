@@ -1,23 +1,31 @@
 import deskFg from '../../assets/hero/desk-fg.webp'
+import deskMap from '../../assets/hero/desk-map.webp'
 import deskTv from '../../assets/hero/desk-tv.webp'
 import mobFg from '../../assets/hero/mob-fg.webp'
+import mobMap from '../../assets/hero/mob-map.webp'
 import { heroScroll } from '../../hooks/heroScroll'
 import type { Scene } from '../../hooks/useWind'
 
-/** The hill of the hero in a light breeze, about three quarters as strong as in the footer. The television stands still. */
+/**
+ * A breeze in the plants of the hero hill. The hill itself never moves: `map` (scripts/hill-map.py) says for every place
+ * how far its plant swings and at which moment. Flower heads and tips swing, roots, ground and television do not.
+ */
 const shader = (detail: boolean) => `
 uniform sampler2D hill;
+uniform sampler2D map;
 ${detail ? 'uniform sampler2D detail;' : ''}
-uniform vec4 set;         // the television in the picture: left, top, right, bottom, 0..1
 uniform float strength;
+uniform float time;
 
 void main() {
-  float ratio = p.x / uv.x;
-  // Nothing moves on the television; around it the grass moves more with distance.
-  vec2 off = max(max(set.xy - uv, uv - set.zw), 0.) * vec2(ratio, 1.);
-  float free = smoothstep(0., .12, length(off)) * smoothstep(0., .04, min(uv.x, 1. - uv.x)) * strength;
-  float lean = w * free;
-  vec2 from = uv - vec2(lean * .022 / ratio, abs(lean) * lean * .004);
+  vec2 plant = (texture(map, uv).rg - 128. / 255.) * 2.;
+  // Passing gusts make the plants swing further; they push nothing sideways.
+  float gust = .5 + .5 * clamp(w, 0., 1.);
+  // Two swings of different length, so no plant repeats itself exactly.
+  float swing = dot(plant, vec2(sin(time * 1.5), cos(time * 1.5))) * .75 + dot(plant.yx, vec2(cos(time * .93), sin(time * .93))) * .35;
+  float lean = swing * gust * strength;
+  // A plant that leans also comes down a little.
+  vec2 from = uv - vec2(lean * .0125 * uv.x / p.x, lean * lean * .002);
   vec4 c = texture(hill, from);
 ${
   detail
@@ -27,7 +35,7 @@ ${
   if (all(greaterThan(d, vec2(0.))) && all(lessThan(d, vec2(1.)))) c = near + c * (1. - near.a);`
     : ''
 }
-  c.rgb *= 1. + (w - .4) * .1 * free;
+  c.rgb *= 1. + lean * .06;
   color = c;
 }`
 
@@ -37,31 +45,27 @@ const strength = (host: HTMLElement) => {
   return intro < 0.3 ? 0 : 1 - Math.min(1, Math.max(0, (camera - 0.1) / 0.16))
 }
 
-/** The grass moves less than a quarter of a pixel in this time. Half the work, and the rest of the hero keeps up. */
+/** The plants move less than half a pixel in this time. Half the work, and the rest of the hero keeps up. */
 const EVERY = 1000 / 30
 
-/** `set`: the television. */
-const place =
-  (...set: number[]): Scene['place'] =>
-  (uniform, host) => {
-    const { clientWidth, clientHeight } = host.querySelector('canvas')!
-    uniform('scale', clientWidth / clientHeight, 1)
-    uniform('set', ...set)
-  }
+const place: Scene['place'] = (set, host) => {
+  const { clientWidth, clientHeight } = host.querySelector('canvas')!
+  set('scale', clientWidth / clientHeight, 1)
+}
 
 export const HILL_WIDE: Scene = {
   shader: shader(true),
-  samplers: ['hill', 'detail'],
-  pictures: [deskFg, deskTv],
-  place: place(0.4, 0.09, 0.595, 0.54),
+  samplers: ['hill', 'map', 'detail'],
+  pictures: [deskFg, deskMap, deskTv],
+  place,
   strength,
   every: EVERY,
 }
 export const HILL_TALL: Scene = {
   shader: shader(false),
-  samplers: ['hill'],
-  pictures: [mobFg],
-  place: place(0.235, 0.11, 0.75, 0.485),
+  samplers: ['hill', 'map'],
+  pictures: [mobFg, mobMap],
+  place,
   strength,
   every: EVERY,
 }
