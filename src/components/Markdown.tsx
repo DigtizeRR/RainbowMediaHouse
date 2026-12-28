@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { blocksOf, headingId } from '../content/headings'
 import { external } from '../content/link'
 
 const INLINE = /\*\*(.+?)\*\*|\*(.+?)\*|\[([^\]]+)\]\(((?:https?:\/\/|mailto:|tel:|\/(?!\/))[^)\s]+)\)/g
@@ -23,11 +24,11 @@ function inline(text: string): ReactNode[] {
  * Builds elements, never HTML strings, so text from the CMS cannot inject markup.
  */
 export function Markdown({ text }: { text: string }) {
-  return text.trim().split(/\n\s*\n/).map((block, i) => {
+  return blocksOf(text).map((block, i) => {
     const image = /^!\[([^\]]*)\]\((\/uploads\/[^)\s]+)\)$/.exec(block)
     if (image) return <img key={i} src={image[2]} alt={image[1]} loading="lazy" />
-    if (block.startsWith('### ')) return <h3 key={i}>{inline(block.slice(4))}</h3>
-    if (block.startsWith('## ')) return <h2 key={i}>{inline(block.slice(3))}</h2>
+    if (block.startsWith('### ')) return <h3 key={i} id={headingId(i)}>{inline(block.slice(4))}</h3>
+    if (block.startsWith('## ')) return <h2 key={i} id={headingId(i)}>{inline(block.slice(3))}</h2>
     const lines = block.split('\n')
     if (lines.every((l) => l.startsWith('> '))) return <blockquote key={i}>{inline(lines.map((l) => l.slice(2)).join(' '))}</blockquote>
     if (lines.every((l) => l.startsWith('- '))) return <ul key={i}>{lines.map((l, k) => <li key={k}>{inline(l.slice(2))}</li>)}</ul>

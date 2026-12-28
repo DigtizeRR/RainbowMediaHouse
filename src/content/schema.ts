@@ -115,6 +115,7 @@ export const schema = {
     seo,
     top: group('Top of page', top),
     back: title('Link back to all posts'),
+    contents: title('Heading of the table of contents', { start: 'On this page' }),
     read: title('Link text in post lists'),
     more: title('Heading under a post'),
   }),

@@ -99,6 +99,20 @@ article .mast h1{font-size:clamp(28px,2.9vw,52px);max-width:30ch}
 .prose ol{counter-reset:n}.prose ol li::before{counter-increment:n;content:counter(n) ".";position:absolute;left:0;font-weight:600}
 .prose blockquote{margin-inline:0;padding-left:24px;border-left:4px solid var(--red);font:500 24px/1.35 var(--disp)}.prose img{width:100%;height:auto;border-radius:14px}
 
+/* table of contents: left of the text, on small screens a list that opens */
+.toc{margin-top:clamp(16px,2vw,32px);border:1px solid var(--line);border-radius:14px}.toc p{display:none}
+.toc button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;padding:0 18px;border:0;background:none;color:var(--ink);font:600 17px/1.2 var(--disp);text-align:left;cursor:pointer}.toc button::after{content:"+";font-size:24px;font-weight:500}.toc.open button::after{content:"–"}
+.toc ol{display:none;position:relative;padding:0 18px 12px}.toc.open ol{display:block}
+.toc a{display:flex;align-items:center;min-height:44px;padding:6px 0;font-size:15px;line-height:1.35;color:var(--ink2);text-decoration:none;transition:color .2s}.toc .sub a{padding-left:16px}.toc a:hover,.toc a[aria-current]{color:var(--ink)}
+@media (min-width:1000px){
+.post{grid-template-columns:minmax(230px,1fr) minmax(0,680px) minmax(0,1fr)}
+.toc{grid-area:1/1/3/2;border:0;border-radius:0;padding-right:clamp(28px,4vw,64px)}.toc>div{position:sticky;top:104px}
+.toc p{display:block;margin-bottom:12px;font:600 18px/1.2 var(--disp)}.toc button{display:none}
+.toc ol::-webkit-scrollbar{display:none}.toc ol,.toc.open ol{display:block;max-width:290px;max-height:calc(100vh - 160px);overflow-y:auto;scrollbar-width:none;padding:0;border-left:1px solid var(--line)}
+.toc a,.toc .sub a{min-height:0;padding:6px 8px 6px 16px;border-left:3px solid transparent;font-size:14.5px;transition:color .2s,border-color .2s}.toc .sub a{padding-left:30px;font-size:14px}.toc a[aria-current]{border-color:var(--red);font-weight:600}
+}
+@media (prefers-reduced-motion:no-preference){html:has(.toc){scroll-behavior:smooth}}
+
 /* picture that follows the pointer over a list */
 .peek{position:fixed;left:0;top:0;z-index:25;width:280px;height:210px;margin:-230px 0 0 24px;object-fit:cover;border-radius:14px;pointer-events:none;opacity:0;scale:.7;transform-origin:0 100%;transition:opacity .25s,scale .4s var(--ease),transform .18s ease-out}.peek.on{opacity:1;scale:1}
 

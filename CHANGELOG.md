@@ -13,6 +13,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - "Designed by Digtize" in the footer.
 - Redirects from the WordPress addresses.
 - The CMS runs on staging: https://staging.rainbowmediahouse.com/admin/. Edits show on the site at once and are backed up daily.
+- Blog posts have a table of contents, built from their headings: left of the text, in view while reading, with the current section marked. On phones it opens above the text.
 
 ### Changed
 - Simpler, smaller look after the client meeting of 26 December: headings in Bricolage Grotesque (Anton is gone), small centred page tops without the large rainbow mark.
