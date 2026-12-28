@@ -8,7 +8,9 @@ import mobFg from '../../assets/hero/mob-fg.webp'
 import mobSky from '../../assets/hero/mob-sky.webp'
 import type { Content } from '../../content/schema'
 import { useHeroCamera } from '../../hooks/useHeroCamera'
-import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { useMedia, useReducedMotion } from '../../hooks/useReducedMotion'
+import { useWind } from '../../hooks/useWind'
+import { HILL_TALL, HILL_WIDE } from './hill'
 import { useShowreel } from './useShowreel'
 
 function Layer({ name, tall, wide }: { name: string; tall: string; wide: string }) {
@@ -41,8 +43,10 @@ function Opening({ text, accent }: { text: string; accent: string }) {
 export function Hero({ hero }: { hero: Content['home']['hero'] }) {
   const heroRef = useRef<HTMLElement>(null)
   const reelRef = useRef<HTMLVideoElement>(null)
+  const hillRef = useRef<HTMLDivElement>(null)
   const still = useReducedMotion()
   useHeroCamera(heroRef, still)
+  useWind(hillRef, useMedia('(max-aspect-ratio: 9/10)') ? HILL_TALL : HILL_WIDE)
   const film = useShowreel(heroRef, reelRef, still)
 
   return (
@@ -67,7 +71,7 @@ export function Hero({ hero }: { hero: Content['home']['hero'] }) {
             />
           </div>
         </div>
-        <div className="cam front" role="img" aria-label={hero.sceneLabel}>
+        <div ref={hillRef} className="cam front" role="img" aria-label={hero.sceneLabel}>
           <Layer name="fg" tall={mobFg} wide={deskFg} />
           {/* Sharper television for the wide picture. Lazy: hidden on tall screens, so phones never download it. */}
           <img className="detail" src={deskTv} alt="" loading="lazy" />

@@ -25,6 +25,8 @@
 /* the foreground pictures are laid out larger than shown, so they stay sharp while the camera moves in */
 .fg{position:absolute;left:0;top:44%;width:200%;height:112%;transform:scale(.5);transform-origin:0 0}
 .detail{left:38.5%;top:45%;width:66%!important;height:102%!important;transform:scale(.33334);transform-origin:0 0}
+/* the hill in the wind, over the still pictures in the same place */
+.front canvas{position:absolute;left:0;top:44%;width:100%;height:56%;visibility:hidden}.front.windy canvas{visibility:inherit}.front.windy img{visibility:hidden}
 .film{visibility:hidden;position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;overflow:hidden;background:#111;will-change:transform}
 .film-in{position:absolute;inset:0;will-change:transform}
 .film::after{content:"";position:absolute;inset:0;opacity:var(--glass,1);background:url(../assets/hero/glass.webp) 0 0/100% 100%;mix-blend-mode:screen;pointer-events:none}
@@ -46,7 +48,7 @@ h1{font-size:clamp(34px,min(4.9vw,7.4svh),84px);line-height:1.04;text-transform:
 
 @media (max-aspect-ratio:9/10){
   .stage{--cw:max(100vw,50svh);--ch:calc(var(--cw)*2)}
-  .fg{top:54%;height:92%}.detail{display:none}
+  .fg{top:54%;height:92%}.front canvas{top:54%;height:46%}.detail{display:none}
   .clouds{--p:.5}.opening{max-width:8.4em;font-size:clamp(32px,min(9.6vw,6svh),72px)}
   .copy{top:clamp(78px,11svh,140px);height:auto}h1{font-size:clamp(32px,min(9.6vw,6svh),80px)}h1 .br{display:block}
   .shade{background:linear-gradient(180deg,rgba(14,58,112,.46) 0%,rgba(14,58,112,.34) 40%,rgba(14,58,112,0) 64%)}

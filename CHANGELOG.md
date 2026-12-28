@@ -16,6 +16,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ### Changed
 - Simpler, smaller look after the client meeting of 26 December: headings in Bricolage Grotesque (Anton is gone), small centred page tops without the large rainbow mark.
+- The grass on the hill in the hero moves in a light breeze, softer than in the footer. The television stands still, and the grass comes to rest before the camera moves in.
 - Home opens on clouds and text without the rainbow, with one word in the logo colours; scrolling brings up the hill and the television. Three projects, about eight client logos under a small "Trusted by", and four posts in a row.
 - Testimonials show the person with a star rating (and a photo, if there is one) on the left, and the client's logo on the right (above the name on phones). They can also show a role and date.
 - Work: all projects travel along a string on clips, and the filter changes which ones hang there. A three-column grid below can be switched on in the CMS.
@@ -24,7 +25,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Services: six main services as smaller cards that fit one screen, all services of a discipline when filtered, then "Explore other tools and services" with hosting, e-commerce, SEO and the remaining services.
 - About opens with a collage of pictures, and the client logos run in three rows.
 - Header turns into a compact pane of frosted glass once the page scrolls; buttons on clouds are glass too.
-- Footer: a card in a flower meadow under the sky instead of black. The grass moves in the wind, and stands still when reduced motion is on. The contact form is on white.
+- Footer: a card in a flower meadow under the sky instead of black. The grass moves in a slow, soft wind, and stands still when reduced motion is on. The contact form is on white.
 - The line under a page title is larger, as approved in the meeting. Blog posts have a smaller title and a lighter first paragraph.
 - Titles no longer break after every word when reduced motion is on.
 
