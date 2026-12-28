@@ -1,31 +1,22 @@
 /* statement */
 .lit{font:500 clamp(24px,2.9vw,42px)/1.22 var(--disp);letter-spacing:-.025em;max-width:26ch;text-wrap:balance}
 
-/* service folder: photos fan out of a folder whose front is glass at the top and white at the bottom.
-   The outline is a polygon so that corners and tab keep their size at any width; --rim is the same outline as a thin line. */
-.folder{--shape:polygon(0 18px,0.6px 13.3px,2.4px 9px,5.3px 5.3px,9px 2.4px,13.3px 0.6px,18px 0,calc(54% - 30px) 0,calc(54% - 23.1px) 0.7px,calc(54% - 17.2px) 2.5px,calc(54% - 12.2px) 5.3px,calc(54% - 7.8px) 8.8px,calc(54% - 3.8px) 12.8px,54% 17px,calc(54% + 3.8px) 21.2px,calc(54% + 7.8px) 25.2px,calc(54% + 12.2px) 28.7px,calc(54% + 17.2px) 31.5px,calc(54% + 23.1px) 33.3px,calc(54% + 30px) 34px,calc(100% - 18px) 34px,calc(100% - 13.3px) 34.6px,calc(100% - 9px) 36.4px,calc(100% - 5.3px) 39.3px,calc(100% - 2.4px) 43px,calc(100% - 0.6px) 47.3px,100% 52px,100% calc(100% - 18px),calc(100% - 0.6px) calc(100% - 13.3px),calc(100% - 2.4px) calc(100% - 9px),calc(100% - 5.3px) calc(100% - 5.3px),calc(100% - 9px) calc(100% - 2.4px),calc(100% - 13.3px) calc(100% - 0.6px),calc(100% - 18px) 100%,18px 100%,13.3px calc(100% - 0.6px),9px calc(100% - 2.4px),5.3px calc(100% - 5.3px),2.4px calc(100% - 9px),0.6px calc(100% - 13.3px),0 calc(100% - 18px));--rim:polygon(evenodd,0 18px,0.6px 13.3px,2.4px 9px,5.3px 5.3px,9px 2.4px,13.3px 0.6px,18px 0,calc(54% - 30px) 0,calc(54% - 23.1px) 0.7px,calc(54% - 17.2px) 2.5px,calc(54% - 12.2px) 5.3px,calc(54% - 7.8px) 8.8px,calc(54% - 3.8px) 12.8px,54% 17px,calc(54% + 3.8px) 21.2px,calc(54% + 7.8px) 25.2px,calc(54% + 12.2px) 28.7px,calc(54% + 17.2px) 31.5px,calc(54% + 23.1px) 33.3px,calc(54% + 30px) 34px,calc(100% - 18px) 34px,calc(100% - 13.3px) 34.6px,calc(100% - 9px) 36.4px,calc(100% - 5.3px) 39.3px,calc(100% - 2.4px) 43px,calc(100% - 0.6px) 47.3px,100% 52px,100% calc(100% - 18px),calc(100% - 0.6px) calc(100% - 13.3px),calc(100% - 2.4px) calc(100% - 9px),calc(100% - 5.3px) calc(100% - 5.3px),calc(100% - 9px) calc(100% - 2.4px),calc(100% - 13.3px) calc(100% - 0.6px),calc(100% - 18px) 100%,18px 100%,13.3px calc(100% - 0.6px),9px calc(100% - 2.4px),5.3px calc(100% - 5.3px),2.4px calc(100% - 9px),0.6px calc(100% - 13.3px),0 calc(100% - 18px),0 18px,1.4px 18px,2px 13.7px,3.6px 9.7px,6.3px 6.3px,9.7px 3.6px,13.7px 2px,18px 1.4px,calc(54% - 30px) 1.4px,calc(54% - 23.4px) 2px,calc(54% - 17.8px) 3.8px,calc(54% - 13px) 6.5px,calc(54% - 8.7px) 9.9px,calc(54% - 4.8px) 13.7px,calc(54% - 1px) 17.9px,calc(54% + 2.8px) 22.2px,calc(54% + 6.8px) 26.2px,calc(54% + 11.4px) 29.8px,calc(54% + 16.7px) 32.8px,calc(54% + 22.8px) 34.7px,calc(54% + 30px) 35.4px,calc(100% - 18px) 35.4px,calc(100% - 13.7px) 36px,calc(100% - 9.7px) 37.6px,calc(100% - 6.3px) 40.3px,calc(100% - 3.6px) 43.7px,calc(100% - 2px) 47.7px,calc(100% - 1.4px) 52px,calc(100% - 1.4px) calc(100% - 18px),calc(100% - 2px) calc(100% - 13.7px),calc(100% - 3.6px) calc(100% - 9.7px),calc(100% - 6.3px) calc(100% - 6.3px),calc(100% - 9.7px) calc(100% - 3.6px),calc(100% - 13.7px) calc(100% - 2px),calc(100% - 18px) calc(100% - 1.4px),18px calc(100% - 1.4px),13.7px calc(100% - 2px),9.7px calc(100% - 3.6px),6.3px calc(100% - 6.3px),3.6px calc(100% - 9.7px),2px calc(100% - 13.7px),1.4px calc(100% - 18px),1.4px 18px);
-  position:relative;isolation:isolate;overflow:hidden;display:block;container-type:size;aspect-ratio:3/4;border-radius:14px;background:var(--mist);color:var(--ink);text-decoration:none}
-.folder img{--x:0;--y:0;--r:0deg;position:absolute;left:50%;top:7cqh;width:min(48cqw,54cqh);height:auto;aspect-ratio:4/5;margin-left:calc(min(48cqw,54cqh)/-2);object-fit:cover;border:5px solid var(--white);border-radius:12px;background:var(--white);box-shadow:0 8px 22px -12px rgb(22 19 15/.45);transform:translate(calc(var(--x)*1%),calc(var(--y)*1%)) rotate(var(--r));transition:transform .6s var(--ease)}
-.folder img:nth-child(1){z-index:1}
-.folder img:nth-child(2){--x:-52;--y:11;--r:-13deg}.folder img:nth-child(3){--x:52;--y:11;--r:13deg}
-.leaf{position:absolute;z-index:2;inset:auto 5cqw 5cqw;height:60%;display:grid;grid-template-columns:1fr auto;align-content:end;align-items:end;gap:5px 10px;padding:16px}
-/* Blurred copies instead of backdrop-filter: Chrome does not cut a live backdrop to a polygon, and copies are cheap in the moving row. */
-.frost{position:absolute;z-index:-2;inset:0;clip-path:var(--shape)}.frost::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(rgb(22 19 15/.14),color-mix(in srgb,var(--white) 30%,transparent) 26%,var(--white) 54%)}
-.frost>div{position:absolute;left:-5cqw;bottom:-5cqw;width:100cqw;height:100cqh;background:var(--mist);filter:blur(13px) saturate(1.2)}
-.leaf::after{content:"";position:absolute;z-index:-1;inset:0;clip-path:var(--rim);background:linear-gradient(color-mix(in srgb,var(--white) 85%,transparent),var(--white))}
-.folder::after{content:"";position:absolute;z-index:1;inset:auto 8cqw 5cqw;height:30%;border-radius:18px;box-shadow:0 12px 26px -4px rgb(22 19 15/.26)}
-.folder h3{grid-column:1/-1;font-size:clamp(18px,1.5vw,22px);line-height:1.15;letter-spacing:-.015em}
-.folder p{align-self:center;font-size:13.5px;line-height:1.4;color:var(--ink2)}
-.go{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--white);transition:transform .5s var(--ease)}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.folder:hover img:nth-child(1){--y:-6}.folder:hover img:nth-child(2){--x:-60;--y:4;--r:-17deg}.folder:hover img:nth-child(3){--x:60;--y:4;--r:17deg}.folder:hover .go{transform:rotate(45deg)}}
-.sgrid{--n:3;--gap:clamp(12px,1.3vw,18px);margin-top:28px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap)}.sgrid .folder{width:calc((100% - (var(--n) - 1)*var(--gap))/var(--n));aspect-ratio:1}
-@media (min-width:1200px){.sgrid .folder{aspect-ratio:4/3}}
-@media (min-width:1760px){.sgrid{--n:6}.sgrid .folder{aspect-ratio:3/4}}
+/* tall photo card: name on top, pane of glass with pills below */
+.tall{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:24px;aspect-ratio:29/43;padding:22px;border-radius:14px;background:var(--c,var(--ink));color:var(--white);text-decoration:none}
+.tall img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}.tall:hover img{transform:scale(1.05)}
+.tall::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgb(22 19 15/.62),rgb(22 19 15/.3) 18%,transparent 40%)}
+.tall h3{font-size:clamp(20px,1.7vw,25px);line-height:1.15;letter-spacing:-.015em}
+/* the glass: the photo shows through blurred, with light along the edge; darkened enough for white text */
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 -12px -12px;padding:12px;border-radius:10px;background:linear-gradient(rgb(22 19 15/.26),rgb(22 19 15/.46));backdrop-filter:blur(14px) saturate(1.5) brightness(.82);box-shadow:inset 0 0 0 1px rgb(255 255 255/.3),inset 0 1.5px 0 rgb(255 255 255/.4),0 10px 26px -12px rgb(22 19 15/.5)}
+.pills li{padding:5px 12px;border-radius:99px;background:rgb(255 255 255/.13);box-shadow:inset 0 0 0 1px rgb(255 255 255/.16);font-size:13.5px;line-height:1.45}
+.sgrid{--n:3;--gap:clamp(12px,1.3vw,18px);margin-top:28px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap)}.sgrid .tall{width:calc((100% - (var(--n) - 1)*var(--gap))/var(--n));aspect-ratio:1}
+@media (min-width:1200px){.sgrid .tall{aspect-ratio:4/3}}
+@media (min-width:1760px){.sgrid{--n:6}.sgrid .tall{aspect-ratio:29/43}}
 
 /* the same cards as an endless row */
 #services{overflow:clip}.drift{margin:0 calc(var(--gut)*-1)}
 .drift>ul{display:flex;overflow-x:auto;scrollbar-width:none}.drift ul::-webkit-scrollbar{display:none}
-.drift>ul>li{flex:none;width:clamp(300px,24vw,360px);padding:4px 16px 4px 0}
+.drift>ul>li{flex:none;width:clamp(258px,24vw,360px);padding:4px 16px 4px 0}
 @media (hover:hover) and (pointer:fine){.drift ul,.drift a{cursor:grab;user-select:none}.drift .held,.drift .held a{cursor:grabbing}}
 
 /* work */

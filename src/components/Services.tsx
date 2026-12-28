@@ -6,7 +6,7 @@ import { ServiceCard } from './ServiceCard'
 
 type Props = { services: Service[]; page: Content['servicesPage'] }
 
-/** The main services as folders, or every service of one discipline; then tools with the other services, and the discovery call. */
+/** The main services as photo cards, or every service of one discipline; then tools with the other services, and the discovery call. */
 export function Services({ services, page: { taglines, tools, ask } }: Props) {
   const [discipline, setDiscipline] = useState<Discipline | 'All'>('All')
   // Until somebody marks the main services, every service is one.
@@ -48,7 +48,7 @@ export function Services({ services, page: { taglines, tools, ask } }: Props) {
                     <ul>
                       {items.map((s) => (
                         <li key={s.slug}>
-                          <a href={`/services/${s.slug}/`} data-pic={s.photos[0]?.src}>
+                          <a href={`/services/${s.slug}/`} data-pic={s.tall.src || s.picture.src || undefined}>
                             {s.name}
                           </a>
                         </li>

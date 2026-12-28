@@ -1,4 +1,4 @@
-/* Layers, back to front: photographed sky, the film, glass reflection, television and grass, clouds, text.
+/* Layers, back to front: photographed sky, rainbow light, the film, glass reflection, television and grass, clouds, text.
    Scrolling first clears the clouds (1.1 screens), then moves into the film. Values below are the start; useHeroCamera takes over.
    The picture box (.cam) keeps the shape of the artwork; useHeroCamera scales it about the picture tube on scroll. */
 .hero{height:450vh;height:450svh;background:var(--sky)}
@@ -8,6 +8,8 @@
 .cam img{position:absolute;width:100%;height:100%}
 .sky{position:absolute;inset:-6%;animation:drift 80s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate3d(-2.6%,0,0) scale(1.005)}to{transform:translate3d(2.6%,-.6%,0) scale(1.03)}}
+/* light on black, added to the sky */
+.bow{position:absolute;inset:0;mix-blend-mode:screen}.cloudy .bow{opacity:0}
 .front{pointer-events:none;transform:translateY(62svh)}
 /* One photograph in two overlapping halves; --p runs to 1 as they part, --lean is the pointer, -1..1. */
 .clouds{--p:.3;--lean:0;position:absolute;inset:0;pointer-events:none}
@@ -19,7 +21,7 @@
 .clouds .left{transform:translateX(calc(var(--p)*(-28% - 50vw) - var(--lean)*1.1vw)) scale(calc(1 + var(--p)*.45));transform-origin:75% 50%}
 .clouds .right{transform:translateX(calc(var(--p)*(28% + 50vw) - var(--lean)*1.8vw)) scale(calc(1 + var(--p)*.45));transform-origin:25% 50%}
 .hero.still :is(.clouds,.opening){display:none}.cloudy .hint{color:var(--ink);text-shadow:none}
-@media (scripting:none){.clouds,.opening{display:none}.front{transform:none}.hero .copy{opacity:1}}
+@media (scripting:none){.cloudy .bow{opacity:1}.clouds,.opening{display:none}.front{transform:none}.hero .copy{opacity:1}}
 /* glass buttons over the picture */
 .stage .btn:not(.solid){background:rgb(255 255 255/.16);border-color:rgb(255 255 255/.55);backdrop-filter:blur(14px)}.stage .btn:not(.solid):hover{background:var(--paper);border-color:var(--paper)}
 /* the foreground pictures are laid out larger than shown, so they stay sharp while the camera moves in */

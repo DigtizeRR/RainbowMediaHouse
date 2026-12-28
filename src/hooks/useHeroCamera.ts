@@ -42,7 +42,7 @@ function lay(w: number, h: number, [a, b, c, d]: Quad) {
 }
 
 /**
- * The hero opens on half-parted clouds. Scrolling clears them and raises the hill; then it moves the camera
+ * The hero opens on half-parted clouds. Scrolling clears them and raises the hill, with a rainbow behind it; then it moves the camera
  * into the television until the film fills the screen.
  * Writes styles directly so scrolling never re-renders React. `still` (reduced motion) is a one-screen hero.
  */
@@ -53,7 +53,7 @@ export function useHeroCamera(ref: RefObject<HTMLElement | null>, still: boolean
     const stage = find('.stage'), back = find('.back'), front = find('.front')
     const film = find('.film'), inner = find('.film-in'), bar = find('.filmbar')
     const copy = find('.copy'), hint = find('.hint'), shade = find('.shade')
-    const clouds = find('.clouds'), opening = find('.opening')
+    const clouds = find('.clouds'), bow = find('.bow'), opening = find('.opening')
     // Same query as the <source> and CSS switch, so geometry and picture always agree.
     const tall = window.matchMedia('(max-aspect-ratio: 9/10)')
 
@@ -101,6 +101,7 @@ export function useHeroCamera(ref: RefObject<HTMLElement | null>, still: boolean
       /** How far the hill still is below its place. */
       const below = (1 - ramp(intro, 0.3, 1)) * vh * 0.62
       const arrived = ramp(intro, 0.78, 1)
+      bow.style.opacity = `${ramp(intro, 0.4, 0.85)}`
 
       const z = ramp(t, 0.06, 0.74)
       const s = end ** z

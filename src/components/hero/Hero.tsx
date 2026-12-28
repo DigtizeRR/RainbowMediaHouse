@@ -1,9 +1,11 @@
 import { useRef } from 'react'
 import cloudLeft from '../../assets/hero/cloud-left.webp'
 import cloudRight from '../../assets/hero/cloud-right.webp'
+import deskBow from '../../assets/hero/desk-bow.webp'
 import deskFg from '../../assets/hero/desk-fg.webp'
 import deskSky from '../../assets/hero/desk-sky.webp'
 import deskTv from '../../assets/hero/desk-tv.webp'
+import mobBow from '../../assets/hero/mob-bow.webp'
 import mobFg from '../../assets/hero/mob-fg.webp'
 import mobSky from '../../assets/hero/mob-sky.webp'
 import type { Content } from '../../content/schema'
@@ -54,6 +56,7 @@ export function Hero({ hero }: { hero: Content['home']['hero'] }) {
       <div className="stage">
         <div className="cam back" aria-hidden="true">
           <Layer name="sky" tall={mobSky} wide={deskSky} />
+          <Layer name="bow" tall={mobBow} wide={deskBow} />
         </div>
         <div className="shade" aria-hidden="true" />
         <div className="film">

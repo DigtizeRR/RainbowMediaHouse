@@ -1,28 +1,27 @@
 import { useRef } from 'react'
 import meadow from '../assets/hero/meadow.webp'
+import meadowMap from '../assets/hero/meadow-map.webp'
 import { useWind, type Scene } from '../hooks/useWind'
 
-/** Lengths are in heights of the picture. The photograph stays whole; each stem in it sways on its own, and gusts travel from left to right. */
+/** Lengths are in heights of the picture, which repeats sideways. */
 const SHADER = `
 uniform sampler2D meadow;
 
 void main() {
-  // Free tips at the top move most; lower down the plants hold each other.
-  float free = mix(.3, 1., pow(clamp(1. - p.y, 0., 1.), 1.6));
-  float lean = w * free;
-  vec2 from = p - vec2(lean * .038, abs(lean) * lean * .007);
   float ratio = float(textureSize(meadow, 0).x) / float(textureSize(meadow, 0).y);
-  vec4 c = texture(meadow, vec2(from.x / ratio + .5, from.y));
-  // Bent leaves catch the light.
-  c.rgb *= 1. + (w - .4) * .1;
+  vec2 at = vec2(p.x / ratio + .5, p.y);
+  float l = lean(at);
+  // A plant that leans also comes down a little.
+  vec2 from = at - vec2(l * .021 / ratio, l * l * .003);
+  vec4 c = texture(meadow, from);
+  c.rgb *= 1. + l * .07;
   // The top of the picture is empty sky; blurred copies of the picture are not.
   color = c * smoothstep(.03, .06, from.y);
 }`
 
 const scene = (near: boolean): Scene => ({
   shader: SHADER,
-  samplers: ['meadow'],
-  pictures: [meadow],
+  pictures: { meadow, map: meadowMap },
   place(set, host) {
     const row = host.clientHeight
     const width = host.clientWidth / row

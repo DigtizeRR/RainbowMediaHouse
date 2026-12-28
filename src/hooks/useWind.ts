@@ -1,57 +1,53 @@
 import { useEffect, type RefObject } from 'react'
 import { useReducedMotion } from './useReducedMotion'
 
-const COLUMNS = 128
-const ROWS = 24
-
-/** The waves are long, so the wind is worked out on a grid and not for every pixel: the same picture for far less work. */
+/** One triangle that covers the canvas. */
 const VERTEX = `#version 300 es
 uniform vec2 scale;     // canvas to p: p = uv * scale + offset
 uniform vec2 offset;
-uniform float time;
 out vec2 uv;            // in the canvas, 0..1 from the top left
 out vec2 p;             // the same place, in heights of the picture
-out float w;            // the wind there
-
-/** How far the plants at p lean. Only smooth waves of one fixed speed each: plants side by side never drift apart, however long the page is open. */
-float wind(vec2 p) {
-  float gust = .5 + .5 * sin(p.x * 1.2 - time * .5 + .8 * sin(p.x * .6 - time * .15 + p.y * 1.4));
-  float ripple = sin(p.x * 2.6 - time * .85 + p.y * 1.6 + .6 * sin(p.x * 1.5 + p.y * 2.));
-  // Neighbouring stems follow one another a moment later.
-  float sway = sin(time * 1.15 - p.x * 2.4 + 1.3 * sin(p.x * 4.6 + p.y * 1.8) + .5 * sin(p.x * 8.3 - p.y * 2.2));
-  return gust * .8 + ripple * (.12 + .14 * gust) + sway * (.08 + .13 * gust);
-}
 
 void main() {
-  int cell = gl_VertexID / 6;
-  int corner = gl_VertexID % 6;
-  vec2 at = vec2(cell % ${COLUMNS}, cell / ${COLUMNS}) + vec2(corner == 1 || corner > 3, corner == 2 || corner == 3 || corner == 5);
-  uv = at / vec2(${COLUMNS}, ${ROWS});
+  uv = vec2(gl_VertexID == 1, gl_VertexID == 2) * 2.;
   p = uv * scale + offset;
-  w = wind(p);
   gl_Position = vec4(uv.x * 2. - 1., 1. - uv.y * 2., 0, 1);
 }`
 
-/** Start of every fragment shader. */
+/**
+ * Start of every fragment shader. The ground never moves: `map` (scripts/plant-map.py) says for every place how far its
+ * plant swings and at which moment. Flower heads and tips swing, roots do not.
+ */
 const HEAD = `#version 300 es
 precision highp float;
+uniform sampler2D map;
+uniform float time;
 in vec2 uv;
 in vec2 p;
-in float w;
 out vec4 color;
+
+/** How far the plant at this place in the picture leans, about -1..1. */
+float lean(vec2 at) {
+  vec2 plant = (texture(map, at).rg - 128. / 255.) * 2.;
+  // Passing gusts make the plants swing further; they push nothing sideways.
+  float gust = .75 + .25 * sin(p.x * 1.2 - time * .5 + .8 * sin(p.x * .6 - time * .15 + p.y * 1.4));
+  // Two swings of different length, so no plant repeats itself exactly.
+  return gust * (dot(plant, vec2(sin(time * 1.5), cos(time * 1.5))) * .75 + dot(plant.yx, vec2(cos(time * .93), sin(time * .93))) * .35);
+}
 `
+
+/** Milliseconds between pictures. Plants move about half a pixel in this time; the rest of the page keeps up. */
+const EVERY = 1000 / 30
 
 type Set = (name: string, ...values: number[]) => void
 
 export type Scene = {
-  /** GLSL after HEAD: its samplers in the order of `pictures`, and main(). */
+  /** GLSL after HEAD: the samplers of `pictures`, and main(). */
   shader: string
-  samplers: string[]
-  pictures: string[]
+  /** By sampler; `map` is the movement map. */
+  pictures: Record<string, string>
   /** Sets the uniforms that depend on the size of the host: scale and offset, and its own. */
   place: (set: Set, host: HTMLElement) => void
-  /** Milliseconds between pictures; without it every frame of the screen. */
-  every?: number
   /** 0..1, read every frame. At 0 the still picture shows. */
   strength?: (host: HTMLElement) => number
 }
@@ -85,7 +81,7 @@ function createWind(host: HTMLElement, scene: Scene, pictures: HTMLImageElement[
     gl.generateMipmap(gl.TEXTURE_2D)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
-    gl.uniform1i(gl.getUniformLocation(program, scene.samplers[i]), i)
+    gl.uniform1i(gl.getUniformLocation(program, Object.keys(scene.pictures)[i]), i)
   })
 
   const set: Set = (name, ...values) => {
@@ -118,7 +114,7 @@ function createWind(host: HTMLElement, scene: Scene, pictures: HTMLImageElement[
       if (!force) return still()
       gl.uniform1f(time, clock / 1000)
       gl.uniform1f(strength, force)
-      gl.drawArrays(gl.TRIANGLES, 0, COLUMNS * ROWS * 6)
+      gl.drawArrays(gl.TRIANGLES, 0, 3)
       host.classList.add('windy')
     },
     remove() {
@@ -152,7 +148,7 @@ export function useWind(ref: RefObject<HTMLElement | null>, scene: Scene) {
     const step = (now: number) => {
       frame = requestAnimationFrame(step)
       // A few milliseconds early still counts, or every other frame would be missed.
-      if (scene.every && now - before < scene.every - 4) return
+      if (now - before < EVERY - 4) return
       // Real time, so the speed is even however late a frame is. A pause does not count.
       clock += Math.min(now - before, 100)
       before = now
@@ -164,7 +160,7 @@ export function useWind(ref: RefObject<HTMLElement | null>, scene: Scene) {
     }
     const prepare = async () => {
       await loaded()
-      const pictures = scene.pictures.map((src) => Object.assign(new Image(), { src }))
+      const pictures = Object.values(scene.pictures).map((src) => Object.assign(new Image(), { src }))
       await Promise.all(pictures.map((picture) => picture.decode()))
       if (gone) return
       wind = createWind(host, scene, pictures)

@@ -3,16 +3,11 @@ import type { Content, Post, Project, Service } from '../content/schema.ts'
 
 export type Seo = { title: string; description: string }
 
-export type ServiceCard = Pick<Service, 'name' | 'slug' | 'discipline' | 'includes' | 'picture' | 'main'> & { photos: Picture[] }
+export type ServiceCard = Pick<Service, 'name' | 'slug' | 'discipline' | 'includes' | 'picture' | 'tall' | 'main'>
 export type WorkCard = Pick<Project, 'name' | 'slug' | 'categories' | 'year' | 'cover'> & { shots: string[] }
 export type PostCard = Pick<Post, 'title' | 'short' | 'tag' | 'slug' | 'date' | 'cover'>
 
-/** The photos in a service's folder: its own two, then covers of its related projects. */
-const serviceCard = (projects: Project[]) => ({ name, slug, discipline, includes, picture, tall, main, projects: related }: Service): ServiceCard => {
-  const all = [tall, picture, ...pick(projects, related).map((p) => p.cover)].filter((p) => p.src)
-  const photos = all.filter((p, i) => all.findIndex((q) => q.src === p.src) === i).slice(0, 3)
-  return { name, slug, discipline, includes, picture, main, photos }
-}
+const serviceCard = ({ name, slug, discipline, includes, picture, tall, main }: Service): ServiceCard => ({ name, slug, discipline, includes, picture, tall, main })
 const workCard = ({ name, slug, categories, year, cover, gallery }: Project): WorkCard => ({
   name, slug, categories, year, cover, shots: gallery.slice(0, 3).map((g) => g.src),
 })
@@ -25,7 +20,7 @@ function pick<T extends { slug: string }>(from: T[], slugs: string[]) {
 type PageOf = {
   home: Pick<Content, 'home' | 'testimonials'> & { services: ServiceCard[]; work: WorkCard[]; posts: PostCard[]; read: string; clients: Content['clients'] }
   about: Pick<Content, 'about' | 'process' | 'testimonials' | 'clients'> & { photos: Picture[] }
-  services: Pick<Content, 'servicesPage' | 'process'> & { services: ServiceCard[] }
+  services: Pick<Content, 'servicesPage'> & { services: ServiceCard[] }
   service: { service: Service; detail: Content['servicesPage']['detail']; work: WorkCard[]; more: ServiceCard[]; process: Content['process'] }
   work: Pick<Content, 'workPage'> & { work: WorkCard[] }
   project: { project: Project; detail: Content['workPage']['detail']; next: WorkCard }
@@ -73,7 +68,7 @@ export function resolve(content: Content, path: string, drafts = false): View | 
         kind: 'home',
         home,
         testimonials,
-        services: pick(services, home.services.featured).map(serviceCard(projects)),
+        services: pick(services, home.services.featured).map(serviceCard),
         work: pick(projects, home.work.featured).map(workCard),
         posts: posts.slice(0, 4).map(postCard),
         read: content.blogPage.read,
@@ -86,8 +81,8 @@ export function resolve(content: Content, path: string, drafts = false): View | 
       return view(about.seo, { kind: 'about', about, process, testimonials, clients, photos: photos.slice(0, COLLAGE) })
     }
     case '/services/': {
-      const { servicesPage, process } = content
-      return view(servicesPage.seo, { kind: 'services', servicesPage, process, services: services.map(serviceCard(projects)) })
+      const { servicesPage } = content
+      return view(servicesPage.seo, { kind: 'services', servicesPage, services: services.map(serviceCard) })
     }
     case '/work/': {
       const featuredFirst = projects.toSorted((a, b) => Number(b.featured) - Number(a.featured))
@@ -118,7 +113,7 @@ export function resolve(content: Content, path: string, drafts = false): View | 
       // The same discipline first, then the rest.
       more: [...others.filter((s) => s.discipline === service.discipline), ...others.filter((s) => s.discipline !== service.discipline)]
         .slice(0, 6)
-        .map(serviceCard(projects)),
+        .map(serviceCard),
     }, service.picture.src || undefined)
   }
   if (section === 'work') {
