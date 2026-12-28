@@ -3,11 +3,16 @@ import type { Content, Post, Project, Service } from '../content/schema.ts'
 
 export type Seo = { title: string; description: string }
 
-export type ServiceCard = Pick<Service, 'name' | 'slug' | 'discipline' | 'includes' | 'picture' | 'tall' | 'bg' | 'main'>
+export type ServiceCard = Pick<Service, 'name' | 'slug' | 'discipline' | 'includes' | 'picture' | 'main'> & { photos: Picture[] }
 export type WorkCard = Pick<Project, 'name' | 'slug' | 'categories' | 'year' | 'cover'> & { shots: string[] }
 export type PostCard = Pick<Post, 'title' | 'short' | 'tag' | 'slug' | 'date' | 'cover'>
 
-const serviceCard = ({ name, slug, discipline, includes, picture, tall, bg, main }: Service): ServiceCard => ({ name, slug, discipline, includes, picture, tall, bg, main })
+/** The photos in a service's folder: its own two, then covers of its related projects. */
+const serviceCard = (projects: Project[]) => ({ name, slug, discipline, includes, picture, tall, main, projects: related }: Service): ServiceCard => {
+  const all = [tall, picture, ...pick(projects, related).map((p) => p.cover)].filter((p) => p.src)
+  const photos = all.filter((p, i) => all.findIndex((q) => q.src === p.src) === i).slice(0, 3)
+  return { name, slug, discipline, includes, picture, main, photos }
+}
 const workCard = ({ name, slug, categories, year, cover, gallery }: Project): WorkCard => ({
   name, slug, categories, year, cover, shots: gallery.slice(0, 3).map((g) => g.src),
 })
@@ -68,7 +73,7 @@ export function resolve(content: Content, path: string, drafts = false): View | 
         kind: 'home',
         home,
         testimonials,
-        services: pick(services, home.services.featured).map(serviceCard),
+        services: pick(services, home.services.featured).map(serviceCard(projects)),
         work: pick(projects, home.work.featured).map(workCard),
         posts: posts.slice(0, 4).map(postCard),
         read: content.blogPage.read,
@@ -82,7 +87,7 @@ export function resolve(content: Content, path: string, drafts = false): View | 
     }
     case '/services/': {
       const { servicesPage, process } = content
-      return view(servicesPage.seo, { kind: 'services', servicesPage, process, services: services.map(serviceCard) })
+      return view(servicesPage.seo, { kind: 'services', servicesPage, process, services: services.map(serviceCard(projects)) })
     }
     case '/work/': {
       const featuredFirst = projects.toSorted((a, b) => Number(b.featured) - Number(a.featured))
@@ -113,7 +118,7 @@ export function resolve(content: Content, path: string, drafts = false): View | 
       // The same discipline first, then the rest.
       more: [...others.filter((s) => s.discipline === service.discipline), ...others.filter((s) => s.discipline !== service.discipline)]
         .slice(0, 6)
-        .map(serviceCard),
+        .map(serviceCard(projects)),
     }, service.picture.src || undefined)
   }
   if (section === 'work') {

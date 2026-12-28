@@ -13,7 +13,6 @@
       "src": "/uploads/work/ell-diamonds-6.webp",
       "alt": "Shoppers carrying ELL Diamonds bags"
     },
-    "bg": "var(--sand)",
     "intro": "A logo is the part people remember. The identity around it is what makes them recognise you everywhere else. We design both together, so your brand looks like itself on a swing tag, a shopfront and a phone screen.",
     "includes": [
       "Logo design",
@@ -42,7 +41,6 @@
       "src": "/uploads/work/ell-diamonds-3.webp",
       "alt": "White ELL Diamonds product boxes on a desk"
     },
-    "bg": "var(--sand)",
     "intro": "Some products need more than a flat picture. We build them into three-dimensional scenes with their own light, depth and material, made to hold attention in a busy feed.",
     "includes": [
       "Scene and art direction",
@@ -69,7 +67,6 @@
       "src": "/uploads/work/just-beanify-10.webp",
       "alt": "Woman in a teal headscarf holding a Just Beanify cup"
     },
-    "bg": "var(--sand)",
     "intro": "A good feed has a point of view. We plan what your brand talks about, design how it looks, and keep the two consistent from post to post.",
     "includes": [
       "Channel strategy",
@@ -98,7 +95,6 @@
       "src": "/uploads/work/panash-wellness-3.webp",
       "alt": "Panash bottle with roses and a brass vase"
     },
-    "bg": "var(--sand)",
     "intro": "Packaging does its job in a few seconds, next to everyone else’s. We design packs that are easy to spot, easy to read and clearly part of your brand.",
     "includes": [
       "Pack design",
@@ -126,7 +122,6 @@
       "src": "/uploads/work/website-design-development-3.webp",
       "alt": "Hartvan Clothing store on a tablet"
     },
-    "bg": "var(--sand)",
     "intro": "Your website is often the first place people meet your brand. We design and build it under one roof, so what you approve is what goes live.",
     "includes": [
       "Web design",
@@ -155,7 +150,6 @@
       "src": "/uploads/work/muwin-2.webp",
       "alt": "Photographer in a grey and white Muwin T-shirt by a pool"
     },
-    "bg": "var(--sand)",
     "intro": "Your own pictures beat borrowed ones. We plan the idea, direct the shoot and deliver images and films that belong to your brand alone.",
     "includes": [
       "Art direction",
@@ -184,7 +178,6 @@
       "src": "/uploads/work/hartvan-clothing-3.webp",
       "alt": "Person carrying a white canvas tote bag with the Hartvan logo"
     },
-    "bg": "var(--sand)",
     "intro": "Before the logo comes the idea. We work out who you are for, what sets you apart and what people should feel when they meet your brand.",
     "includes": [
       "Brand positioning",
@@ -212,7 +205,6 @@
       "src": "/uploads/work/muwin-6.webp",
       "alt": "Yellow T-shirt with the Muwin symbol"
     },
-    "bg": "var(--sand)",
     "intro": "Movement can explain in seconds what a paragraph cannot. We animate logos, products and ideas so they are easier to follow and harder to forget.",
     "includes": [
       "Logo animation",
@@ -238,7 +230,6 @@
       "src": "/uploads/work/just-beanify-8.webp",
       "alt": "Just Beanify takeaway cup held over a notebook in bed"
     },
-    "bg": "var(--sand)",
     "intro": "Good copy sounds like a person, and that person sounds like your brand. We write headlines, captions and pages that are clear first and clever second.",
     "includes": [
       "Headlines and ad copy",
@@ -264,7 +255,6 @@
       "src": "/uploads/work/hartvan-clothing-1.webp",
       "alt": "Black Hartvan swing tag on a red cord, hanging from blue jeans"
     },
-    "bg": "var(--sand)",
     "intro": "A brand gets used by many hands. A style guide shows each of them how to use the logo, colours and type, so it stays recognisable as the team grows.",
     "includes": [
       "Logo rules",
@@ -291,7 +281,6 @@
       "src": "/uploads/work/ell-diamonds-5.webp",
       "alt": "ELL Diamonds advert in an open magazine"
     },
-    "bg": "var(--sand)",
     "intro": "From a visiting card to a campaign poster, every piece should look like it came from the same place. We design the everyday material that carries your brand.",
     "includes": [
       "Stationery",
@@ -319,7 +308,6 @@
       "src": "/uploads/work/ell-diamonds-7.webp",
       "alt": "ELL Diamonds pavement sign on a sunny street"
     },
-    "bg": "var(--sand)",
     "intro": "A campaign works when every piece pulls in the same direction. We agree the goal first, then plan the message, the channels and the timing around it.",
     "includes": [
       "Goals and message",
@@ -346,7 +334,6 @@
       "src": "/uploads/work/muwin-5.webp",
       "alt": "White Muwin T-shirt worn while working on a laptop"
     },
-    "bg": "var(--sun)",
     "intro": "People notice how you speak as much as what you say. We define a voice your team can actually write in, and show how it changes from a caption to a reply.",
     "includes": [
       "Voice principles",
@@ -370,7 +357,6 @@
       "src": "/uploads/work/hartvan-clothing-7.webp",
       "alt": "White Hartvan T-shirt with a back print, worn by a skateboarder"
     },
-    "bg": "var(--red)",
     "intro": "Good design starts with good questions. We look at your audience, your category and your competitors first, so design decisions have a reason behind them.",
     "includes": [
       "Audience research",
@@ -394,7 +380,6 @@
       "src": "/uploads/work/ell-diamonds-4.webp",
       "alt": "ELL Diamonds poster in a shop window"
     },
-    "bg": "var(--blue)",
     "intro": "Some stories are stronger when somebody else tells them. We find the angle in your brand worth talking about and prepare it for the people who can carry it further.",
     "includes": [
       "Story angles",

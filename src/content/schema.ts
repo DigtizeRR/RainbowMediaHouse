@@ -1,6 +1,6 @@
 // Everything an editor can change. Add a field here and it appears in the CMS, in the types and in the server check.
 import {
-  choice, choices, color, date, group, link, list, markdown, number, para, picture, refs, slug, text, title, toggle, video,
+  choice, choices, date, group, link, list, markdown, number, para, picture, refs, slug, text, title, toggle, video,
   type Value,
 } from './fields.ts'
 
@@ -156,11 +156,10 @@ export const schema = {
       name: title('Name'),
       slug: slug({ hint: 'The page is /services/address/. Changing it breaks old links.' }),
       discipline: choice('Discipline', DISCIPLINES),
-      main: toggle('Main service', { hint: 'On: a photo card at the top of the Services page. Off: a line under “Explore other tools and services”, and a card when visitors filter by its discipline.' }),
+      main: toggle('Main service', { hint: 'On: a folder at the top of the Services page. Off: a line under “Explore other tools and services”, and a card when visitors filter by its discipline.' }),
       text: para('Short text'),
       picture: picture('Photo on the service page', { hint: 'A square photo fits best. Shown next to the card photo below.' }),
-      tall: picture('Photo for the card', { hint: 'Shown as a tall card with white text on it. Without it, the photo above is used.' }),
-      bg: color('Card colour without a photo'),
+      tall: picture('Photo for the card', { hint: 'The front photo in the service’s folder. The photo above and the covers of related work stand behind it, three in all.' }),
       intro: para('Introduction on the service page'),
       includes: list('What it covers', 'point', title('Point')),
       projects: refs('Related work', 'projects'),
