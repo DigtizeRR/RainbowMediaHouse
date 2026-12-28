@@ -5,15 +5,10 @@ import { useWind, type Scene } from '../hooks/useWind'
 /** Lengths are in heights of the picture. The photograph stays whole; each stem in it sways on its own, and gusts travel from left to right. */
 const SHADER = `
 uniform sampler2D meadow;
-uniform float row;      // height of the picture, in pixels
-uniform float shift;    // sideways shift of the picture
 
 void main() {
-  vec2 p = vec2(gl_FragCoord.x - size.x * .5, size.y - gl_FragCoord.y) / row;
-  p.x -= shift;
   // Free tips at the top move most; lower down the plants hold each other.
   float free = mix(.3, 1., pow(clamp(1. - p.y, 0., 1.), 1.6));
-  float w = wind(p);
   float lean = w * free;
   vec2 from = p - vec2(lean * .038, abs(lean) * lean * .007);
   float ratio = float(textureSize(meadow, 0).x) / float(textureSize(meadow, 0).y);
@@ -28,11 +23,12 @@ const scene = (near: boolean): Scene => ({
   shader: SHADER,
   samplers: ['meadow'],
   pictures: [meadow],
-  place(set, host, density) {
+  place(set, host) {
     const row = host.clientHeight
-    set('row', row * density)
+    const width = host.clientWidth / row
     // The same places as in the still picture (sections.css).
-    set('shift', near ? 520 / row : 0)
+    set('scale', width, host.querySelector('canvas')!.clientHeight / row)
+    set('offset', -width / 2 - (near ? 520 / row : 0), 0)
   },
 })
 const FAR = scene(false)

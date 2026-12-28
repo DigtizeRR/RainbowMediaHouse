@@ -1,16 +1,17 @@
 import { useEffect, type RefObject } from 'react'
 import { useReducedMotion } from './useReducedMotion'
 
-const VERTEX = `#version 300 es
-in vec2 corner;
-void main() { gl_Position = vec4(corner, 0, 1); }`
+const COLUMNS = 128
+const ROWS = 24
 
-/** Start of every fragment shader: the same wind blows over the footer and the hero. */
-const WIND = `#version 300 es
-precision highp float;
-uniform vec2 size;      // canvas, in pixels
+/** The waves are long, so the wind is worked out on a grid and not for every pixel: the same picture for far less work. */
+const VERTEX = `#version 300 es
+uniform vec2 scale;     // canvas to p: p = uv * scale + offset
+uniform vec2 offset;
 uniform float time;
-out vec4 color;
+out vec2 uv;            // in the canvas, 0..1 from the top left
+out vec2 p;             // the same place, in heights of the picture
+out float w;            // the wind there
 
 /** How far the plants at p lean. Only smooth waves of one fixed speed each: plants side by side never drift apart, however long the page is open. */
 float wind(vec2 p) {
@@ -20,17 +21,35 @@ float wind(vec2 p) {
   float sway = sin(time * 1.15 - p.x * 2.4 + 1.3 * sin(p.x * 4.6 + p.y * 1.8) + .5 * sin(p.x * 8.3 - p.y * 2.2));
   return gust * .8 + ripple * (.12 + .14 * gust) + sway * (.08 + .13 * gust);
 }
+
+void main() {
+  int cell = gl_VertexID / 6;
+  int corner = gl_VertexID % 6;
+  vec2 at = vec2(cell % ${COLUMNS}, cell / ${COLUMNS}) + vec2(corner == 1 || corner > 3, corner == 2 || corner == 3 || corner == 5);
+  uv = at / vec2(${COLUMNS}, ${ROWS});
+  p = uv * scale + offset;
+  w = wind(p);
+  gl_Position = vec4(uv.x * 2. - 1., 1. - uv.y * 2., 0, 1);
+}`
+
+/** Start of every fragment shader. */
+const HEAD = `#version 300 es
+precision highp float;
+in vec2 uv;
+in vec2 p;
+in float w;
+out vec4 color;
 `
 
 type Set = (name: string, ...values: number[]) => void
 
 export type Scene = {
-  /** GLSL after WIND: its samplers in the order of `pictures`, and main(). */
+  /** GLSL after HEAD: its samplers in the order of `pictures`, and main(). */
   shader: string
   samplers: string[]
   pictures: string[]
-  /** Sets the uniforms that depend on the size of the host. `density`: canvas pixels per CSS pixel. */
-  place?: (set: Set, host: HTMLElement, density: number) => void
+  /** Sets the uniforms that depend on the size of the host: scale and offset, and its own. */
+  place: (set: Set, host: HTMLElement) => void
   /** 0..1, read every frame. At 0 the still picture shows. */
   strength?: (host: HTMLElement) => number
 }
@@ -45,7 +64,7 @@ function createWind(host: HTMLElement, scene: Scene, pictures: HTMLImageElement[
   const program = gl.createProgram()
   for (const [type, source] of [
     [gl.VERTEX_SHADER, VERTEX],
-    [gl.FRAGMENT_SHADER, WIND + scene.shader],
+    [gl.FRAGMENT_SHADER, HEAD + scene.shader],
   ] as const) {
     const shader = gl.createShader(type)!
     gl.shaderSource(shader, source)
@@ -55,13 +74,6 @@ function createWind(host: HTMLElement, scene: Scene, pictures: HTMLImageElement[
   gl.linkProgram(program)
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null
   gl.useProgram(program)
-
-  // One triangle that covers the canvas.
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
-  const corner = gl.getAttribLocation(program, 'corner')
-  gl.enableVertexAttribArray(corner)
-  gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0)
 
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
   pictures.forEach((picture, i) => {
@@ -88,8 +100,7 @@ function createWind(host: HTMLElement, scene: Scene, pictures: HTMLImageElement[
     canvas.width = Math.round(canvas.clientWidth * density)
     canvas.height = Math.round(canvas.clientHeight * density)
     gl.viewport(0, 0, canvas.width, canvas.height)
-    set('size', canvas.width, canvas.height)
-    scene.place?.(set, host, density)
+    scene.place(set, host)
   }
   const still = () => host.classList.remove('windy')
   canvas.addEventListener('webglcontextlost', still)
@@ -105,7 +116,7 @@ function createWind(host: HTMLElement, scene: Scene, pictures: HTMLImageElement[
       if (!force) return still()
       gl.uniform1f(time, clock / 1000)
       gl.uniform1f(strength, force)
-      gl.drawArrays(gl.TRIANGLES, 0, 3)
+      gl.drawArrays(gl.TRIANGLES, 0, COLUMNS * ROWS * 6)
       host.classList.add('windy')
     },
     remove() {
