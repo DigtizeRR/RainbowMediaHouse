@@ -24,10 +24,12 @@ for m,t,k in [(0,4.1,.95),(1,5.2,.7)]: add('blue',hs[m],k,t,BLUE[0],(.10,0))
 for m,t,k in [(0,3.6,1.3),(1,5.5,1.2),(2,1.7,1.4),(1,2.5,1.25)]: add('seed',tall[m],k,t,W,(0,random.uniform(-.12,.12)))
 for me,t,k in [(g2[1],5.3,1.0),(gm[0],2.1,1.2),(g2[2],.2,1.1),(gm[1],5.4,1.1),(g2[0],3.2,1.15)]: add('straw',me,k,t,W,(.05,0))
 for m,t,k in [(2,5.0,1),(0,2.3,1)]: add('near',g2[m],k,t,W,(.05,0))
-# clumps for the edge of the card, of several plants: (mesh, x, size, turn, lean)
-CLUMPS=[[(g2[1],0,1.0,2.2,0),(gm[0],.05,1.2,4.9,.1),(tall[2],-.03,1.0,5.2,-.07),(tall[0],.055,.82,1.3,.12),(sd[0],-.075,1.35,3.3,-.05),(g2[3],-.07,.7,1.2,-.15)],
- [(g2[2],0,.72,5.0,-.05),(gm[1],-.04,1.0,.9,-.12),(tall[1],.03,.72,2.9,.10)],
- [(g2[0],0,.95,.4,.05),(g2[3],.08,.85,4.2,.15),(tall[1],-.02,.88,.2,-.1),(sd[2],.06,1.25,5.6,.1),(gm[1],.13,.8,3.1,.2)]]
+# clumps for the edge of the card, of several plants: (mesh, x, height in metres, turn, lean). Many reach nearly as high as the tallest, so that the part above the edge is full
+lg=plants('grass_medium_01',['large_a_LOD0','large_b_LOD0','large_c_LOD0'],'grass')
+CLUMPS=[[(lg[1],0,.27,2.6,.02),(lg[0],-.05,.25,.7,-.07),(lg[2],.05,.23,4.4,.09),(tall[2],-.03,.29,5.2,-.05),(tall[0],.035,.30,1.3,.06),(tall[0],-.08,.23,.6,-.12),(tall[2],.08,.24,2.4,.14),(g2[1],-.02,.29,2.2,-.05),(g2[2],.03,.28,3.4,.06)],
+ [(lg[2],0,.23,.4,-.03),(lg[1],.04,.20,3.4,.09),(tall[1],.02,.25,2.9,.06),(tall[0],-.03,.22,4.7,-.09),(g2[2],0,.24,5.0,-.04),(g2[0],.03,.23,1.9,.08)],
+ [(lg[0],.03,.26,5.5,.04),(lg[2],-.03,.24,2.9,-.06),(lg[1],.09,.22,1.1,.12),(tall[1],-.02,.29,.2,-.06),(tall[2],.03,.27,3.3,.03),(tall[1],.12,.21,1.6,.18),(g2[0],0,.28,.4,.03),(g2[1],.06,.26,4.0,.10),(g2[3],-.06,.22,4.2,-.12)]]
+CLUMPS=[[(m,x,h/max(v.co.z for v in m.vertices),u,b) for m,x,h,u,b in c] for c in CLUMPS]
 for c in CLUMPS: add('clump',c,1,0)
 o=bpy.data.objects.new('c',bpy.data.cameras.new('c')); s.collection.objects.link(o); s.camera=o; o.data.type='ORTHO'
 a=math.radians(11); up=Vector((0,math.sin(a),math.cos(a))); 
@@ -35,7 +37,11 @@ info=json.load(open(WORK+'s/info.json')) if os.path.exists(WORK+'s/info.json') e
 for i,(kind,me,k,t,c,l) in enumerate(L):
     if i in have: continue
     PX=700 if kind=='near' else 900 if kind=='nearflower' else 1300
-    ps=[put(s,m,x,0,0,z,u,(.05,b)) for m,x,z,u,b in me] if kind=='clump' else [put(s,me,0,0,0,k,t,l,c)]; bpy.context.view_layer.update()
+    ps=[put(s,m,x,0,0,z,u,(.05,b)) for m,x,z,u,b in me] if kind=='clump' else [put(s,me,0,0,0,k,t,l,c)]
+    if kind=='clump':   # upright: the broad blades drawn in to half their spread
+        for p in ps:
+            k_=.5 if p.data in lg else .8; p.scale=(p.scale[0]*k_,p.scale[1]*k_,p.scale[2])
+    bpy.context.view_layer.update()
     q=[p.matrix_world@v.co for p in ps for v in p.data.vertices]; x0,x1=min(v.x for v in q),max(v.x for v in q); y=[v@up for v in q]; y0,y1=min(y),max(y); m=.006
     w,h=x1-x0+2*m,y1-y0+2*m
     o.data.ortho_scale=max(w,h); o.location=Vector(((x0+x1)/2,0,0))+up*((y0+y1)/2)-Vector((0,math.cos(a),-math.sin(a)))*4; o.rotation_euler=(math.pi/2-a,0,0)
