@@ -100,9 +100,9 @@ footer::before,.meadow{transition:opacity .6s}.foot{transition:box-shadow .6s}
 .cta-row{display:grid;grid-template-columns:1fr auto auto;gap:16px clamp(24px,4vw,56px);align-items:center;padding-bottom:clamp(20px,2.2vw,30px);margin-bottom:clamp(20px,2.2vw,30px);border-bottom:1px solid var(--line)}.cta-row h2{font-size:clamp(24px,2.5vw,36px);max-width:14ch}.cta-row p{font-size:14px;color:var(--ink2)}.cta-row .mail{padding:2px 0 0}.cta-row .btn{background:var(--ink);border-color:var(--ink);color:var(--paper)}.cta-row .btn:hover{background:none;color:var(--ink)}
 /* The yellow ring of base.css is too faint on the light card. */
 footer :focus-visible{outline-color:var(--ink)}
-/* logo, pages, social: the logo stands level with the first line of links */
-.foot-nav{display:grid;grid-template-columns:auto 2fr 1fr;column-gap:clamp(48px,6vw,96px);align-items:start}.foot-nav>a{margin-top:12px}.foot-nav img{width:auto;height:104px}.foot-nav>ul{justify-self:end}
-.foot-nav nav ul{display:grid;grid-template:repeat(3,auto)/1fr 1fr;grid-auto-flow:column}.foot-nav li a{display:inline-block;padding:7px 0;font-weight:500;text-decoration:none}.foot-nav li a:hover{text-decoration:underline;text-underline-offset:4px}
+/* logo at the left, pages and social together at the right with one gap between all columns; the logo stands level with the first line of links */
+.foot-nav{display:grid;grid-template-columns:1fr auto auto;column-gap:clamp(48px,6vw,96px);align-items:start}.foot-nav>a{justify-self:start;margin-top:12px}.foot-nav img{width:auto;height:104px}
+.foot-nav nav{column-gap:inherit}.foot-nav nav ul{display:grid;grid-template:repeat(3,auto)/auto auto;grid-auto-flow:column;column-gap:inherit}.foot-nav li a{display:inline-block;padding:7px 0;font-weight:500;text-decoration:none}.foot-nav li a:hover{text-decoration:underline;text-underline-offset:4px}
 .base{display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:space-between;align-items:center;margin-top:22px;font-size:13.5px;color:var(--ink2)}.base a{display:inline-block;padding:8px 0;color:var(--ink);font-weight:600}
 
 @media (max-width:1020px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.covers{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -117,7 +117,7 @@ footer :focus-visible{outline-color:var(--ink)}
   /* the field for phones is 800 units wide: from 480px it grows to reach both sides */
   footer{--h:max(150px,31.5vw)}
   .cta-row{grid-template-columns:minmax(0,1fr)}.cta-row .btn{grid-area:auto;justify-self:start}.cta-row .mail{display:inline-flex;align-items:center;min-height:44px;padding:0;font-size:clamp(14px,4.6vw,20px)}
-  .foot-nav{grid-template-columns:1fr 1fr;gap:10px 16px}.foot-nav>a{grid-column:1/-1;justify-self:start;margin:0}.foot-nav img{height:84px}.foot-nav>ul{justify-self:stretch}.foot-nav nav ul{display:block}
+  .foot-nav{grid-template-columns:1fr 1fr;gap:10px 16px}.foot-nav>a{grid-column:1/-1;margin:0}.foot-nav img{height:84px}.foot-nav nav ul{display:block}
   .foot-nav li a,.base a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;padding:0}.base{margin-top:10px}
 }
 @media (max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.front-page{padding:12px}.tag{left:9px;top:9px;padding:3px 10px;font-size:12px}}
