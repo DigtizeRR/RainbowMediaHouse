@@ -12,6 +12,8 @@ import plants from '../../assets/meadow/plants.avif'
 import plantsQuick from '../../assets/meadow/plants-quick.avif'
 import plantsSmall from '../../assets/meadow/plants-small.avif'
 import plantsSmallQuick from '../../assets/meadow/plants-small-quick.avif'
+import still from '../../assets/meadow/still.avif'
+import stillSmall from '../../assets/meadow/still-small.avif'
 import plans from '../../assets/meadow/plans.json'
 import { useMedia } from '../../hooks/useReducedMotion'
 import { useDrawing, type Source } from '../../hooks/useWind'
@@ -32,6 +34,16 @@ const BREEZE: Wind = { reach: 1, pace: 1 }
 /** Phones draw the meadow at 60% of its size, and the movement with it: this makes up for it. */
 const PHONE_BREEZE: Wind = { reach: 1.75, pace: 1.3 }
 
+/** Shows the still picture, flowers included, once it is decoded: the sky waits for it (sections.css). */
+async function showStill(host: HTMLElement) {
+  const picture = host.querySelector('img')
+  if (picture) {
+    picture.loading = 'eager'
+    await picture.decode().catch(() => {})
+  }
+  if (!host.classList.contains('drawn')) host.classList.add('bare')
+}
+
 /** Sky, field and flowers show together (sections.css), so each row also waits for the sky. Loaded a few screens ahead. */
 function source(plan: Plan, wind: Wind): Source {
   const names = [...plan.grounds.map((g) => g.picture), plan.picture]
@@ -39,7 +51,7 @@ function source(plan: Plan, wind: Wind): Source {
     pictures: names.map((name) => FILES[name]),
     quick: [...names.map((name) => QUICK[name]), sky],
     ahead: '2500px',
-    failed: (host) => host.classList.add('bare'),
+    failed: showStill,
     create: (host, pictures) => createField(host, plan, wind, names, pictures.slice(0, names.length)),
     still: true,
   }
@@ -60,8 +72,8 @@ export function Meadow({ front = false }: { front?: boolean }) {
     <div ref={ref} className={front ? 'meadow fore' : 'meadow'} aria-hidden="true">
       {!front && (
         <picture>
-          <source media={PHONE} srcSet={bodySmall} />
-          <source srcSet={body} />
+          <source media={PHONE} srcSet={stillSmall} />
+          <source srcSet={still} />
           {/* No src: React sets it again after loading, and phones would then fetch the wide picture too. */}
           <img alt="" loading="lazy" />
         </picture>

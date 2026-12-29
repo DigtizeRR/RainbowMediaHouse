@@ -1,5 +1,7 @@
 """Small copies of the meadow pictures, a third as wide: the meadow shows with these until the sharp ones are decoded.
-Run after plan.py, from the repository root. Needs only Pillow. Also writes the size of each sheet of plants into plans.json."""
+Run after plan.py, from the repository root. Needs only Pillow. Also writes the size of each sheet of plants into plans.json.
+still.avif and still-small.avif show if the canvas is late or cannot be drawn. They are the canvas behind the card, saved from a
+browser with reduced motion and no scrollbar: 2000px wide, and 600px wide at double density; then scaled to 1600 and 900px."""
 import json, os
 from PIL import Image
 OUT = 'src/assets/meadow/'

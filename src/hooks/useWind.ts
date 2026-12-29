@@ -40,7 +40,7 @@ float lean(vec2 at) {
 const EVERY = 1000 / 30
 
 /** Milliseconds a host near the screen waits for its drawing before `failed` shows something else. */
-const PATIENCE = 6000
+const PATIENCE = 2500
 
 type Set = (name: string, ...values: number[]) => void
 

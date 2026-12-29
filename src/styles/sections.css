@@ -91,7 +91,7 @@ footer::before,.meadow{transition:opacity .6s}.foot{transition:box-shadow .6s}
 @media (prefers-reduced-motion:reduce){footer::before,.meadow,.foot{transition:none}}
 .meadow{position:absolute;inset:auto 0 0;z-index:-1;height:calc(var(--h)*2.2);font-size:var(--h);pointer-events:none}
 .fore{z-index:1;height:calc(var(--h)*1.8)}
-/* the grass alone, if the canvas cannot be drawn, is late, or there are no scripts */
+/* a still picture of the meadow, if the canvas cannot be drawn, is late, or there are no scripts */
 .meadow img{position:absolute;left:50%;bottom:0;translate:-50%;width:auto;max-width:none;height:2.2em;display:none}.meadow.bare img{display:block}@media (scripting:none){.meadow img{display:block}}
 /* Clipped: Chrome shows the bottom row of a canvas as a thin line at its top when it lies between pixels. */
 .meadow canvas{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(2px 0 0)}.bare canvas{display:none}
