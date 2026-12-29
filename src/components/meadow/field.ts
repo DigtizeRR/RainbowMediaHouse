@@ -15,6 +15,9 @@ export type Plan = {
   plants: number[][]
 }
 
+/** How far the plants lean and how fast the wind goes, against the numbers in the plan. */
+export type Wind = { reach: number; pace: number }
+
 const SPAN = 250
 const SEGMENTS = 14
 /** Position in the texture (left, top, width, height, px); where it stands (side: -1 left edge, 0 middle, 1 right edge; x; y;
@@ -25,7 +28,9 @@ const GUST = `
 uniform float time;
 /** -1..1. Runs across the field from the left, in uneven fronts. */
 float gust(vec2 at) {
-  return sin(at.x * .0062 - time * .62 + .9 * sin(at.x * .0021 - time * .19 + at.y * .006));
+  float front = sin(at.x * .0062 - time * .62 + .9 * sin(at.x * .0021 - time * .19 + at.y * .006));
+  // A second, slower wind makes some gusts strong and lets others die away.
+  return front * (.62 + .38 * sin(at.x * .0017 - time * .23 + at.y * .004));
 }`
 
 /** The fine grain of a photograph, one spot per pixel of the screen. */
@@ -72,6 +77,7 @@ in vec4 cut, stand, move, look;
 uniform vec2 view;
 uniform vec2 size;
 uniform float density;
+uniform float reach;
 out vec2 uv;
 out float height;
 out float light;
@@ -86,7 +92,7 @@ void main() {
   // Each plant has its own time; a gust reaches one after the other and makes them lean further.
   float g = gust(root);
   float swing = (.72 + .28 * g) * (.3 + .7 * sin(6.2832 * time / move.y + move.z - root.x * .004) + .12 * sin(6.2832 * time / move.y * 2.3 + move.z * 1.7));
-  float lean = move.x * swing;
+  float lean = move.x * reach * swing;
   // Bends up to the head, and goes on straight from there.
   float neck = move.w, v = strip.y, bent = min(v, neck);
   float all = 2. * neck - neck * neck;
@@ -133,7 +139,7 @@ function compile(gl: WebGL2RenderingContext, vertex: string, fragment: string) {
 }
 
 /** Draws `plan` in a canvas in `host`. `pictures`: by name. Returns null if the browser cannot. */
-export function createField(host: HTMLElement, plan: Plan, pictures: Record<string, HTMLImageElement>): Drawing | null {
+export function createField(host: HTMLElement, plan: Plan, wind: Wind, pictures: Record<string, HTMLImageElement>): Drawing | null {
   const canvas = document.createElement('canvas')
   const gl = canvas.getContext('webgl2', { antialias: false, depth: false })
   if (!gl) return null
@@ -176,6 +182,7 @@ export function createField(host: HTMLElement, plan: Plan, pictures: Record<stri
   gl.uniform1i(gl.getUniformLocation(plant, 'picture'), unit[plan.picture])
   gl.uniform2f(gl.getUniformLocation(plant, 'size'), sheet.naturalWidth, sheet.naturalHeight)
   gl.uniform1f(gl.getUniformLocation(plant, 'density'), plan.density)
+  gl.uniform1f(gl.getUniformLocation(plant, 'reach'), wind.reach)
 
   const at = (program: WebGLProgram, name: string) => gl.getUniformLocation(program, name)
   const times = [at(ground, 'time'), at(plant, 'time')]
@@ -190,7 +197,7 @@ export function createField(host: HTMLElement, plan: Plan, pictures: Record<stri
     for (const g of plan.grounds) {
       gl.uniform1i(picture, unit[g.picture])
       gl.uniform4fv(box, g.box)
-      gl.uniform1f(sway, g.sway)
+      gl.uniform1f(sway, g.sway * wind.reach)
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
     }
     gl.useProgram(plant)
@@ -219,7 +226,7 @@ export function createField(host: HTMLElement, plan: Plan, pictures: Record<stri
 
   return {
     draw(now) {
-      clock = now
+      clock = now * wind.pace
       paint()
     },
     remove() {

@@ -27,7 +27,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - About opens with a collage of pictures, and the client logos run in three rows. Quotes stand on white cards in an endless row with arrows and dots that slides on by itself and pauses under the pointer; long ones open with “Read more”. A quote written on LinkedIn can link there.
 - The current page in the menu is bold with a line in the three logo colours, on every background, instead of red or brown.
 - Header slides away while scrolling down and returns on scrolling up, as a compact pane of frosted glass; buttons on clouds are glass too.
-- Footer: a card as wide as the page content, standing in a sunlit meadow under the sky instead of black: a hazy field far away, grass with clumps of flowers, and a few large blurred plants close by. No plant appears twice. Each plant sways on its own root as gusts cross the field, and all stand still when reduced motion is on. The contact form is on white.
+- Footer: a card as wide as the page content, standing in a sunlit meadow under the sky instead of black: a hazy field far away, grass with dry patches, seed heads and uneven clumps of flowers, and a few large blurred plants close by. No plant appears twice. Each plant sways on its own root as gusts cross the field, further and faster on phones so it shows on a small screen, and all stand still when reduced motion is on. The contact form is on white.
 - The line under a page title is larger, as approved in the meeting. Blog posts have a smaller title and a lighter first paragraph.
 - Titles no longer break after every word when reduced motion is on.
 

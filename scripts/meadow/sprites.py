@@ -19,17 +19,27 @@ for m,t,k in [(0,.8,1.15),(1,2.5,1.3),(0,3.7,1.05)]: add('tuft',gm[m],k,t,W,(.05
 for m,t,k in [(3,1.3,1),(3,5.6,1),(2,2.6,1),(1,5.0,1)]: add('near',g2[m],k,t,W,(.05,0))
 for m,t,k in [(0,1.2,1),(1,5.6,1)]: add('near',tall[m],k,t,W,(0,.05))
 add('nearflower',ur[2],1,5.2,W,(.45,0)); add('nearflower',ga[0],1,2.9,W,(.5,0)); add('nearflower',hs[0],1,2.2,PINK[1],(.1,0))
+# more of the same, each turned another way: blue plants to take single flowers from, seed heads, dry tufts, blades close by
+for m,t,k in [(0,4.1,.95),(1,5.2,.7)]: add('blue',hs[m],k,t,BLUE[0],(.10,0))
+for m,t,k in [(0,3.6,1.3),(1,5.5,1.2),(2,1.7,1.4),(1,2.5,1.25)]: add('seed',tall[m],k,t,W,(0,random.uniform(-.12,.12)))
+for me,t,k in [(g2[1],5.3,1.0),(gm[0],2.1,1.2),(g2[2],.2,1.1),(gm[1],5.4,1.1),(g2[0],3.2,1.15)]: add('straw',me,k,t,W,(.05,0))
+for m,t,k in [(2,5.0,1),(0,2.3,1)]: add('near',g2[m],k,t,W,(.05,0))
+# clumps for the edge of the card, of several plants: (mesh, x, size, turn, lean)
+CLUMPS=[[(g2[1],0,1.0,2.2,0),(gm[0],.05,1.2,4.9,.1),(tall[2],-.03,1.0,5.2,-.07),(tall[0],.055,.82,1.3,.12),(sd[0],-.075,1.35,3.3,-.05),(g2[3],-.07,.7,1.2,-.15)],
+ [(g2[2],0,.72,5.0,-.05),(gm[1],-.04,1.0,.9,-.12),(tall[1],.03,.72,2.9,.10)],
+ [(g2[0],0,.95,.4,.05),(g2[3],.08,.85,4.2,.15),(tall[1],-.02,.88,.2,-.1),(sd[2],.06,1.25,5.6,.1),(gm[1],.13,.8,3.1,.2)]]
+for c in CLUMPS: add('clump',c,1,0)
 o=bpy.data.objects.new('c',bpy.data.cameras.new('c')); s.collection.objects.link(o); s.camera=o; o.data.type='ORTHO'
 a=math.radians(11); up=Vector((0,math.sin(a),math.cos(a))); 
 info=json.load(open(WORK+'s/info.json')) if os.path.exists(WORK+'s/info.json') else []; have={d['i'] for d in info}
 for i,(kind,me,k,t,c,l) in enumerate(L):
     if i in have: continue
     PX=700 if kind=='near' else 900 if kind=='nearflower' else 1300
-    p=put(s,me,0,0,0,k,t,l,c); bpy.context.view_layer.update()
-    q=[p.matrix_world@v.co for v in me.vertices]; x0,x1=min(v.x for v in q),max(v.x for v in q); y=[v@up for v in q]; y0,y1=min(y),max(y); m=.006
+    ps=[put(s,m,x,0,0,z,u,(.05,b)) for m,x,z,u,b in me] if kind=='clump' else [put(s,me,0,0,0,k,t,l,c)]; bpy.context.view_layer.update()
+    q=[p.matrix_world@v.co for p in ps for v in p.data.vertices]; x0,x1=min(v.x for v in q),max(v.x for v in q); y=[v@up for v in q]; y0,y1=min(y),max(y); m=.006
     w,h=x1-x0+2*m,y1-y0+2*m
     o.data.ortho_scale=max(w,h); o.location=Vector(((x0+x1)/2,0,0))+up*((y0+y1)/2)-Vector((0,math.cos(a),-math.sin(a)))*4; o.rotation_euler=(math.pi/2-a,0,0)
     s.render.resolution_x=round(w*PX); s.render.resolution_y=round(h*PX)
     s.render.filepath=f'{WORK}s/{i:02d}.png'; bpy.ops.render.render(write_still=True)
-    info.append(dict(i=i,kind=kind,w=w,h=h,root=[(0-x0+m)/w,(0-y0+m)/h])); bpy.data.objects.remove(p)
+    info.append(dict(i=i,kind=kind,w=w,h=h,root=[(0-x0+m)/w,(0-y0+m)/h])); [bpy.data.objects.remove(p) for p in ps]
     json.dump(info,open(WORK+'s/info.json','w'))

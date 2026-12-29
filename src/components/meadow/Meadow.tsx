@@ -8,20 +8,24 @@ import plantsSmall from '../../assets/meadow/plants-small.avif'
 import plans from '../../assets/meadow/plans.json'
 import { useMedia } from '../../hooks/useReducedMotion'
 import { useDrawing, type Source } from '../../hooks/useWind'
-import { createField, type Plan } from './field'
+import { createField, type Plan, type Wind } from './field'
 
 const FILES: Record<string, string> = { body, bodySmall, far, near, plants, plantsSmall }
 
-function source(plan: Plan): Source {
+const BREEZE: Wind = { reach: 1, pace: 1 }
+/** Phones draw the meadow at 60% of its size, and the movement with it: this makes up for it. */
+const PHONE_BREEZE: Wind = { reach: 1.75, pace: 1.3 }
+
+function source(plan: Plan, wind: Wind): Source {
   const names = [...plan.grounds.map((g) => g.picture), plan.picture]
   return {
     pictures: names.map((name) => FILES[name]),
-    create: (host, pictures) => createField(host, plan, Object.fromEntries(names.map((name, i) => [name, pictures[i]]))),
+    create: (host, pictures) => createField(host, plan, wind, Object.fromEntries(names.map((name, i) => [name, pictures[i]]))),
     still: true,
   }
 }
-const WIDE = { back: source(plans.back), front: source(plans.front) }
-const SMALL = { back: source(plans.backSmall), front: source(plans.frontSmall) }
+const WIDE = { back: source(plans.back, BREEZE), front: source(plans.front, BREEZE) }
+const SMALL = { back: source(plans.backSmall, PHONE_BREEZE), front: source(plans.frontSmall, PHONE_BREEZE) }
 const PHONE = '(max-width: 600px)'
 
 /**
