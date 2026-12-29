@@ -9,6 +9,8 @@ export type Plan = {
   /** By name of the texture: left, bottom, width, height in units. Back to front. */
   grounds: { picture: string; box: number[]; sway: number }[]
   picture: string
+  /** Width and height of that texture, px. Its small copy is used with the same numbers. */
+  sheet: number[]
   /** Pixels of the texture per unit. */
   density: number
   /** Back to front. See ATTRIBUTES for the numbers. */
@@ -138,8 +140,8 @@ function compile(gl: WebGL2RenderingContext, vertex: string, fragment: string) {
   return gl.getProgramParameter(program, gl.LINK_STATUS) ? program : null
 }
 
-/** Draws `plan` in a canvas in `host`. `pictures`: by name. Returns null if the browser cannot. */
-export function createField(host: HTMLElement, plan: Plan, wind: Wind, pictures: Record<string, HTMLImageElement>): Drawing | null {
+/** Draws `plan` in a canvas in `host`. `pictures`: in the order of `names`. Returns null if the browser cannot. */
+export function createField(host: HTMLElement, plan: Plan, wind: Wind, names: string[], pictures: HTMLImageElement[]): Drawing | null {
   const canvas = document.createElement('canvas')
   const gl = canvas.getContext('webgl2', { antialias: false, depth: false })
   if (!gl) return null
@@ -150,17 +152,21 @@ export function createField(host: HTMLElement, plan: Plan, wind: Wind, pictures:
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
   gl.enable(gl.BLEND)
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
-  const unit: Record<string, number> = {}
-  for (const [i, name] of Object.keys(pictures).entries()) {
-    unit[name] = i
+  const unit = Object.fromEntries(names.map((name, i) => [name, i]))
+  const fill = (from: HTMLImageElement[]) =>
+    from.forEach((source, i) => {
+      gl.activeTexture(gl.TEXTURE0 + i)
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source)
+      gl.generateMipmap(gl.TEXTURE_2D)
+    })
+  names.forEach((_, i) => {
     gl.activeTexture(gl.TEXTURE0 + i)
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pictures[name])
-    gl.generateMipmap(gl.TEXTURE_2D)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
-  }
+  })
+  fill(pictures)
 
   gl.useProgram(plant)
   const buffer = (data: Float32Array<ArrayBuffer>) => {
@@ -178,9 +184,8 @@ export function createField(host: HTMLElement, plan: Plan, wind: Wind, pictures:
     gl.vertexAttribPointer(at, 4, gl.FLOAT, false, 64, i * 16)
     gl.vertexAttribDivisor(at, 1)
   })
-  const sheet = pictures[plan.picture]
   gl.uniform1i(gl.getUniformLocation(plant, 'picture'), unit[plan.picture])
-  gl.uniform2f(gl.getUniformLocation(plant, 'size'), sheet.naturalWidth, sheet.naturalHeight)
+  gl.uniform2f(gl.getUniformLocation(plant, 'size'), plan.sheet[0], plan.sheet[1])
   gl.uniform1f(gl.getUniformLocation(plant, 'density'), plan.density)
   gl.uniform1f(gl.getUniformLocation(plant, 'reach'), wind.reach)
 
@@ -228,6 +233,10 @@ export function createField(host: HTMLElement, plan: Plan, wind: Wind, pictures:
   return {
     draw(now) {
       clock = now * wind.pace
+      paint()
+    },
+    sharpen(sharp) {
+      fill(sharp)
       paint()
     },
     remove() {

@@ -1,17 +1,32 @@
 import { useRef } from 'react'
 import sky from '../../assets/hero/desk-sky.webp'
 import body from '../../assets/meadow/body.avif'
+import bodyQuick from '../../assets/meadow/body-quick.avif'
 import bodySmall from '../../assets/meadow/body-small.avif'
+import bodySmallQuick from '../../assets/meadow/body-small-quick.avif'
 import far from '../../assets/meadow/far.avif'
+import farQuick from '../../assets/meadow/far-quick.avif'
 import near from '../../assets/meadow/near.avif'
+import nearQuick from '../../assets/meadow/near-quick.avif'
 import plants from '../../assets/meadow/plants.avif'
+import plantsQuick from '../../assets/meadow/plants-quick.avif'
 import plantsSmall from '../../assets/meadow/plants-small.avif'
+import plantsSmallQuick from '../../assets/meadow/plants-small-quick.avif'
 import plans from '../../assets/meadow/plans.json'
 import { useMedia } from '../../hooks/useReducedMotion'
 import { useDrawing, type Source } from '../../hooks/useWind'
 import { createField, type Plan, type Wind } from './field'
 
 const FILES: Record<string, string> = { body, bodySmall, far, near, plants, plantsSmall }
+/** A third as wide (scripts/meadow/quick.py): decoded in a fraction of the time, so sky, grass and flowers can show at once. */
+const QUICK: Record<string, string> = {
+  body: bodyQuick,
+  bodySmall: bodySmallQuick,
+  far: farQuick,
+  near: nearQuick,
+  plants: plantsQuick,
+  plantsSmall: plantsSmallQuick,
+}
 
 const BREEZE: Wind = { reach: 1, pace: 1 }
 /** Phones draw the meadow at 60% of its size, and the movement with it: this makes up for it. */
@@ -21,10 +36,11 @@ const PHONE_BREEZE: Wind = { reach: 1.75, pace: 1.3 }
 function source(plan: Plan, wind: Wind): Source {
   const names = [...plan.grounds.map((g) => g.picture), plan.picture]
   return {
-    pictures: [...names.map((name) => FILES[name]), sky],
+    pictures: names.map((name) => FILES[name]),
+    quick: [...names.map((name) => QUICK[name]), sky],
     ahead: '2500px',
     failed: (host) => host.classList.add('bare'),
-    create: (host, pictures) => createField(host, plan, wind, Object.fromEntries(names.map((name, i) => [name, pictures[i]]))),
+    create: (host, pictures) => createField(host, plan, wind, names, pictures.slice(0, names.length)),
     still: true,
   }
 }

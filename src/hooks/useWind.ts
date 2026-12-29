@@ -40,7 +40,7 @@ float lean(vec2 at) {
 const EVERY = 1000 / 30
 
 /** Milliseconds a host near the screen waits for its drawing before `failed` shows something else. */
-const PATIENCE = 2000
+const PATIENCE = 6000
 
 type Set = (name: string, ...values: number[]) => void
 
@@ -55,8 +55,8 @@ export type Scene = {
   strength?: (host: HTMLElement) => number
 }
 
-/** `draw`: at this moment, in milliseconds. */
-export type Drawing = { draw: (clock: number) => void; remove: () => void }
+/** `draw`: at this moment, in milliseconds. `sharpen`: takes `pictures` in place of `quick` (Source). */
+export type Drawing = { draw: (clock: number) => void; sharpen?: (pictures: HTMLImageElement[]) => void; remove: () => void }
 
 /** Draws the scene in a canvas over the still picture in `host`. Returns null if the browser cannot. */
 function createWind(host: HTMLElement, scene: Scene, pictures: HTMLImageElement[]): Drawing | null {
@@ -135,10 +135,21 @@ const loaded = () =>
     ? Promise.resolve()
     : new Promise<void>((done) => window.addEventListener('load', () => done(), { once: true }))
 
+const load = (sources: string[]) =>
+  Promise.all(
+    sources.map(async (src) => {
+      const picture = Object.assign(new Image(), { src })
+      await picture.decode()
+      return picture
+    }),
+  )
+
 /** What a canvas over `host` shows. Must keep its identity between renders. */
 export type Source = {
   /** Loaded when the host comes within `ahead` of the screen (200px if not set), then given to `create` in this order. */
   pictures: string[]
+  /** Small copies of `pictures`, in the same order: the drawing is made with these, without waiting for the page to load. */
+  quick?: string[]
   ahead?: string
   create: (host: HTMLElement, pictures: HTMLImageElement[]) => Drawing | null
   /** Called if it cannot be made, or is late: then `create` may still follow. */
@@ -175,14 +186,22 @@ export function useDrawing(ref: RefObject<HTMLElement | null>, source: Source) {
       cancelAnimationFrame(frame)
       if (visible && drawing && !calm) frame = requestAnimationFrame(step)
     }
-    const prepare = async () => {
-      await loaded()
-      const pictures = source.pictures.map((src) => Object.assign(new Image(), { src }))
-      await Promise.all(pictures.map((picture) => picture.decode()))
+    const start = (pictures: HTMLImageElement[]) => {
       if (gone) return
       drawing = source.create(host, pictures)
       if (!drawing) source.failed?.(host)
       run()
+    }
+    const prepare = async () => {
+      if (source.quick) {
+        start(await load(source.quick))
+        if (!drawing) return
+      }
+      await loaded()
+      if (gone) return
+      const pictures = await load(source.pictures)
+      if (!source.quick) start(pictures)
+      else if (!gone) drawing!.sharpen!(pictures)
     }
     const near = new IntersectionObserver(
       // A busy page gets several entries at once: the last one is true now.
@@ -191,7 +210,7 @@ export function useDrawing(ref: RefObject<HTMLElement | null>, source: Source) {
         asked = true
         // A picture that fails to load leaves the still one in place.
         prepare().catch(() => {
-          if (!gone) source.failed?.(host)
+          if (!gone && !drawing) source.failed?.(host)
         })
       },
       { rootMargin: source.ahead ?? '200px' },

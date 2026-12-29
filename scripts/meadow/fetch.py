@@ -5,7 +5,8 @@ To make it again, in an environment with `bpy` 4.5 (Blender as a module), numpy,
   python scripts/meadow/ground.py far     the field far away
   python scripts/meadow/sprites.py        every flower, seed head and tuft as a cut-out
   python scripts/meadow/plan.py           colours, places, sheets: writes src/assets/meadow/
-To move a plant or change a colour, change plan.py or pack.py and run only the last one."""
+  python scripts/meadow/quick.py          small copies that show first
+To move a plant or change a colour, change plan.py or pack.py and run only the last two."""
 import json, os, urllib.request
 WORK = os.environ.get('MEADOW', '/tmp/meadow') + '/'
 PLANTS = ['grass_medium_01', 'grass_medium_02', 'grass_bermuda_01', 'flower_gazania', 'flower_heliophila', 'flower_ursinia', 'dandelion_01', 'weed_plant_02']
