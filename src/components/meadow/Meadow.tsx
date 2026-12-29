@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import sky from '../../assets/hero/desk-sky.webp'
 import body from '../../assets/meadow/body.avif'
 import bodySmall from '../../assets/meadow/body-small.avif'
 import far from '../../assets/meadow/far.avif'
@@ -16,10 +17,13 @@ const BREEZE: Wind = { reach: 1, pace: 1 }
 /** Phones draw the meadow at 60% of its size, and the movement with it: this makes up for it. */
 const PHONE_BREEZE: Wind = { reach: 1.75, pace: 1.3 }
 
+/** Sky, field and flowers show together (sections.css), so each row also waits for the sky. Loaded a few screens ahead. */
 function source(plan: Plan, wind: Wind): Source {
   const names = [...plan.grounds.map((g) => g.picture), plan.picture]
   return {
-    pictures: names.map((name) => FILES[name]),
+    pictures: [...names.map((name) => FILES[name]), sky],
+    ahead: '2500px',
+    failed: (host) => host.classList.add('bare'),
     create: (host, pictures) => createField(host, plan, wind, Object.fromEntries(names.map((name, i) => [name, pictures[i]]))),
     still: true,
   }

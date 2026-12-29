@@ -134,9 +134,12 @@ const loaded = () =>
 
 /** What a canvas over `host` shows. Must keep its identity between renders. */
 export type Source = {
-  /** Loaded when the host comes near the screen, then given to `create` in this order. */
+  /** Loaded when the host comes within `ahead` of the screen (200px if not set), then given to `create` in this order. */
   pictures: string[]
+  ahead?: string
   create: (host: HTMLElement, pictures: HTMLImageElement[]) => Drawing | null
+  /** Called if it cannot be made. */
+  failed?: (host: HTMLElement) => void
   /** With reduced motion it is still made, but never runs. */
   still?: boolean
 }
@@ -174,24 +177,34 @@ export function useDrawing(ref: RefObject<HTMLElement | null>, source: Source) {
       await Promise.all(pictures.map((picture) => picture.decode()))
       if (gone) return
       drawing = source.create(host, pictures)
+      if (!drawing) source.failed?.(host)
       run()
     }
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || asked) return
+        asked = true
+        // A picture that fails to load leaves the still one in place.
+        prepare().catch(() => {
+          if (!gone) source.failed?.(host)
+        })
+      },
+      { rootMargin: source.ahead ?? '200px' },
+    )
     const io = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting
-        if (visible && !asked) {
-          asked = true
-          // A picture that fails to load leaves the still one in place.
-          prepare().catch(() => {})
-        }
         run()
       },
       { rootMargin: '200px' },
     )
     // The hill starts below the edge of the hero: watch the stage, so it is ready before it rises.
-    io.observe(host.closest('.stage') ?? host)
+    const area = host.closest('.stage') ?? host
+    near.observe(area)
+    io.observe(area)
     return () => {
       gone = true
+      near.disconnect()
       io.disconnect()
       cancelAnimationFrame(frame)
       drawing?.remove()

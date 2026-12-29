@@ -217,7 +217,8 @@ export function createField(host: HTMLElement, plan: Plan, wind: Wind, pictures:
     }
     paint()
   }
-  const bare = () => host.classList.remove('drawn')
+  const bare = () => host.classList.add('bare')
+  host.classList.remove('bare')
   canvas.addEventListener('webglcontextlost', bare)
   host.append(canvas)
   resize()
@@ -231,7 +232,8 @@ export function createField(host: HTMLElement, plan: Plan, wind: Wind, pictures:
     },
     remove() {
       watch.disconnect()
-      bare()
+      canvas.removeEventListener('webglcontextlost', bare)
+      host.classList.remove('drawn', 'bare')
       canvas.remove()
       gl.getExtension('WEBGL_lose_context')?.loseContext()
     },
