@@ -39,6 +39,9 @@ float lean(vec2 at) {
 /** Milliseconds between pictures. Plants move about half a pixel in this time; the rest of the page keeps up. */
 const EVERY = 1000 / 30
 
+/** Milliseconds a host near the screen waits for its drawing before `failed` shows something else. */
+const PATIENCE = 2000
+
 type Set = (name: string, ...values: number[]) => void
 
 export type Scene = {
@@ -138,7 +141,7 @@ export type Source = {
   pictures: string[]
   ahead?: string
   create: (host: HTMLElement, pictures: HTMLImageElement[]) => Drawing | null
-  /** Called if it cannot be made. */
+  /** Called if it cannot be made, or is late: then `create` may still follow. */
   failed?: (host: HTMLElement) => void
   /** With reduced motion it is still made, but never runs. */
   still?: boolean
@@ -155,6 +158,7 @@ export function useDrawing(ref: RefObject<HTMLElement | null>, source: Source) {
     let visible = false
     let asked = false
     let gone = false
+    let late = 0
     let drawing: Drawing | null = null
     let clock = 0
     let before = 0
@@ -181,8 +185,9 @@ export function useDrawing(ref: RefObject<HTMLElement | null>, source: Source) {
       run()
     }
     const near = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting || asked) return
+      // A busy page gets several entries at once: the last one is true now.
+      (entries) => {
+        if (!entries.at(-1)!.isIntersecting || asked) return
         asked = true
         // A picture that fails to load leaves the still one in place.
         prepare().catch(() => {
@@ -192,9 +197,11 @@ export function useDrawing(ref: RefObject<HTMLElement | null>, source: Source) {
       { rootMargin: source.ahead ?? '200px' },
     )
     const io = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting
+      (entries) => {
+        visible = entries.at(-1)!.isIntersecting
         run()
+        clearTimeout(late)
+        if (visible && !drawing) late = window.setTimeout(() => drawing ?? source.failed?.(host), PATIENCE)
       },
       { rootMargin: '200px' },
     )
@@ -207,6 +214,7 @@ export function useDrawing(ref: RefObject<HTMLElement | null>, source: Source) {
       near.disconnect()
       io.disconnect()
       cancelAnimationFrame(frame)
+      clearTimeout(late)
       drawing?.remove()
     }
   }, [calm, ref, source])

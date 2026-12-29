@@ -85,13 +85,13 @@ form .btn{background:var(--ink);border-color:var(--ink);color:var(--paper)}form 
 /* footer: the sky again, and a card that stands in a meadow. --h is 250 units of the meadow (meadow/field.ts); past 2000px it grows, so the picture always reaches both sides. */
 footer{--h:clamp(150px,17vw,max(250px,12.5vw));position:relative;isolation:isolate;overflow:clip;padding:clamp(90px,9vw,150px) var(--gut) calc(var(--h)*1.05)}
 footer::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(var(--paper),transparent 34%),url(../assets/hero/desk-sky.webp) 50% 12%/cover}
-/* Sky, field and flowers come in together, once both rows are drawn (`drawn`) or cannot be (`bare`). */
+/* Sky, field and flowers come in together, once both rows are drawn (`drawn`), or cannot be or are late (`bare`). */
 footer::before,.meadow{transition:opacity .6s}.foot{transition:box-shadow .6s}
 @media (scripting:enabled){footer:has(.meadow:not(.drawn,.bare))::before,footer:has(.meadow:not(.drawn,.bare)) .meadow{opacity:0;transition:none}footer:has(.meadow:not(.drawn,.bare)) .foot{box-shadow:none;transition:none}}
 @media (prefers-reduced-motion:reduce){footer::before,.meadow,.foot{transition:none}}
 .meadow{position:absolute;inset:auto 0 0;z-index:-1;height:calc(var(--h)*2.2);font-size:var(--h);pointer-events:none}
 .fore{z-index:1;height:calc(var(--h)*1.8)}
-/* the grass alone, if the canvas cannot be drawn or there are no scripts */
+/* the grass alone, if the canvas cannot be drawn, is late, or there are no scripts */
 .meadow img{position:absolute;left:50%;bottom:0;translate:-50%;width:auto;max-width:none;height:2.2em;display:none}.meadow.bare img{display:block}@media (scripting:none){.meadow img{display:block}}
 /* Clipped: Chrome shows the bottom row of a canvas as a thin line at its top when it lies between pixels. */
 .meadow canvas{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(2px 0 0)}.bare canvas{display:none}
