@@ -31,13 +31,26 @@ CLUMPS=[[(lg[1],0,.27,2.6,.02),(lg[0],-.05,.25,.7,-.07),(lg[2],.05,.23,4.4,.09),
  [(lg[0],.03,.26,5.5,.04),(lg[2],-.03,.24,2.9,-.06),(lg[1],.09,.22,1.1,.12),(tall[1],-.02,.29,.2,-.06),(tall[2],.03,.27,3.3,.03),(tall[1],.12,.21,1.6,.18),(g2[0],0,.28,.4,.03),(g2[1],.06,.26,4.0,.10),(g2[3],-.06,.22,4.2,-.12)]]
 CLUMPS=[[(m,x,h/max(v.co.z for v in m.vertices),u,b) for m,x,h,u,b in c] for c in CLUMPS]
 for c in CLUMPS: add('clump',c,1,0)
+# beds: a few plants grown together, for a full meadow. Each once. (mesh, x, y, size, turn, lean, colour)
+random.seed(21); WHITE=[(1,1,1,1)]
+def bed(sort,n,wide):
+    P=[]
+    for j in range(n):
+        x=(j+random.uniform(.2,.8))/n*wide-wide/2; y=random.uniform(-.09,.09); t=random.uniform(0,6.28)
+        if sort in('blue','pink'): P.append((random.choice(hs),x,y,random.uniform(.62,1.0),t,.10,random.choice(BLUE if sort=='blue' else PINK)))
+        elif sort=='orange': P.append((random.choice(ur+ga[:3]),x,y,random.uniform(.85,1.35),t,random.uniform(.3,.6),W))
+        else: P.append((random.choice(ur),x,y,random.uniform(.6,.95),t,random.uniform(.35,.65),W))
+    return P
+BEDS=[('bed',s,n,w) for s,n,w in [('blue',4,.34),('pink',4,.34),('pink',5,.42),('blue',3,.26),('pink',3,.28),('blue',5,.40),('pink',4,.36),('blue',4,.30),('pink',5,.38),('blue',4,.36),
+ ('pink',3,.24),('blue',3,.30),('pink',4,.32),('blue',5,.44),('pink',5,.44),('blue',3,.22)]]+[('marigold','orange',n,w) for n,w in [(4,.36),(5,.42),(3,.28),(4,.32),(5,.38),(3,.24),(4,.40),(5,.44)]]+[('daisy','white',n,w) for n,w in [(3,.26),(4,.34),(3,.22),(4,.30)]]
+for k,s_,n,w in BEDS: add(k,bed(s_,n,w),1,0)
 o=bpy.data.objects.new('c',bpy.data.cameras.new('c')); s.collection.objects.link(o); s.camera=o; o.data.type='ORTHO'
 a=math.radians(11); up=Vector((0,math.sin(a),math.cos(a))); 
 info=json.load(open(WORK+'s/info.json')) if os.path.exists(WORK+'s/info.json') else []; have={d['i'] for d in info}
 for i,(kind,me,k,t,c,l) in enumerate(L):
     if i in have: continue
     PX=700 if kind=='near' else 900 if kind=='nearflower' else 1300
-    ps=[put(s,m,x,0,0,z,u,(.05,b)) for m,x,z,u,b in me] if kind=='clump' else [put(s,me,0,0,0,k,t,l,c)]
+    ps=[put(s,m,x,0,0,z,u,(.05,b)) for m,x,z,u,b in me] if kind=='clump' else [put(s,m,x,y,0,z,u,(b,0),q) for m,x,y,z,u,b,q in me] if type(me) is list else [put(s,me,0,0,0,k,t,l,c)]
     if kind=='clump':   # upright: the broad blades drawn in to half their spread
         for p in ps:
             k_=.5 if p.data in lg else .8; p.scale=(p.scale[0]*k_,p.scale[1]*k_,p.scale[2])

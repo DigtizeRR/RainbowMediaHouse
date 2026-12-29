@@ -7,8 +7,9 @@ def soften(a,r): return gaussian_filter(a,(r,r,0)).astype(np.float32)
 B=os.environ.get('MEADOW', '/tmp/meadow') + '/'; OUT='src/assets/meadow/'
 os.makedirs(OUT,exist_ok=True); INFO={d['i']:d for d in json.load(open(B+'s/info.json'))}
 UNIT=740   # units per metre at the front of the field
-GROW=dict(blue=1.3,pink=1.3,orange=1.12,seed=1.05,tuft=1.0,straw=1.0,clump=1.0,single=1.3,near=2.1,nearflower=2.6)
-CUT=dict(blue=.38,pink=.38,orange=.18,seed=.18,tuft=.10,straw=.10,clump=.06,single=.0,near=.0,nearflower=.12)   # foot left out: it is hidden in the grass
+GROW=dict(blue=1.3,pink=1.3,orange=1.12,seed=1.05,tuft=1.0,straw=1.0,clump=1.0,single=1.3,bed=1.2,marigold=1.0,daisy=.85,near=2.1,nearflower=2.6)
+CUT=dict(blue=.38,pink=.38,orange=.18,seed=.18,tuft=.10,straw=.10,clump=.06,single=.0,bed=.36,marigold=.16,daisy=.2,near=.0,nearflower=.12)   # foot left out: it is hidden in the grass
+GOLD=(24,91,93,94,96)
 def arr(im): return np.asarray(im.convert('RGBA'),np.float32)/255
 def pic(a): return Image.fromarray((np.clip(a,0,1)*255+.5).astype(np.uint8))
 def sat(rgb,k):
@@ -31,7 +32,8 @@ def cutout(i,density,blur=0):
     p=arr(im); p[...,:3]*=p[...,3:]; pm=[Image.fromarray(p[...,c]).resize((max(2,round(w*density)),max(2,round(h*density))),Image.LANCZOS) for c in range(4)]
     m=6+int(blur*2.5); q=np.stack([np.pad(np.asarray(c,np.float32),((m,0),(m,m))) for c in pm],-1).clip(0,1)
     if blur: q=soften(q,blur)
-    q[...,:3]/=np.maximum(q[...,3:],1e-4); q[...,:3]=grade(q[...,:3],k); 
+    q[...,:3]/=np.maximum(q[...,3:],1e-4); q[...,:3]=grade(q[...,:3],k)
+    if i in GOLD: r_,g_=q[...,0],q[...,1]; q[...,1]=g_+(np.clip(r_*.80,0,1)-g_)*np.clip((r_-g_*1.25)*6,0,1)*np.clip(r_*3-1,0,1)   # yellow ones
     return bleed(q),((rx-x0)*u*density+m)/q.shape[1]
 def single(i,source,n,long,bow):
     """Plant i: the n-th largest flower of blue plant `source` on a stem of its own, `long` metres. Use a source only for this."""
@@ -51,7 +53,12 @@ def grade(c,k):
         l=(c@np.array([.3,.59,.11],np.float32))[...,None]; return np.clip(c*.25+l*np.array([1.22,1.03,.60],np.float32)*.80,0,1)
     if k in('seed','tuft','near','clump'): c=sat(c,.92)*np.array([1.0,.99,.92],np.float32)
     else: c=np.clip(sat(c,.92)*1.16+.012,0,1)
-    if k in('pink','nearflower'):
+    if k=='daisy':   # the orange flower in white, with a yellow heart
+        r,g,b=c[...,0],c[...,1],c[...,2]; petal=np.clip((r-g*1.12-.05)*7,0,1)*np.clip((r-.32)*6,0,1); near=np.clip(gaussian_filter(petal,5)*3,0,1)
+        heart=near*(1-petal)*np.clip((r-g*.98)*14,0,1); l=np.clip(r*1.06+.06,0,.97)[...,None]
+        c=c*(1-petal[...,None])+l*np.array([.97,.965,.93],np.float32)*petal[...,None]
+        c=c*(1-heart[...,None])+np.clip(r[...,None]*1.5+.25,0,1)*np.array([.92,.68,.14],np.float32)*heart[...,None]
+    if k in('pink','nearflower','bed'):
         m=np.clip((c[...,0]-c[...,1])*6-.3,0,1)*np.clip((c[...,2]-c[...,1])*6,0,1); c=c*(1-m[...,None])+c*np.array([1.09,.97,.86],np.float32)*m[...,None]
     return np.clip(c,0,1)
 def sheet(items,density,width,name,quality,blur={}):
