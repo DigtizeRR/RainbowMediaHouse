@@ -167,6 +167,7 @@ export function useDrawing(ref: RefObject<HTMLElement | null>, source: Source) {
     const host = ref.current!
     let frame = 0
     let visible = false
+    let close = false
     let asked = false
     let gone = false
     let late = 0
@@ -186,8 +187,13 @@ export function useDrawing(ref: RefObject<HTMLElement | null>, source: Source) {
       cancelAnimationFrame(frame)
       if (visible && drawing && !calm) frame = requestAnimationFrame(step)
     }
+    /** Not for a visitor who has moved on: it would hold up what is on the screen now. Asked again on the way back. */
+    const left = () => {
+      if (!close) asked = false
+      return gone || !close
+    }
     const start = (pictures: HTMLImageElement[]) => {
-      if (gone) return
+      if (left()) return
       drawing = source.create(host, pictures)
       if (!drawing) source.failed?.(host)
       run()
@@ -198,7 +204,7 @@ export function useDrawing(ref: RefObject<HTMLElement | null>, source: Source) {
         if (!drawing) return
       }
       await loaded()
-      if (gone) return
+      if (drawing ? gone : left()) return
       const pictures = await load(source.pictures)
       if (!source.quick) start(pictures)
       else if (!gone) drawing!.sharpen!(pictures)
@@ -206,7 +212,8 @@ export function useDrawing(ref: RefObject<HTMLElement | null>, source: Source) {
     const near = new IntersectionObserver(
       // A busy page gets several entries at once: the last one is true now.
       (entries) => {
-        if (!entries.at(-1)!.isIntersecting || asked) return
+        close = entries.at(-1)!.isIntersecting
+        if (!close || asked) return
         asked = true
         // A picture that fails to load leaves the still one in place.
         prepare().catch(() => {
